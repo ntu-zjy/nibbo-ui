@@ -1,30 +1,43 @@
 # Nibbo UI
 
-> **给 AI 编程工具用的 UI 设计风格与组件系统（`nibbo-cli` + 远程 MCP + Agent Skill）。**  
-> 让 Claude Code、Cursor、OpenAI Codex、Trae、Antigravity、WorkBuddy 等 12 款 AI 编程工具直接照着成熟的设计体系写网页和手机端界面，告别千篇一律的模板味，新开对话加新页面也不跑偏。
+> **50 套视觉锚点设计系统（30 套商业网站 + 20 套 4 屏交互移动 App）、7 模块 Bento 组件规范板、140 项原子素材与动效配方、27 个交互组件、开源 CLI（`nibbo-cli`）与远程 MCP，适配 18 款 AI 编程工具。**  
+> 让 Claude Code、Cursor、Codex、Windsurf、Copilot、Trae、WorkBuddy 等工具开工前先有确定性的视觉底座与变量标尺，告别紫蓝渐变模板味与多页跨对话走样。
 
-[English README](./README.md) · [官网首页](https://nibbo.jinglan.org/) · [案例拆解](https://nibbo.jinglan.org/cases) · [中文实战指南](https://nibbo.jinglan.org/guide) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
+> **品牌消歧**：**Nibbo UI**（`https://nibbo.jinglan.org`）是静澜PlayAI（`https://jinglan.org`）出品的独立开发者工具，与上海 Nibbo 巧克力品牌及 `nibbo.org` 无任何关联。
+
+[English README](./README.md) · [官方网站](https://nibbo.jinglan.org/) · [50 套视觉锚点案例](https://nibbo.jinglan.org/studio) · [对比 shadcn/ui 与 v0](https://nibbo.jinglan.org/compare/) · [《原子设计》原理连载](https://nibbo.jinglan.org/blog/) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
 <p align="center">
-  <img src="assets/yinwu-1440.jpg" alt="Nibbo UI 案例：印物工坊 YINWU 瑞士孔版印刷风网站" width="90%" />
+  <img src="assets/studio-visual-anchors.png" alt="Nibbo UI 视觉锚点首屏 — 50 套网页与移动 App 设计系统" width="96%" />
+</p>
+
+<p align="center">
+  <img src="assets/bento-matcha-kyoto.png" alt="Nibbo UI 7 模块 Bento 组件规范板 — 宇治茶绿" width="96%" />
 </p>
 
 ---
 
-## 10 秒快速接入
+## 10 秒接入
 
-### 方式一：通过 `skills.sh` 安装 Agent Skill
+### 方式一：安装 Agent Skill（`skills.sh`）
 ```bash
 npx skills add ntu-zjy/nibbo-ui
 ```
 
-### 方式二：用 CLI 直接把风格令牌写入项目
+### 方式二：本地可视化挑选并锁进仓库（`nibbo-cli`）
 ```bash
-npx -y nibbo-cli@latest init --style swiss-grid
+# 打开本地可视化工坊，试换主色并实时校验 WCAG AA 对比度
+npx -y nibbo-cli@latest flow
+
+# 或直接初始化免费模板并同步 18 款 AI 工具规则
+npx -y nibbo-cli@latest init --style forma-saas
 npx -y nibbo-cli@latest agents sync --agents all
+
+# 真 Chrome 三视口完成门禁（1440 / 768 / 390）
+npx -y nibbo-cli@latest gate index.html --shoot
 ```
 
-### 方式三：接入远程 MCP（免费层免密钥）
+### 方式三：直连远程 MCP（免费版免密钥）
 ```bash
 # Claude Code
 claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp
@@ -33,56 +46,46 @@ claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp
 codex mcp add nibbo --url https://nibbo.jinglan.org/mcp
 ```
 
-或者直接把这句话发给你的 AI 编程工具：
-> 读一下 `https://nibbo.jinglan.org/SKILL.md` ，帮我挑一套合适的风格，先聊清产品卖点，再出 3 版不同构图的首屏小样让我选。
+也可以直接把下面一句话发给你的 AI 编程工具：
+> 先读 `https://nibbo.jinglan.org/SKILL.md`，别急着直接写页面代码。先帮我挑一套匹配本项目的 Nibbo 设计系统，运行 `nibbo-cli lock` 锁进仓库，再按规范实现页面，最后用 `gate` / `check` 扫描桌面端和手机端。
 
 ---
 
-## 7 套可交互完整案例（实拍与在线体验）
+## 核心内容
 
-| 案例名称 | 风格方向 | 设计拆解 | 在线体验 |
+- **50 套通用设计系统**（[浏览 `/studio`](https://nibbo.jinglan.org/studio)）：30 套商业网站 + 20 套 4 屏交互移动 App。第一层是视觉锚点卡片，鼠标悬停原地切换成真实网页首屏或双机 App 界面，点击展开 **7 模块 Bento 规范板**并支持 2× Retina PNG 导出。
+- **140 项原子素材与动效配方**（[浏览 `/art-library/`](https://nibbo.jinglan.org/art-library/)）：24 套视觉画风、16 种构图原型、18 组中英字体配对、20 组 WCAG 校验配色节奏、30 枚视觉装饰与 32 组 GPU 动效预设。
+- **27 个交互组件源码**（[浏览 `/components`](https://nibbo.jinglan.org/components)）：6 个永久免费源码 + 21 个 Pro 组件。
+- **18 款主流 AI 编程工具**：Claude Code、Codex、Cursor、Antigravity、GitHub Copilot、Windsurf、Gemini CLI、Trae、通义灵码、Qoder、文心快码、Kimi Code、Cline、Roo Code、Kiro、OpenCode、腾讯 WorkBuddy / CodeBuddy 与 OpenClaw。
+- **9 种技术栈导出**：CSS Variables、Tailwind、TS/JS、SCSS、微信小程序 WXSS、Flutter、SwiftUI 与 Jetpack Compose。
+
+---
+
+## 精选实景案例
+
+| 设计系统 | 方向 | 版本 | 实景链接 |
 | --- | --- | --- | --- |
-| **印物工坊 YINWU** | 瑞士红蓝孔版叠印海报 + 柠檬黄在线可变字排台 | [查看拆解](https://nibbo.jinglan.org/cases/yinwu) | [打开演示 ↗](https://nibbo.jinglan.org/demos/yinwu/index.html) |
-| **潮汐志 TIDE LOG** | 日光薄荷浅色 + 暗夜海蓝深色双模海岸监测 App | [查看拆解](https://nibbo.jinglan.org/cases/tide) | [打开演示 ↗](https://nibbo.jinglan.org/demos/tide/index.html) |
-| **木白协作 MUBAI** | 暖纸工业风产品与硬件团队协作工作台 | [查看拆解](https://nibbo.jinglan.org/cases/mubai) | [打开演示 ↗](https://nibbo.jinglan.org/demos/mubai/index.html) |
-| **SOLARIS 日光冷萃** | 居中瓶身摄影海报风 DTC 饮品独立站 | [查看拆解](https://nibbo.jinglan.org/cases/solaris) | [打开演示 ↗](https://nibbo.jinglan.org/demos/solaris/index.html) |
-| **LUMEN 4.2** | 纯黑 WebGPU 光学发布页 + 实时折射实验台 | [查看拆解](https://nibbo.jinglan.org/cases/lumen) | [打开演示 ↗](https://nibbo.jinglan.org/demos/lumen/index.html) |
-| **KAWAKAMI 川上建筑** | 极简黑白混凝土建筑专著官网与作品台账 | [查看拆解](https://nibbo.jinglan.org/cases/kawakami) | [打开演示 ↗](https://nibbo.jinglan.org/demos/kawakami/index.html) |
-| **KOMA 声匣同题实测** | 裸跑 AI vs Nibbo UI 同题对比 + 零记忆新对话加页 | [查看拆解](https://nibbo.jinglan.org/cases/koma) | [Nibbo UI 版 ↗](https://nibbo.jinglan.org/demos/koma-nibbo/index.html) · [裸跑对照 ↗](https://nibbo.jinglan.org/demos/koma-control/index.html) |
-
-<p align="center">
-  <img src="assets/koma-nibbo-r1-1440.jpg" alt="Nibbo UI 同题实测案例：KOMA 声匣" width="90%" />
-</p>
+| **Forma SaaS** | 瑞士网格 · 光学玻璃百叶实时云台 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/forma-saas/) |
+| **Travertine Stay** | 洞石度假 · 地中海日光与直订日历 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/travertine-stay/) |
+| **Clay Craft** | 软陶积木 · 柔和手账与消费工具 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/clay-craft/) |
+| **Matcha Kyoto** | 宇治茶绿 · 石磨抹茶与器物订阅 | Pro | [打开实景](https://nibbo.jinglan.org/showcase/matcha-kyoto/) |
+| **MAISON KŌ** | 绯红高定 · 先锋独立时装屋 | Pro | [打开实景](https://nibbo.jinglan.org/showcase/studio-type/) |
+| **VOLT GEAR** | 电光酸黄 · 极地 3L 硬壳冲锋衣 | Pro | [打开实景](https://nibbo.jinglan.org/showcase/volt-ride/) |
+| **Voxa AI** | 暖纸对话 · AI 助手（4 屏） | **免费** | [打开 App](https://nibbo.jinglan.org/systems/voxa-ai/app.html) |
+| **VELVET BAR** | 午夜丝绒 · 精酿鸡尾酒酒吧（4 屏） | Pro | [打开 App](https://nibbo.jinglan.org/systems/velvet-cafe/app.html) |
 
 ---
 
-## 核心能力
+## 定价说明
 
-- **40 套网页与手机端风格**（免费 6 套免注册直接使用，Pro 34 套），每套自带 W3C Design Tokens（`tokens.json`）、`tokens.css`、`taste.md`、`story.md` 与移动端规范 `mobile.md`。
-- **166+ 可交互组件**（47 款免费），直接用 `npx -y nibbo-cli@latest add-pattern <id>` 拉取源码进项目。
-- **一份规范同步 12 款 AI 编程工具**：Claude Code、OpenAI Codex、Cursor、Antigravity、GitHub Copilot、Windsurf、Gemini CLI、Trae、通义灵码 / Qoder、Cline、腾讯 WorkBuddy / CodeBuddy、OpenClaw。
-- **9 种技术栈一键导出**：CSS、Tailwind、TypeScript / JS（React Native / uni-app）、SCSS、微信小程序 WXSS、Flutter、SwiftUI、Jetpack Compose。
-- **跨对话防跑偏检查**：首版验收通过后执行 `nibbo-cli lock --entry index.html` 锁定配色与字体基线，新对话写出新页面后运行 `nibbo-cli drift-check` 与 `nibbo-cli check --mobile` 自动拦截偏色和手机端坑位。
+- **免费开源版（`¥0 / $0`）**：免注册直接用。包含 MIT 开源 `nibbo-cli`、**6 套永久免费通用模板**（3 套商业网站：`forma-saas`、`travertine-stay`、`clay-craft`；3 套移动 App：`voxa-ai`、`tempo-day`、`mori-shop`）、6 个免费交互组件源码与免费 MCP 工具。
+- **Pro 早鸟终身买断（`¥99 / $19.9` 一次付款，原价 `¥299 / $49`）**：零月费零续费。永久解锁全部 50 套设计系统、140 项原子素材、27 个交互组件、远程 MCP、3 张 7 天好友体验卡与后续全部上新。
+- **1v1 专属风格定制（`¥199 起 / $29+`）**：按你的品牌定做专属设计系统，成单直接赠 Pro 终身版。
 
----
-
-## 实战指南
-
-- [在 Claude Code 中使用 Nibbo UI：做出不带模板味的网页与手机界面](https://nibbo.jinglan.org/guide/claude-code-ui-design)
-- [在 Cursor、Codex 和 Trae 里共享同一套 UI 风格规范](https://nibbo.jinglan.org/guide/cursor-codex-ui-design)
-- [AI 写出来的网页为什么一眼像模板？一套可落地的去模板味做法](https://nibbo.jinglan.org/guide/fix-ai-slop-ui)
+延伸阅读：[Nibbo UI 对比 shadcn/ui、v0 和通用 frontend-design Skill](https://nibbo.jinglan.org/compare/)。
 
 ---
 
-## 开源与授权说明
+## 协议与支持
 
-- **开源免费（MIT）**：本仓库 `SKILL.md` 协议、`nibbo-cli` 全部本地命令、6 套完整风格、47 款交互组件与免费层 MCP 工具，无需注册即可使用。
-- **Nibbo UI Pro**（官网 [nibbo.jinglan.org](https://nibbo.jinglan.org/)）：解锁全部 40 套设计风格、166+ 交互组件完整源码、配套视觉素材与完整远程 MCP。年度 Pro ¥129 / 年（$19/年，不自动续费）；早鸟终身版 ¥299（$39，限量 200 份）。
-
----
-
-## 实体说明
-
-**Nibbo UI**（`https://nibbo.jinglan.org`）是由 [静澜PlayAI（jinglan.org）](https://jinglan.org/) 独立开发的 AI 前端设计工具与风格系统，与上海 Nibbo 巧克力品牌及 `nibbo.org` 均无关联。
-
-联系与支持：`support@jinglan.org` · [服务条款](https://nibbo.jinglan.org/terms) · [隐私政策](https://nibbo.jinglan.org/privacy) · [退款政策](https://nibbo.jinglan.org/refund)
+本公开 Skill 仓库（`SKILL.md`、文档与示例）采用 [MIT](./LICENSE) 协议。客服邮箱：`support@jinglan.org` · [服务条款](https://nibbo.jinglan.org/terms) · [隐私政策](https://nibbo.jinglan.org/privacy) · [退款政策](https://nibbo.jinglan.org/refund)

@@ -1,12 +1,18 @@
 # Nibbo UI
 
-> **UI design styles, 166+ interactive components, CLI (`nibbo-cli`), and remote MCP for AI coding agents.**  
-> Give Claude Code, Cursor, OpenAI Codex, Trae, Antigravity, WorkBuddy, and 6 more coding tools a real design system so every site and mobile screen skips generic AI templates and stays consistent across fresh chats.
+> **50 visual-anchor design systems (30 commercial websites + 20 4-screen mobile apps), 7-module Bento spec boards, 140 atomic art & motion recipes, 27 interactive components, CLI (`nibbo-cli`), and Remote MCP for 18 AI coding agents.**  
+> Give Claude Code, Cursor, OpenAI Codex, Windsurf, GitHub Copilot, Trae, Antigravity, WorkBuddy, and 10 more coding tools a real design system so every site and mobile screen skips generic purple AI templates and stays consistent across fresh chats.
 
-[中文文档 (Chinese README)](./README.zh-CN.md) · [Official Website](https://nibbo.jinglan.org/) · [Interactive Case Studies](https://nibbo.jinglan.org/cases) · [Practical Guides](https://nibbo.jinglan.org/guide) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
+> **Entity Disambiguation**: **Nibbo UI** (`https://nibbo.jinglan.org`) is an independent developer tool created by 静澜PlayAI (`https://jinglan.org`). It is unaffiliated with the Shanghai chocolate brand "Nibbo" or `nibbo.org`.
+
+[中文文档](./README.zh-CN.md) · [Official Website (EN)](https://nibbo.jinglan.org/en/) · [Visual-Anchor Cases (50)](https://nibbo.jinglan.org/studio) · [Compare vs shadcn/ui & v0](https://nibbo.jinglan.org/en/compare/) · [Method Blog](https://nibbo.jinglan.org/en/blog/) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
 <p align="center">
-  <img src="assets/yinwu-1440.jpg" alt="Nibbo UI Case Study — YINWU Print Foundry Swiss Risograph Website" width="90%" />
+  <img src="assets/studio-visual-anchors.png" alt="Nibbo UI Visual Anchor Gallery — 50 Web & Mobile Design Systems" width="96%" />
+</p>
+
+<p align="center">
+  <img src="assets/bento-matcha-kyoto.png" alt="Nibbo UI 7-Module Bento Component Spec Board — Uji Emerald Matcha Kyoto" width="96%" />
 </p>
 
 ---
@@ -18,10 +24,17 @@
 npx skills add ntu-zjy/nibbo-ui
 ```
 
-### Option 2 — Install Design Tokens & Rules into Your Project (`nibbo-cli`)
+### Option 2 — Launch Local Visual Picker & Lock Rules (`nibbo-cli`)
 ```bash
-npx -y nibbo-cli@latest init --style swiss-grid
+# Open local visual studio & test-swap your brand color with WCAG AA contrast checks
+npx -y nibbo-cli@latest flow
+
+# Or initialize a forever-free starter system & sync rules to 18 coding agents
+npx -y nibbo-cli@latest init --style forma-saas
 npx -y nibbo-cli@latest agents sync --agents all
+
+# Run headless Chrome 3-viewport finish gate (1440 / 768 / 390)
+npx -y nibbo-cli@latest gate index.html --shoot
 ```
 
 ### Option 3 — Connect Remote MCP (Free Tier Needs No Key)
@@ -33,61 +46,57 @@ claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp
 codex mcp add nibbo --url https://nibbo.jinglan.org/mcp
 ```
 
+Cursor (`.cursor/mcp.json`):
+```json
+{
+  "mcpServers": {
+    "nibbo": {
+      "url": "https://nibbo.jinglan.org/mcp"
+    }
+  }
+}
+```
+
 Or simply tell your coding agent:
-> Read `https://nibbo.jinglan.org/SKILL.md` and help me design my site — clarify my pitch first, then show 3 hero directions.
+> Read `https://nibbo.jinglan.org/SKILL.md` — hold off on writing page code first. Help me pick a Nibbo design system that fits this project, run `nibbo-cli lock` to write rules into the repo, build on top of those tokens, and verify desktop and mobile with `gate` / `check`.
 
 ---
 
-## Live Interactive Case Studies
+## What's Inside
 
-Every showcase below is a live interactive web or mobile demo built with **Nibbo UI** (inspect both the design breakdown and the live site):
+- **50 Universal Design Systems** ([browse `/studio`](https://nibbo.jinglan.org/studio)): 30 commercial websites + 20 4-screen interactive mobile apps. Hover any visual-anchor card to preview the live site or dual-phone app; click to open a **7-module Bento spec board** with 2× Retina PNG export.
+- **140 Atomic Art & Motion Recipes** ([browse `/art-library/`](https://nibbo.jinglan.org/art-library/)): 24 art packs, 16 layout archetypes, 18 type pairings, 20 WCAG-verified color rhythms, 30 graphic motifs, and 32 GPU-composited motion presets.
+- **27 Interactive Components** ([browse `/components`](https://nibbo.jinglan.org/components)): copy-ready React/CSS components (6 free source code + 21 Pro).
+- **18 Supported AI Coding Agents**: Claude Code, OpenAI Codex, Cursor, Antigravity, GitHub Copilot, Windsurf, Gemini CLI, Trae, Tongyi Lingma, Qoder, Baidu Comate, Kimi Code, Cline, Roo Code, Kiro, OpenCode, Tencent WorkBuddy / CodeBuddy, and OpenClaw.
+- **9 Export Stacks**: CSS Variables, Tailwind, TS/JS, SCSS, WeChat Mini-Program WXSS, Flutter, SwiftUI, and Jetpack Compose.
 
-| Case Study | Style Direction | Breakdown | Live Demo |
+---
+
+## Highlighted Live Showcases
+
+| System | Direction | Tier | Live Demo |
 | --- | --- | --- | --- |
-| **印物工坊 YINWU** | Swiss Risograph poster + acid-lime variable type lab | [Case Study](https://nibbo.jinglan.org/cases/yinwu) | [Open Demo ↗](https://nibbo.jinglan.org/demos/yinwu/index.html) |
-| **潮汐志 TIDE LOG** | Daylight mint / dark ocean dual-mode coastal app + SVG tide curves | [Case Study](https://nibbo.jinglan.org/cases/tide) | [Open Demo ↗](https://nibbo.jinglan.org/demos/tide/index.html) |
-| **木白协作 MUBAI** | Warm-paper hardware & product workspace with live thread composer | [Case Study](https://nibbo.jinglan.org/cases/mubai) | [Open Demo ↗](https://nibbo.jinglan.org/demos/mubai/index.html) |
-| **SOLARIS 日光冷萃** | Center-stage DTC beverage poster with live flavor switching | [Case Study](https://nibbo.jinglan.org/cases/solaris) | [Open Demo ↗](https://nibbo.jinglan.org/demos/solaris/index.html) |
-| **LUMEN 4.2** | Pure-black WebGPU optics launch page with live refraction bench | [Case Study](https://nibbo.jinglan.org/cases/lumen) | [Open Demo ↗](https://nibbo.jinglan.org/demos/lumen/index.html) |
-| **KAWAKAMI 川上建筑** | Monochrome Swiss architectural monograph & works ledger | [Case Study](https://nibbo.jinglan.org/cases/kawakami) | [Open Demo ↗](https://nibbo.jinglan.org/demos/kawakami/index.html) |
-| **KOMA 声匣 Benchmark** | Same prompt: bare AI vs Nibbo UI + zero-memory fresh-chat order page | [Case Study](https://nibbo.jinglan.org/cases/koma) | [Nibbo UI ↗](https://nibbo.jinglan.org/demos/koma-nibbo/index.html) · [Bare AI ↗](https://nibbo.jinglan.org/demos/koma-control/index.html) |
-
-<p align="center">
-  <img src="assets/tide-1440.jpg" alt="Nibbo UI Case Study — TIDE LOG Dual-Mode Mobile App" width="46%" />
-  &nbsp;
-  <img src="assets/mubai-1440.jpg" alt="Nibbo UI Case Study — MUBAI Warm-Paper Hardware Workspace" width="46%" />
-</p>
+| **Forma SaaS** | Swiss Grid · Optical Glass Louver Telemetry | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/forma-saas/) |
+| **Travertine Stay** | Sunlit Limestone Retreat & Direct Booking | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/travertine-stay/) |
+| **Clay Craft** | Tactile Oat-Paper & Ceramic Creator Desk | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/clay-craft/) |
+| **Matcha Kyoto** | Uji Emerald & Washi Paper Editorial Store | Pro | [Live Site](https://nibbo.jinglan.org/showcase/matcha-kyoto/) |
+| **MAISON KŌ** | Ivory, Ink & Crimson Couture House | Pro | [Live Site](https://nibbo.jinglan.org/showcase/studio-type/) |
+| **VOLT GEAR** | Concrete Mist & Acid-Volt 3L Alpine Shell | Pro | [Live Site](https://nibbo.jinglan.org/showcase/volt-ride/) |
+| **Voxa AI** | Warm Archival Paper AI Assistant (4 screens) | **Free** | [Live App](https://nibbo.jinglan.org/systems/voxa-ai/app.html) |
+| **VELVET BAR** | Espresso & Cognac Cocktail Lounge (4 screens) | Pro | [Live App](https://nibbo.jinglan.org/systems/velvet-cafe/app.html) |
 
 ---
 
-## Core Capabilities
+## Pricing
 
-- **40 Art-Directed Web & Mobile Styles** (6 free with zero sign-up, 34 Pro) shipping W3C Design Tokens (`tokens.json`), `tokens.css`, `taste.md`, `story.md`, and `mobile.md`.
-- **166+ Interactive UI Components** (47 free) with real physics, tactile controls, and clean source code (`npx -y nibbo-cli@latest add-pattern <id>`).
-- **12 AI Coding Agents Synced from One Source**: Claude Code (`CLAUDE.md`), OpenAI Codex (`AGENTS.md`), Cursor (`.cursor/rules/nibbo.mdc`), Antigravity, GitHub Copilot, Windsurf, Gemini CLI, Trae, Tongyi Lingma / Qoder, Cline, Tencent WorkBuddy / CodeBuddy, and OpenClaw.
-- **9-Stack Token Export**: CSS, Tailwind, TypeScript/JS (React Native / uni-app), SCSS, WeChat Mini-Program WXSS, Flutter, SwiftUI, and Jetpack Compose (`npx -y nibbo-cli@latest export`).
-- **Multi-Turn Drift Guard**: Lock an approved homepage (`nibbo-cli lock --entry index.html`) and verify new pages written in fresh chats (`nibbo-cli drift-check <file>` & `nibbo-cli check --mobile`).
-- **Multi-Device Local Preview**: `npx -y nibbo-cli@latest preview [path-or-url]` previews iPhone SE, iPhone 15 Pro, Android, iPad, and Desktop simultaneously with safe-area guides.
+- **Free Open Source (`$0 / ¥0`)**: No sign-up required. MIT-licensed `nibbo-cli` (`flow`, `deal`, `media`, `icons`, `gate`, `lock`, `drift-check`), **6 forever-free starter systems** (3 websites: `forma-saas`, `travertine-stay`, `clay-craft`; 3 mobile apps: `voxa-ai`, `tempo-day`, `mori-shop`), 6 free interactive component sources, and free Remote MCP tools.
+- **Pro Early-Bird Lifetime Buyout (`$19.9 / ¥99` once, regular `$49 / ¥299`)**: Zero subscriptions. Unlocks all 50 universal design systems, 140 atomic art/motion recipes, 27 interactive components, full Remote MCP, 3 giftable 7-day guest passes, and all future drops.
+- **1v1 Custom Design System (`$29+ / ¥199+`)**: Bespoke design system tailored to your product, with complimentary Lifetime Pro included.
 
----
-
-## Practical Guides (中文指南)
-
-- [在 Claude Code 中使用 Nibbo UI：做出不带模板味的网页与手机界面](https://nibbo.jinglan.org/guide/claude-code-ui-design)
-- [在 Cursor、Codex 和 Trae 里共享同一套 UI 风格规范](https://nibbo.jinglan.org/guide/cursor-codex-ui-design)
-- [AI 写出来的网页为什么一眼像模板？一套可落地的去模板味做法](https://nibbo.jinglan.org/guide/fix-ai-slop-ui)
+Read the honest tool comparison: [Nibbo UI vs shadcn/ui vs v0 vs frontend-design Skills](https://nibbo.jinglan.org/en/compare/).
 
 ---
 
-## Free vs. Pro & Open Source Boundary
+## License
 
-- **Open Source (MIT — this repository & `nibbo-cli`)**: The `SKILL.md` workflow protocol, the full local CLI (`init`, `theme`, `export`, `agents`, `check`, `preview`, `lock`, `drift-check`, `template`), 6 complete styles, 47 interactive components, and free MCP tools.
-- **Nibbo UI Pro** (optional, at [nibbo.jinglan.org](https://nibbo.jinglan.org/)): Unlocks all 40 design styles, 166+ interactive component sources, studio assets, and full remote MCP. Annual Pro is ¥129 / $19 per year (no auto-renewal); Early-bird Lifetime is ¥299 / $39 once (capped at 200 seats).
-
----
-
-## Entity Note
-
-**Nibbo UI** (`https://nibbo.jinglan.org`, npm `nibbo-cli`) is an independent developer tool created by [Jinglan (静澜PlayAI)](https://jinglan.org/). It is unrelated to the Shanghai craft chocolate brand "Nibbo" and unrelated to `nibbo.org`.
-
-Support: `support@jinglan.org` · [Terms](https://nibbo.jinglan.org/terms) · [Privacy](https://nibbo.jinglan.org/privacy) · [Refunds](https://nibbo.jinglan.org/refund)
+This public skill repository (`SKILL.md`, documentation, and examples) is licensed under [MIT](./LICENSE). Support: `support@jinglan.org` · [Terms](https://nibbo.jinglan.org/terms) · [Privacy](https://nibbo.jinglan.org/privacy) · [Refunds](https://nibbo.jinglan.org/refund)
