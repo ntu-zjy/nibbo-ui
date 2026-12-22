@@ -7,18 +7,6 @@
 
 [English README](./README.md) · [官方网站](https://nibbo.jinglan.org/) · [58 套视觉锚点案例](https://nibbo.jinglan.org/studio) · [同题实测与工具对比](https://nibbo.jinglan.org/compare/) · [《原子设计》原理连载](https://nibbo.jinglan.org/blog/) · [30% 分销合作](https://nibbo.jinglan.org/affiliates) · [CLI 源码](./packages/cli/) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
-## 同一句话，想清楚再做
-
-> 「帮我做一个深夜杂货铺的官网首页，要有童趣。」
-
-| 直接让 AI 做 | 先定给谁看、说哪一句，再画主图 |
-| --- | --- |
-| [![深蓝夜空下的矢量小店](assets/sample-moth-before.webp)](https://nibbo.jinglan.org/samples/moth-store/plain/) | [![石板街上亮着灯的羊毛毡小店，飞蛾坐在柜台后面](assets/sample-moth-after.webp)](https://nibbo.jinglan.org/samples/moth-store/) |
-
-各做了 1 次。左边只给了这一句话，没有用生图；右边多了一张 AI 生成的主图。店是虚构的。右边用的 [`story.md`](https://nibbo.jinglan.org/samples/moth-store/story.md)、[`taste.md`](https://nibbo.jinglan.org/samples/moth-store/taste.md)、[`DESIGN.md`](https://nibbo.jinglan.org/samples/moth-store/DESIGN.md) 都能直接看。
-
-想给自己的网站也做一页：[把网址发我看看](https://nibbo.jinglan.org/#pricing)，首批 5 单 ¥199。
-
 ---
 
 <p align="center">
@@ -107,7 +95,7 @@ codex mcp add nibbo --url https://nibbo.jinglan.org/mcp
 
 - **免费开源版（`¥0 / $0`）**：免注册直接用。包含 MIT 开源 `nibbo-cli`、**7 套免费设计系统**（6 套经典大厂参考：`brand-apple`、`brand-linear`、`brand-stripe`、`brand-airbnb`、`brand-claude`、`brand-vercel` + 圣诞跨年 2027 `winter-holiday`）、全部 149 项原子素材、6 个免费交互组件源码与免费 MCP 工具。
 - **Pro 早鸟终身买断（`¥99 / $19.9` 一次付款，原价 `¥299 / $49`）**：零月费零续费。永久解锁全部 **51 套原创商用 Pro 设计系统**（31 套原创商业网站 + 20 套 4 屏移动 App，交付 `DESIGN.md`、tokens 与手机端规则，不含展示站整站源码）、27 个交互组件源码、远程 MCP 完整能力、3 张 7 天好友体验卡与后续上新。前往 [nibbo.jinglan.org/#pricing](https://nibbo.jinglan.org/#pricing) 查看。
-- **首页定制（`¥199 / $29`，首批 5 单）**：一页电脑和手机都能打开的首页、一张只属于你的主图、`story.md` / `taste.md` / `DESIGN.md`、一张改版前后对比图，外加 Pro 终身。条件是同意公开改版前后的截图；先看你的网站，不合适不收钱。
+- **1v1 专属风格定制（`¥199 起 / $29+`）**：按你的产品定做专属设计系统，成单直接赠 Pro 终身版。
 - **30% 分销合作计划**：仅一级分销，按实付金额返 30% 佣金，30 天归因；国内支持专属低价优惠码与次月 5 日人工结算，海外走 Creem Affiliate。详见 [分销合作规则](https://nibbo.jinglan.org/affiliates)。
 
 延伸阅读（含同题实测对照组与 `getdesign.md` `7/10` 对比 Nibbo v2 `11/11` 项检查说明）：[Nibbo UI 对比 getdesign.md、shadcn/ui、v0 和通用 frontend-design Skill](https://nibbo.jinglan.org/compare/)。

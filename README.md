@@ -7,18 +7,6 @@
 
 [中文文档](./README.zh-CN.md) · [Official Website (EN)](https://nibbo.jinglan.org/en/) · [Studio (58 Systems)](https://nibbo.jinglan.org/studio) · [Controlled A/B & Compare](https://nibbo.jinglan.org/en/compare/) · [Method Blog](https://nibbo.jinglan.org/en/blog/) · [Affiliate Program (30%)](https://nibbo.jinglan.org/en/affiliates) · [CLI Source](./packages/cli/) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
-## Same request, thought through first
-
-> "Make a homepage for a late-night corner store. It should feel childlike."
-
-| Straight to the AI | First decide who it's for and what it says, then make the picture |
-| --- | --- |
-| [![Flat illustrated shop under a navy sky](assets/sample-moth-before.webp)](https://nibbo.jinglan.org/samples/moth-store/plain/) | [![A lit felt shop on a cobbled street with a moth behind the counter](assets/sample-moth-after.webp)](https://nibbo.jinglan.org/samples/moth-store/) |
-
-One run each, both in Chinese. The left got only that sentence and no image generation. The right also has an AI-generated main picture. The shop is fictional. Its [`story.md`](https://nibbo.jinglan.org/samples/moth-store/story.md), [`taste.md`](https://nibbo.jinglan.org/samples/moth-store/taste.md) and [`DESIGN.md`](https://nibbo.jinglan.org/samples/moth-store/DESIGN.md) are public.
-
-Want one for your own site? [Send me your URL](https://nibbo.jinglan.org/en/#pricing). The first 5 homepages are $29 / ¥199 each.
-
 ---
 
 <p align="center">
@@ -118,7 +106,7 @@ Or simply tell your coding agent:
 
 - **Free Open Source (`$0 / ¥0`)**: No sign-up required. MIT-licensed `nibbo-cli`, **7 free design systems** (6 classic brand benchmarks: `brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel` + seasonal `winter-holiday`), all 149 atomic art/motion recipes, 6 free interactive component sources, and free Remote MCP tools.
 - **Pro Early-Bird Lifetime Buyout (`$19.9 / ¥99` once, regular `$49 / ¥299`)**: Zero subscriptions. Unlocks all **51 original commercial Pro systems** (31 websites + 20 4-screen mobile apps = 80 screens, delivered as `DESIGN.md`, tokens & mobile rules; demo site source is not included), source for all 27 interactive components, full Remote MCP Pro tools, 3 giftable 7-day guest passes, and all future drops at [nibbo.jinglan.org/#pricing](https://nibbo.jinglan.org/#pricing).
-- **Homepage made for you (`$29 / ¥199`, first 5 orders)**: one working homepage for desktop and phone, a main picture made only for you, `story.md` / `taste.md` / `DESIGN.md`, a before-and-after image, and Lifetime Pro. In return, I can publish your before and after screenshots. If your site is not a fit, you pay nothing.
+- **1v1 Custom Design System (`$29+ / ¥199+`)**: Bespoke design system tailored to your product, with complimentary Lifetime Pro included.
 - **Affiliate Partner Program (30%)**: Single-tier 30% commission on net paid orders with 30-day attribution (overseas via Creem Affiliate, domestic monthly manual payout + exclusive buyer discount codes). See [Partner Rules](https://nibbo.jinglan.org/en/affiliates).
 
 Read the controlled A/B benchmark & honest tool comparison (explaining `getdesign.md` `7/10 PASS` prose-only vs Nibbo v2 `11/11 PASS` with cross-page token lock): [Nibbo UI vs getdesign.md, shadcn/ui, v0 & frontend-design Skills](https://nibbo.jinglan.org/en/compare/).
