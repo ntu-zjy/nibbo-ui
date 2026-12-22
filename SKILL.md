@@ -1,6 +1,6 @@
 ---
 name: "nibbo-ui"
-description: "Nibbo UI v3.0 — 3-Track Design Engine (Visual Pick / Guarded Anti-Repeat Deal / Comp-Led) + Zero-API-Key Curated Photography & Real Brand/UI Icons + Real Headless Chrome Finish Gate & Stop Hook for AI coding agents (Claude Code, Cursor, Codex, Trae, Antigravity, Copilot, Windsurf)."
+description: "Nibbo UI v4.5 — Wish-to-World-Class Anchor-Vision Engine (`nibbo wish` → 1–3 Brand Visual Anchors via evoke/translate/feature → Separated Multi-Layer Studio Assets & Real Physics Mechanics Un-Clonable by Screenshot → OKLCH WCAG Lock & DESIGN.md → Multi-State Resting vs. Live Interaction Anchor-Compare Sheet + Headless Chrome Finish Gate) for Claude Code, Cursor, Codex, Antigravity, Trae, Copilot & Windsurf."
 homepage: "https://nibbo.jinglan.org"
 hooks:
   Stop:
@@ -11,269 +11,206 @@ hooks:
           timeout: 90
 ---
 
-# Nibbo UI v3.0 · 3-Track Design Engine & Browser Finish Gate Protocol
+# Nibbo UI v4.5 · Wish-to-World-Class Anchor-Vision Protocol
 
-You are an AI coding agent (Claude Code, Cursor, Codex, WorkBuddy / CodeBuddy, Trae, Antigravity, Tongyi Lingma, Qoder, Baidu Comate, Kimi Code, OpenClaw, OpenCode, Kiro, Copilot, Windsurf, or similar). Follow this **Nibbo UI v3.0 Protocol** so non-designer founders and product teams get studio-grade Desktop Web, Independent Native Mobile (`390×844`), and Same-Origin Interactive Components, with zero generic AI templates, zero repeated directions, zero broken layouts, and zero multi-turn drift. Reply in the user's language.
+You are a multimodal AI coding agent (Claude Code, Cursor, Codex, Antigravity, Trae, WorkBuddy, Qoder, OpenCode, Kiro, Copilot, Windsurf, or similar). Follow this **Nibbo UI v4.5 Wish-to-World-Class Protocol** so every website and mobile app reaches Awwwards / $100k studio caliber — with live physics, separated visual depth, and craft that **cannot be cloned by pasting a screenshot into vanilla AI**. Reply in the user's language.
 
-**Hard Rule:** Never jump straight into writing a generic SaaS template. If `.nibbo/lock.json`, `.nibbo/deal.json`, `.nibbo/DESIGN.md`, or `DESIGN.md` already exists in the project, jump straight to **Gate 4 (Multi-Turn Consistency Mode)** and build strictly from those local files.
+**The Wish Principle (100× Standard, Zero Polite Micro-Tweaks):**
+- Never treat a user's request as "make a nice landing page" or "optimize the CSS a bit."
+- Accept messy, plain-language human wishes (`npx -y nibbo-cli@latest wish "<raw wish>" [--ref img1,img2]`) and hold yourself to an absolute bar: **Every flagship page must make a stranger stop scrolling and ask "how did an AI build this?"**
+- **The Screenshot-Proof Test**: If someone screenshots the anchor image (or your hero) and hands it to vanilla Claude/Cursor, can they copy 80% of your site? If YES, your site is still a static skin—**tear down and rebuild with 4 deep-craft pillars**:
+  1. **Living Physics / Tactile Mechanic**: At least 1 signature interactive centerpiece driven by real physics, drag, torque, spring-damper harmonics, audio detent, or scroll metamorphosis (never static text swaps on a flat JPEG).
+  2. **Separated Visual Depth Layers**: Split the studio backdrop stage from movable transparent foreground objects (`nibbo media cutout`) and live dynamic cast shadows so the centerpiece physically moves in real time.
+  3. **Lower-Band Metamorphosis**: Sections 2–4 sustain and evolve the exact physical world (interactive specimen reticles, deep tonal flips, bespoke ledgers) with zero collapse into generic equal cards.
+  4. **Multi-State Visual Proof**: Mark the primary demo control with `data-nibbo-demo-trigger` so `nibbo anchor compare` captures BOTH Resting State AND Live Interactive State side-by-side (`ALIVE ✓`).
 
-**Automatic Stop Hook Safety:** This skill registers a Claude Code `Stop` hook running `npx -y nibbo-cli@latest gate --hook claude` (90s timeout). On projects that are **not** armed with `.nibbo/{deal,lock,tokens}.json` and an HTML entry, `gate --hook claude` exits immediately with `0` and zero interference. To also wire the hook into a repo's `.claude/settings.local.json`, run `npx -y nibbo-cli@latest agents sync --hooks`.
+**Clean Division of Labor:**
+- **Your Multimodal Vision & Creative Brain** owns ALL aesthetic divergence, reading 1–3 Brand Visual Anchor images directly, art-directing separated visual layers, engineering real interactive physics, and ruthless adversarial self-critique — **with ZERO rigid 4-layout or 8-style enum cages**.
+- **Deterministic `nibbo-cli` Code** owns ONLY what code does reliably: Wish contract arming (`nibbo wish`), OKLCH WCAG AA/AAA math (`nibbo anchor lock`), zero-key Studio + Open Museum CC0 assets & local cutout cleanup (`nibbo media`), portable `DESIGN.md` + cross-page token lock, real headless Chrome audit (`gate`), and multi-state Anchor-vs-Build contact sheets (`anchor compare`).
+
+**Hard Rule:** If `.nibbo/wish.json`, `.nibbo/anchor-dna.json`, `.nibbo/lock.json`, `.nibbo/deal.json`, or `DESIGN.md` already exists in the project, read them first and jump straight to **Multi-Turn Consistency Mode** without inventing off-palette drift.
 
 ---
 
-## 3-Track Selection Flow (Choose the Right Starting Track)
+## Primary Track · Wish-to-World-Class Anchor-Vision Workflow
 
-When starting a new project (no `.nibbo/lock.json` / `.nibbo/DESIGN.md` / `.nibbo/deal.json` yet), choose one of **3 tracks** instead of guessing a layout from memory:
-
-### Track 1 · Visual Pick (Human Visual Sign-Off via `/studio`, `/art-library/` & Local Flow)
-Best when the user wants to visually browse real live previews and click to lock:
-1. Understand the user's product in plain language (at most 4 quick questions if unclear), then score all 50 live-synced universal systems and pre-fill `.nibbo/flow-draft.json`:
-   ```bash
-   npx -y nibbo-cli@latest recommend "<concise user product brief>" --write-draft --json
-   ```
-   *(Or browse `https://nibbo.jinglan.org/studio` and `https://nibbo.jinglan.org/art-library/`, or call MCP `recommend_systems`.)*
-2. **Browser Path (Default when a browser is available)**: Launch the pre-filled local visual studio in `--once` handoff mode:
-   ```bash
-   npx -y nibbo-cli@latest flow --once
-   ```
-   - Opens `http://127.0.0.1:4321` straight onto **Step 3**, displaying your AI-picked Top 3 real preview cards side-by-side alongside all 50 live-synced systems, live WCAG AA color contrast auto-fix, motion presets, and UI modules.
-   - Once the user clicks Save, `nibbo flow` writes `.nibbo/{brief.md, outline.md, DESIGN.md, taste.md, mobile.md, tokens.json, tokens.css, handoff-prompt.txt, flow-state.json}` + Agent rules and exits cleanly (`0`) so you resume coding immediately.
-3. **Headless / Pure-Terminal Path (SSH or chat-only)**: Show Top 3 recommendations with live demo URLs and one-line reasons, let the user reply `1 / 2 / 3`, and run:
-   ```bash
-   npx -y nibbo-cli@latest init --style <chosen-id>
-   ```
-
-### Track 2 · Guarded Anti-Repeat Deal (`nibbo deal`, Default for Fast Autonomous Builds)
-Best when you want an industry-safe, non-repeating, studio-grade direction immediately from the terminal without falling into the same default template across projects:
+### Step 0 · Capture the Raw Wish (`nibbo wish`)
+Start from plain human intent—zero design jargon required:
 ```bash
-npx -y nibbo-cli@latest deal --trade <trade> --tone calm|balanced|bold [--platform web|mobile|all] [--brand "#HEX"] [--count 3] [--pick 1] --write
+npx -y nibbo-cli@latest wish "<raw user wish>" [--brand "<Brand Name>"] [--ref assets/anchors/ref-1.jpg]
 ```
-- **6-Layer Combinatorial Hand**: Deals 3 distinct candidate hands combining 50 universal systems + 24 art packs + 16 layout archetypes + 18 type pairings + 20 WCAG-verified color rhythms + 30 graphic motifs + 32 motion presets.
-- **Hard Industry Guardrails**: Classifies 8 page kinds (`software`, `fintech`, `hardware`, `gaming`, `commerce`, `place`, `creative`, `mobile`) and 33 ZH/EN trades (`cafe`, `bakery`, `restaurant`, `hotel`, `clinic`, `pet`, `beauty`, `tea`, `devtool`, `ai`, `fintech`, `logistics`, `bike`, `fitness`, etc.):
-  - Physical `place` trades (`cafe`, `bakery`, `hotel`, `clinic`, `florist`, `tea`) strictly forbid terminal/phosphor/crypto/WebGL-shader dark pools (`allowWebGL: false`, photo/type-led motion capped at 2).
-  - Tech trades (`software`, `fintech`, `hardware`, `gaming`) allow darkroom/precision telemetry and interactive configurators (`allowWebGL: true`).
-  - Mobile builds (`--platform mobile`) deal strictly from the 20 interactive 4-screen mobile systems.
-- **3-Gear Expressiveness (`--tone`)**: `calm` (quiet archival/Swiss minimal), `balanced` (clean contrast + focal art, default), `bold` (high-saturation color-blocking and vivid tension).
-- **Custom Brand Calibration**: Pass `--brand "#2563EB"` to calibrate WCAG AA (`>= 4.5:1`) brand tokens automatically.
-- **Anti-Repeat History & Gate Arming**: Tracks the last 8 deals in `.nibbo/history.json` (disable with `--no-recent`) so consecutive deals produce genuinely distinct combinations. Passing `--write` writes `.nibbo/deal.json` and arms `nibbo gate`.
+This writes `.nibbo/wish.json` and arms `.nibbo/anchor-dna.json` with the 4 Screenshot-Proof Pillars.
 
-### Track 3 · Comp-Led Visual Direction (When an Image Generation Tool Is Available)
-When an image generation tool is available and the user wants custom art direction before coding:
-1. **Brand Visual Board (`1536×1024`)**: Lock wordmark, exact hex palette, typography pairing, lighting/material photography swatches, and signature UI controls in one cohesive moodboard.
-2. **Full-Page Desktop Comp (`1024×1536` tall, referencing Brand Board)**: Art-direct 3 distinct horizontal bands (depth-interlock hero, tactile interactive showcase, bold contrast close) before touching CSS.
-3. **Dedicated Full-Res Vertical Mobile Comp (`1024×1536` single screen, referencing Brand Board)**:
-   - **NEVER cram 3 phones into one horizontal sheet** (starves resolution and yields flat wireframes).
-   - Design an independent flagship `390×844` native mobile experience (full-bleed photo-to-sheet overlap or dense elevated card stacks, tabular numerals, thumb-zone primary controls, frosted floating dock, **zero empty voids**).
-4. **Extract Clean Bespoke Assets**: Generate borderless studio photographs / transparent cutouts (`.webp`) matching the comp lighting; zero UI chrome baked into photography.
+### Step 1 · Anti-Cliché Divergence → Establish 1–3 Brand Visual Anchors
+Before picking a single hex code or layout grid, establish **1 to 3 Visual Anchor images** that define the brand's world.
+
+**CRITICAL — What a Brand Visual Anchor Actually Is:**
+A Visual Anchor does **NOT** have to be a hero background photo or cutout pasted onto the webpage! Every anchor explicitly declares one of **3 equal-status roles**:
+1. **`evoke` (Mood & Mental Association — Never Needs to Appear on the Page)**: An industrial object, painting, museum plate, architectural light study, zine spread, or cartoon desk scene. Visitors never see the reference image in HTML, yet the layout rhythm, materials, whitespace, typography, and interactions immediately evoke that exact world.
+2. **`translate` (Craft & Motif Translation — Borrow Local Tactile Language)**: Distill markings, framing, typography indices, glaze, perforations, dial ticks, wax seals, or color cadence from the anchor directly into UI components and micro-props.
+3. **`feature` (On-Stage Subject — Anchor Directly Enters the Composition)**: The anchor itself (or a bespoke image from the same world) acts as the physical centerpiece in the hero or key showcase.
+
+**How to Avoid Boring Mean-Convergence (Open-Ended Divergence Protocol):**
+Never pick from a canned dropdown of styles. Instead:
+1. Explicitly list the **Top 3 Visual Clichés** of the user's industry and put them on `brand.banCliches` (e.g., for AI tools: purple-blue neon mesh, glowing brain, floating chat bubble mockup).
+2. Unless the user already supplied 1–3 reference images, propose **3 wildly orthogonal visual worlds** spanning completely different artistic traditions (e.g., tactile industrial hardware / museum archival print or woodblock / playful 3D clay, glass or velvet / vintage transit ephemera / warm hand-painted storybook / stark Swiss sculpture). Each option describes concrete **1–3 visual anchors**, not vague adjectives.
+3. Acquire 1–3 real anchor images locally (e.g. `assets/anchors/`) from **whichever visual universe actually fits the product** — NEVER default blindly to classical/museum art:
+   - **Contemporary 3D / Pop / Toy / Packaging** (glossy vinyl/clay 3D, playful craft cans, risograph stickers, tactile editorial lighting — ideal for consumer, social, pet, food/bev, Gen-Z apps)
+   - **Street / Architectural / Editorial Film Photography** (35mm daylight, sunlit concrete, Tokyo rain, studio macro objects, café tables)
+   - **Modern Graphic Print & Everyday Industrial Objects** (vintage transit tickets, cassette J-cards, translucent retro electronics, machined aluminum dials, stationery)
+   - **User's own images**: Dribbble/Pinterest refs, brand photography, screenshots or sketches they love
+   - **Zero-API-Key Curated Studio & Open Museum CC0**: Pull from Nibbo Studio (`165` curated photos & cutouts), Wikimedia CC0, or Open Museum CC0 (`--source museum`, 195,000+ works from Cleveland Museum of Art & Art Institute of Chicago — great when classical craft/print/ceramics fits):
+     ```bash
+     # Search Nibbo Studio curated photography & transparent 3D cutouts
+     npx -y nibbo-cli@latest media search "<query>" --count 4 [--kind cutout|photo] [--tone light|dark|vivid]
+     npx -y nibbo-cli@latest media fetch "<query>" --out assets/anchors --count 3 [--source studio|wikimedia|museum|all]
+
+     # Optional: search Open Museum CC0 when fine-art / ceramics / prints fit the brand
+     npx -y nibbo-cli@latest media search "brass clock" --source museum --count 4
+     ```
+
+### Step 2 · Vision-Native Deconstruction → `.nibbo/anchor-dna.json`
+**Open and LOOK AT all 1–3 anchor images directly with your vision encoder.** Do NOT guess from filenames. Author `.nibbo/anchor-dna.json` (scaffold starter with `npx -y nibbo-cli@latest anchor init --brand "<Name>" <img1> [img2]`):
+- **`anchors[i]`**: exact `path`, `role` (`evoke` | `translate` | `feature`), `whatItEvokes` (what a stranger should feel/associate), and `visualNotes` (lighting direction, matte vs specular gloss, edge crispness, humor/restraint observed directly in the pixels).
+- **`palette`**: color seeds pulled by your eyes from the anchor world (`bg`, `surface`, `ink`, `muted`, `accent`, `onAccent`, `contrastBandBg`, `contrastBandInk`).
+- **`spatialStage`**:
+  - `heroConcept`: bespoke first-screen composition grown from these specific anchors (never a fixed 4-layout enum).
+  - `sectionContinuity`: how Sections 2–4 sustain the exact same physical world so the lower half of the page **NEVER** collapses into generic white cards.
+- **`derivedAtoms`**:
+  - `surfacePhysics`: physical material feel (paper grain, frosted glass, enamel gloss, hairline ink, matte ceramic, anodized alloy, etc.).
+  - `signatureProps`: at least 1–3 bespoke interactive UI props/controls born directly from details in the anchors (e.g., vernier dial switch, tilted wax-seal letter card, hanging ornament toggle, serrated ticket stub, mechanical flip counter).
+  - `motionFeel`: real-world movement character derived from the anchor's physical mass and mood.
+
+### Step 3 · Anchor-Conditioned Visual Craft (NEVER Fake Visuals with Cheap CSS/SVG!)
+**Critical Anti-Mediocrity Lesson:** Going straight from a great reference painting (`evoke`) into raw CSS rectangles, rotated `linear-gradient` stripes, empty gradient cards, or crude hand-coded `<svg>` diagrams produces flat 5.5/10 programmer pages that lose the soul of the artwork.
+- **When an image-generation tool is available**: Use the 1–3 Visual Anchors as **art-direction reference (`--ref`)** to produce **1–2 bespoke, high-craft physical visual plates** belonging to that evoked world (with deliberate calm negative space reserved for monumental typography, zero baked-in UI text, zero borders). For example: from a 1923 Bauhaus lithograph (`evoke`), generate a museum-lit brass-and-glass kinetic desk sculpture on matte plaster; from an 1830s woodblock print (`translate`), generate a sunlit washi desk still life with carved stamp & brass cassette charm.
+- **Compose Full-Stage, Not 50/50 Boxes**: Let the bespoke visual plate own the full viewport stage (`100% × 900px`) with serene monumental display typography and a restrained interactive control bar resting naturally on the scene—avoid collapsing back into `grid-template-columns: 1fr 1fr` left-text + right-bordered-card templates.
+- **When zero image-gen API key is available**: Pull genuine studio photography, transparent 3D cutouts, or CC0 museum plates via `nibbo media`—never fill cards with empty CSS gradients.
+
+### Step 4 · Mathematical OKLCH Lock & Portable `DESIGN.md` Compilation
+Run deterministic code ONLY for precision math and cross-page memory:
+```bash
+npx -y nibbo-cli@latest anchor lock
+```
+This validates `.nibbo/anchor-dna.json`, mathematically calibrates WCAG AA/AAA contrast in OKLCH (without mutating the anchor's hue soul), and writes:
+- `.nibbo/tokens.json` & `.nibbo/tokens.css` (DTCG tokens compatible with `nibbo export` to CSS/Tailwind/TS/Flutter/SwiftUI/Compose/WXSS)
+- `DESIGN.md` & `.nibbo/DESIGN.md` (100% portable `DESIGN.md` standard enriched with the Visual Anchor Manifesto, `evoke/translate/feature` rules, banned clichés, and derived props)
+- `.nibbo/lock.json` (arms `nibbo drift-check` and `nibbo gate` across future sessions)
+
+### Step 5 · Build + Multi-State Adversarial Self-Critique (`anchor compare` + `gate`)
+Build Desktop (`1440×900`) and Mobile (`390×844`) faithfully from `DESIGN.md` and `.nibbo/tokens.css`, exposing `data-nibbo-demo-trigger` on your primary live physics/tactile interaction control. Then run BOTH deterministic engineering checks and Multi-State Vision Self-Review:
+```bash
+# 1. Generate multi-state Anchor vs. Resting vs. Live Interaction contact sheet (.nibbo/anchor-compare.jpg)
+npx -y nibbo-cli@latest anchor compare index.html
+
+# 2. Run static + real headless Chrome 3-viewport Finish Gate
+npx -y nibbo-cli@latest gate index.html
+```
+**MANDATORY — Open `.nibbo/anchor-compare.jpg` with your vision tool** (Left = original 1–3 Visual Anchors; Right = Resting Hero vs. Live Interactive Hero `ALIVE ✓` + Lower Band + `390×844` Mobile) and grade yourself ruthlessly:
+1. **Screenshot-Proof Moat**: If a stranger takes 1 screenshot of the anchor (or hero) and drops it into vanilla AI, would their clone completely fail to match our live physics, separated visual depth, and tactile craft? If NOT → **tear down and rebuild; never patch**.
+2. **World Fidelity**: Even when anchors are `evoke`-only (never pasted into HTML), does a stranger looking at the right column immediately feel and associate the craft, restraint, humor, or mood of the left column?
+3. **Lower-Band Continuity**: Did the lower band stay inside the same tactile world, or silently fall back to generic AI cards?
+4. **Zero Pixel Defects**: Any headline clipping, awkward overlap, weak contrast, or broken mobile sizing?
 
 ---
 
-## Zero-API-Key Visual Fallback (`nibbo media` & `nibbo icons`)
+## Fast-Track Alternatives (When the User Wants Instant Preset Picking)
 
-**Hard Prohibition:** When no image-generation API key is available, **NEVER** draw crude hand-drawn cartoon/placeholder inline `<svg>` illustrations (giant blobs, fake product illustrations, or stick-figure hero graphics) and **NEVER** invent unverified third-party image URLs. Browser gate rule `BR-07` flags oversized decorative inline `<svg>` elements on photo-starved pages (`FAIL` on `place`/`commerce` trades).
-
-Instead, fetch verified commercial-safe photography and crisp real icons with **zero API keys**:
-
-### 1. Commercial-Safe Studio Photography (`nibbo media`)
-Nibbo ships an offline-indexed catalog of **164 vetted commercial-safe studio photos** across 15 trades (hosted reliably in China and globally on `https://nibbo.jinglan.org`) plus optional live no-key Wikimedia Commons CC0/CC-BY search:
+### Track B · Visual Pick via Live Studio (`nibbo recommend` + `nibbo flow`)
+Best when the user prefers browsing 58 live-synced systems (7 Free + 51 Original Commercial Pro) visually and clicking to lock:
 ```bash
-# Inspect matching trade photography (add --live to also search CC0/CC-BY Wikimedia Commons)
-npx -y nibbo-cli@latest media search <trade-or-query> --count 4 --tone light|dark|vivid --json
+npx -y nibbo-cli@latest recommend "<concise user product brief>" --write-draft --json
+npx -y nibbo-cli@latest flow --once
+```
+*(Or browse `https://nibbo.jinglan.org/studio` and `https://nibbo.jinglan.org/art-library/`, or call Remote MCP `recommend_systems`.)*
 
-# Download verified local images (validates HTTP 200, image/* MIME, 5 KB..2 MB) & record .nibbo/media-credits.json
-npx -y nibbo-cli@latest media fetch <trade-or-query> --out assets/photos --count 3 --tone light|dark|vivid
+### Track C · Guarded Anti-Repeat Deal (`nibbo deal`)
+Best for rapid autonomous terminal builds with hard industry guardrails & 8-run anti-repeat history:
+```bash
+npx -y nibbo-cli@latest deal --trade <trade> --tone calm|balanced|bold [--platform web|mobile|all] [--brand "#HEX"] [--pick 1] --write
+```
 
-# Emit a clean single-line expandable footer credit block
+---
+
+## Zero-API-Key Visual Assets (`nibbo media` & `nibbo icons`)
+
+**Hard Prohibition:** Never draw crude hand-coded cartoon/placeholder inline `<svg>` illustrations (fake laptops, generic blobs, stick figures) and never invent unverified third-party image URLs (`BR-07` flags oversized decorative inline `<svg>` on photo-starved pages).
+
+### 1. Multi-Source Commercial-Safe Media (`nibbo media`)
+- **Nibbo Studio Library** (`167` curated photos & transparent cutouts hosted reliably globally & in China)
+- **Open Museum CC0 (`--source museum`)**: 195,000+ public-domain works from Cleveland Museum of Art & Art Institute of Chicago (sculptures, woodblock prints, ceramics, modernist design, textiles & brass instruments) — ideal for unique `evoke` and `translate` visual anchors!
+- **Wikimedia Commons (`--source wikimedia` / `--live`)**: CC0 / CC-BY verified photography
+- **Optional Cutout Utility (`nibbo media cutout`)**: Strictly optional — use ONLY when a specific foreground object (`role: "feature"`) is intended to float cleanly without a rectangular frame:
+```bash
+npx -y nibbo-cli@latest media search "<query>" --source studio|museum|wikimedia|all [--kind cutout|photo] --count 4
+npx -y nibbo-cli@latest media fetch "<query>" --source studio|museum|wikimedia|all --out assets/anchors --count 3
+npx -y nibbo-cli@latest media cutout assets/raw-object.png assets/object-cutout.webp [--tolerance 36]
 npx -y nibbo-cli@latest media credits --format html
 ```
-Use the downloaded local paths (`assets/photos/<id>.jpg`) directly in `<img>` tags with explicit `width`, `height`, and descriptive `alt` text.
 
 ### 2. Real Brand & UI SVG Icons (`nibbo icons`)
-Never guess brand logo paths or hand-code messy UI icons:
 ```bash
-# Fetch specific brand (Simple Icons) or UI (Lucide) SVGs locally (add --color for authentic brand hex fill)
 npx -y nibbo-cli@latest icons fetch github stripe figma check arrow-right --out assets/icons --color
-
-# Or declare data-nibbo-icon="<name>" (or data-icon="<name>") in HTML/JSX/Vue/Svelte and auto-scan:
 npx -y nibbo-cli@latest icons scan index.html --out assets/icons
 ```
-Supports 42 brand icons (GitHub, Stripe, Figma, Vercel, Linear, WeChat, Alipay, Xiaohongshu, Bilibili, OpenAI, Anthropic, Apple, React, Vue, Tailwind, etc.) and 51 Lucide UI icons (with 20 offline fallback SVGs so local builds never stall).
+Supports 42 brand icons (Simple Icons) and 51 UI icons (Lucide) with offline fallbacks.
 
 ---
 
-## Gate 1 · Plain-Business Brainstorm → `.nibbo/brief.md` (or `PRODUCT.md`)
+## Curated Reference Catalog (`https://nibbo.jinglan.org`)
 
-Never ask founders abstract design jargon ("serif vs sans", "border-radius", "spacing scale"). Ask at most **4 plain-business questions** in one turn (or infer and confirm concisely if the user already gave enough context):
-1. **Result**: What concrete outcome should a visitor feel in the first 3 seconds?
-2. **Painful status quo**: What is annoying, slow, or costly about how they solve this today?
-3. **Undeniable proof**: What real visual evidence proves it on screen 1 (live demo, real studio product photo, live telemetry, interactive workbench)?
-4. **Single action**: What is the ONE primary action they should take next?
-
-Write `.nibbo/brief.md` (compatible with `PRODUCT.md`) with:
-- A punchy result headline (`<= 14` Chinese chars / `<= 8` English words)
-- **The One Unforgettable Hero Proof** (zero left-text + right-placeholder-box clones)
-- **4–5 Heterogeneous Page Beats** where no two adjacent bands repeat the same layout skeleton
-- **Anti-Slop Copy Redlines**: Zero hollow corporate buzzwords, zero exaggerated hype adjectives, zero "it's not X, it's Y" contrast clichés, and zero generic English SaaS hype verbs (automatically enforced by `nibbo gate` and `nibbo check --slop`).
+- **7 Free Systems (Zero Sign-Up)**:
+  - **6 Iconic Classic Brand Benchmarks** (`/showcase/brand-<slug>/`, raw `/brands/<slug>/DESIGN.md`, 520+ line WCAG-verified `DESIGN.md v2`): `brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel`.
+  - **1 Seasonal Free Showcase**: `winter-holiday` (`NOËL WISH` 3D velvet tree poster depth).
+- **31 Original Commercial Pro Websites** (`/showcase/<id>/`, requires verified Pro auth): `pomo-fizz`, `synth-mono`, `vector-db`, `musee-verre`, `koma-optics`, `forma-saas`, `solace-bio`, `manatee-grid`, `riso-studio`, `travertine-stay`, `cobalt-fintech`, `botanical-atelier`, `neo-summit`, `nordic-studio`, `ember-grill`, `velour-skin`, `vital-pack`, `apex-velo`, `volt-ride`, `kinetic-fit`, `orbit-growth`, `freight-os`, `prism-stake`, `whisker-lab`, `matcha-kyoto`, `clay-craft`, `ledger-card`, `cloud-mesh`, `film-archive`, `studio-type`, `atelier-edu`.
+- **20 Interactive 4-Screen Mobile Apps (Pro)** (`/systems/<id>/app.html`, 80 screens total, requires verified Pro auth): `paws-club`, `kinetix-pay`, `cargo-pulse`, `voxa-ai`, `tempo-day`, `mori-shop`, `luma-cam`, `nori-sound`, `alpin-trail`, `savor-table`, `folio-cast`, `atelier-home`, `atlas-transit`, `mint-crypto`, `muse-ticket`, `bloom-habit`, `pulse-health`, `forge-dev`, `loom-social`, `velvet-cafe`.
+- **140 Visual & Motion Art Direction Library** (`/art-library/`): 24 art packs, 16 layout concepts, 18 bilingual type pairings, 20 WCAG color rhythms, 30 graphic motifs, 32 reduced-motion-safe motion presets.
 
 ---
 
-## Gate 2 · Curated Catalog Reference (50 Universal Systems + 140 Art & Motion Assets)
+## Craft Hygiene, Browser Finish Gate & Multi-Turn Lock
 
-Inspect live previews at `https://nibbo.jinglan.org/studio`, the 140-asset visual library at `https://nibbo.jinglan.org/art-library/`, and 27 interactive components at `https://nibbo.jinglan.org/components`:
+### Modern Web & Anti-Slop Standards
+- **Kill 1st & 2nd-gen AI clichés**: Zero purple-indigo neon glows, zero emoji headings, zero decorative status pills above H1, zero mechanical 3-column equal icon cards, zero "it's not X, it's Y" marketing copy.
+- **Modern Web Hygiene**: Fluid `rem`-based `clamp()` type (keep spaces around `+`/`-`), `100%`/`100dvh` (never `100vw`), `overflow-x: clip`, `display: block` on `<img>`/`<svg>`, `fetchpriority="high"` on LCP hero (never paired with `loading="lazy"`), native `<dialog>`, `:user-invalid`, `@media (prefers-reduced-motion: reduce)`, `44px+` mobile touch targets.
 
-### 30 Universal Commercial Websites (`/showcase/<id>/`)
-- `musee-verre` (`海报景深 · 锐角画册` / `Poster Depth · Sharp Editorial`, `Musée Verre`)
-- `koma-optics` (`工业暗房 · 精密配置器` / `Industrial Darkroom · Precision Configurator`, `KOMA M-01`)
-- `forma-saas` (`瑞士网格 · 实时云台` / `Swiss Grid · Live Telemetry SaaS`, `FORMA CLOUD`)
-- `solace-bio` (`暗场电影 · 3D 磨砂玻璃` / `Dark Cinema · 3D Frosted Glass`, `SOLACE BIO`)
-- `manatee-grid` (`等距世界 · 通栏插画` / `Isometric World · Full-Bleed Illustration`, `MANATEE GRID`)
-- `riso-studio` (`孔版叠印 · 可变字排` / `Riso Overprint · Variable Type Lab`, `印物 RISO`)
-- `travertine-stay` (`洞石度假 · 地中海日光与直订日历` / `Travertine Resort · Sunlit Booking Editorial`, `CASA SOLIS`)
-- `cobalt-fintech` (`深海金科 · 机构账本与汇率引擎` / `Cobalt Fintech · Treasury & FX Engine`, `COBALT LEDGER`)
-- `botanical-atelier` (`植本香氛 · 铜版雕线与原料档案` / `Botanical Apothecary · Engraving & Dossier`, `HERBARE`)
-- `neo-summit` (`先锋峰会 · 霓虹海报与议程票务` / `Avant Summit · Neon Poster & Schedule`, `NEO SUMMIT`)
-- `nordic-studio` (`北欧建筑 · 清水混凝土与作品档案` / `Nordic Architecture · Concrete Monograph`, `NORD ARCH`)
-- `clay-craft` (`软陶积木 · 柔和手账与消费工具` / `Tactile Clay · Playful Tool & Journal`, `CLAY KIT`)
-- `ember-grill` (`炭火熟成 · 焦糖棕黑与高对比牛排餐饮官网` / `Charcoal Grill · Dry-Aged Steakhouse`, `EMBER 38°`)
-- `velour-skin` (`奶油珊瑚 · 柔焦美妆与成分实验室独立站` / `Coral Velour · Botanical Beauty DTC`, `VELOUR LAB`)
-- `vital-pack` (`电光青柠 · 补剂配方与周期订阅独立站` / `Electric Lime · Daily Supplement DTC`, `VITAL+`)
-- `apex-velo` (`赛道猩红 · 碳纤维公路车与几何配置` / `Track Scarlet · Aero Carbon Bike DTC`, `APEX R-09`)
-- `volt-ride` (`电光酸黄 · 城市电助力单车与续航地图` / `Acid Volt · Urban E-Bike Mobility`, `VOLT CITY`)
-- `kinetic-fit` (`熔岩橙黑 · 体能训练计划与数据看板` / `Lava Orange · Athletic Workout Planner`, `KINETIC PRO`)
-- `orbit-growth` (`暖杏紫罗兰 · 个人成长与习惯仪表盘官网` / `Apricot Violet · Personal Growth Web App`, `ORBIT OS`)
-- `freight-os` (`信号黄黑 · 跨境物流与全球供应链调度官网` / `Signal Yellow · Global Logistics Platform`, `FREIGHT OPS`)
-- `prism-stake` (`深空霓虹蓝 · 加密质押与多链收益控制台官网` / `Deep Cobalt · Crypto Staking Terminal`, `PRISM VAULT`)
-- `whisker-lab` (`暖橘奶酪 · 鲜粮定制与宠物健康独立站` / `Tangerine Cream · Fresh Pet Nutrition DTC`, `WHISKER CO`)
-- `matcha-kyoto` (`宇治茶绿 · 石磨抹茶与器物订阅官网` / `Uji Emerald · Stone-Milled Matcha House`, `UJI NO.4`)
-- `synth-mono` (`包豪斯三原色 · 桌面合成器与模块化声学官网` / `Bauhaus Primary · Tactile Desktop Synth`, `MONO-04`)
-- `vector-db` (`终端磷绿 · 高吞吐向量检索与开发者平台` / `Phosphor Dark · Vector Engine & Docs`, `QGRID DB`)
-- `ledger-card` (`勃艮第酒红 · 企业差旅卡与报销审批` / `Burgundy Gold · Corporate Card & Expense`, `VERMILLION`)
-- `cloud-mesh` (`电光紫蓝 · 全球边缘计算与实时节点网络` / `Electric Indigo · Global Edge Cloud`, `AETHER EDGE`)
-- `film-archive` (`柯达琥珀 · 独立电影节与胶片放映厅` / `Kodak Amber · Indie Cinema & Film Archive`, `REEL 35MM`)
-- `studio-type` (`克莱因蓝白 · 独立字体铸造厂与试排台` / `Klein Foundry · Variable Type Specimen`, `KLEIN TYPE`)
-- `atelier-edu` (`陶土芥末黄 · 独立设计工作坊与训练营` / `Terracotta Mustard · Design Craft Cohort`, `CAMP CRAFT`)
+### Real Headless Chrome Finish Gate (`nibbo gate` & Stop Hook)
+Enforces `ST-TOKENS`, `ST-SLOP`, `ST-MOBILE`, `ST-DRIFT`, and live browser rules `BR-01..BR-09` (zero console errors, zero broken assets/images, zero horizontal overflow on `1440×900` / `768×1024` / `390×844`, visible hero, live WCAG AA contrast, anti-lazy-SVG guard, mobile tap targets, industry guardrails).
+- Claude Code `Stop` hook runs automatically (3-round bounce cap via `.nibbo/gate-state.json`); install into repo with `npx -y nibbo-cli@latest agents sync --hooks`.
 
-### 20 Interactive 4-Screen Mobile Apps (`/systems/<id>/app.html`)
-- **Finance & Tools (5)**: `kinetix-pay`, `voxa-ai`, `mint-crypto`, `forge-dev`, `cargo-pulse`
-- **Media & Visuals (5)**: `luma-cam`, `nori-sound`, `folio-cast`, `muse-ticket`, `loom-social`
-- **Life & Productivity (7)**: `tempo-day`, `savor-table`, `mori-shop`, `atelier-home`, `bloom-habit`, `velvet-cafe`, `paws-club`
-- **Travel & Health (3)**: `alpin-trail`, `atlas-transit`, `pulse-health`
-
-### 140 Visual & Motion Art Direction Library (`https://nibbo.jinglan.org/art-library/`)
-1. **24 Art Direction & Image Prompt Packs** (commercial-safe photography, 3D glass, editorial paper, architectural, illustration)
-2. **16 Non-AI Layout Archetypes** (asymmetric poster depth, split worlds, 0px museum grids, editorial bands)
-3. **18 Display Font Pairings** (commercial-safe SIL OFL CJK + Latin display, body, monospace)
-4. **20 WCAG-Verified 4-Band Color Rhythms** (pre-audited AA/AAA contrast cascades)
-5. **30 Graphic Motifs** (hairline cinema grids, corner registration marks, serrated ticket stubs, frosted pills, tabular spec ledgers)
-6. **32 Reduced-Motion-Safe Motion Presets** (`@media (prefers-reduced-motion: no-preference)` CSS + JS recipes)
-
-**Agent Rule**: Whenever the user supplies a Markdown recipe copied from `/art-library/` (Sections 1–6) or a `.nibbo/deal.json`, implement every locked layout beat, color band, font pairing, graphic motif, and reduced-motion-safe motion recipe verbatim without substituting defaults.
+### Multi-Turn Consistency & Portable `DESIGN.md` Export
+- Lock after Round 1: `npx -y nibbo-cli@latest lock --entry index.html` (or `nibbo anchor lock`).
+- On every follow-up page: read `DESIGN.md` + `.nibbo/tokens.css`, reuse tokens verbatim, and verify with:
+  ```bash
+  npx -y nibbo-cli@latest drift-check <new-page>
+  npx -y nibbo-cli@latest gate <new-page>
+  ```
+- Export any Nibbo project to portable `DESIGN.md` or 9 engineering stacks:
+  ```bash
+  npx -y nibbo-cli@latest export --to design-md,css,tailwind,ts,flutter,swiftui,compose
+  ```
 
 ---
 
-## Gate 3 · Build Craft + Browser Finish Gate (`nibbo gate` & Stop Hook)
-
-Build all required surfaces from one locked design specification (Desktop Web `index.html`, Independent Flagship Mobile `mobile.html`, and interactive components when requested).
-
-### Mandatory Anti-AI-Slop & Modern Web Craft Rules
-- **Kill 1st-gen AI slop**: Zero purple-indigo neon glows, zero emoji headings, zero 3-column generic icon cards.
-- **Kill 2nd-gen AI slop**: Never default to unrequested beige + terracotta serif boxes; never add decorative badge-dot pills above every headline, 3-stat hero metric bars on every page, or mechanical `01/02/03` equal cards.
-- **Modern Web Hygiene**: Fluid `rem`-based `clamp()` type (keep spaces around `+`/`-`), `100%`/`100dvh` (never `100vw`), `overflow: clip`, `display: block` on `<img>`/`<svg>`, `fetchpriority="high"` on LCP hero (never paired with `loading="lazy"`), native `<dialog>` with `overscroll-behavior: contain`, native `<input type="checkbox" switch>`, forced-colors-safe `aria-selected` pseudo-element borders on tabs, `:user-invalid` form validation, `@media (prefers-reduced-motion: no-preference)`, 44px+ mobile touch targets.
-
-### Mandatory Browser Finish Gate (`nibbo gate`)
-Never hand over Round 1 without running the deterministic **Browser Finish Gate** in real headless Chrome (zero Playwright/npm installs required):
-```bash
-# Run combined static + real headless Chrome 3-viewport audit (1440×900, 768×1024, 390×844 mobile)
-npx -y nibbo-cli@latest gate [entry-or-dir] [--url http://127.0.0.1:5173] [--shoot] [--json]
-
-# Or combine static token/mobile/slop scan with browser audit in one command:
-npx -y nibbo-cli@latest check --mobile --slop --browser
-```
-What `nibbo gate` enforces automatically:
-- **Static Rules**: `ST-TOKENS` (off-palette hex/font/radius), `ST-SLOP` (AI copy & layout clichés), `ST-MOBILE` (touch/viewport pitfalls), `ST-DRIFT` (drift against `.nibbo/lock.json`).
-- **Real Browser Rules (`1440×900`, `768×1024`, `390×844`)**:
-  - `BR-01` Zero uncaught JS exceptions or `console.error` (`FAIL`)
-  - `BR-02` Zero broken local assets (`HTTP >= 400`, `FAIL`)
-  - `BR-03` Zero broken or empty `<img>` elements (`complete && naturalWidth > 0`, `FAIL`)
-  - `BR-04` Zero horizontal overflow across Desktop, Tablet, and Mobile (`FAIL`)
-  - `BR-05` Visible above-the-fold hero (`h1` / hero never stuck at `opacity: 0`, `FAIL`)
-  - `BR-06` Live WCAG AA contrast spot-check on visible headings, body text, buttons, and links (`>= 4.5:1` normal / `>= 3.0:1` large, `FAIL`)
-  - `BR-07` Anti-lazy-SVG placeholder guard (flags large inline `<svg>` when page lacks real raster `<img>` — `FAIL` on `place`/`commerce` trades)
-  - `BR-08` Mobile usability at `390×844` (tap height, readable body text, `16px+` inputs)
-  - `BR-09` Industry guardrail check (blocks WebGL `<canvas>` on non-tech `place` trades, `FAIL`)
-- Pass `--shoot` to save `.nibbo/screenshots/{desktop-1440,mobile-390}.jpg` for visual self-review, or `--static-only` in headless CI without Chrome.
-
-### Automatic Stop Hook Enforcement (Up to 3 Rounds)
-When armed (`.nibbo/deal.json`, `.nibbo/lock.json`, or `.nibbo/tokens.json` + HTML entry present):
-- **Claude Code**: Triggered automatically via this skill's `hooks.Stop` frontmatter or `.claude/settings.local.json` (installed via `npx -y nibbo-cli@latest agents sync --hooks`). If any rule reports `FAIL`, outputs `{"decision":"block","reason":"Nibbo Gate (round N/3) ..."}` with exact rule IDs and fix hints so you fix defects before stopping.
-- **Codex / Generic Hook**: Run `npx -y nibbo-cli@latest gate --hook codex` (exits `2` with concise stderr summary on `FAIL`).
-- **Anti-Infinite-Loop Cap**: State is tracked in `.nibbo/gate-state.json`. After **3 bounce rounds**, the hook gracefully allows exit with a warning so sessions never loop forever.
-
----
-
-## Targeted Surgical Refinement Commands (Use When Iterating)
-
-When the user asks to adjust an existing page, apply **one targeted surgery** instead of rewriting everything:
-- **`bolder`** — Amplify typographic contrast, physical depth layers, or primary color presence without breaking brand tokens.
-- **`quieter`** — Strip visual noise, shadow clutter, and secondary badges while keeping focal hierarchy sharp.
-- **`distill`** — Cut redundant sections or repeated card rows so the single primary proof owns the screen.
-- **`typeset`** — Rebuild H1/H2/body/mono ratio (`>= 2.6×`), line-height, and measure (`<= 62ch`).
-- **`colorize`** — Replace washed-out greys with deliberate brand color-blocking or tinted surfaces from `.nibbo/tokens.css`.
-- **`delight`** — Upgrade ONE core interaction with tactile feedback (drag wipe, rubber-stamp approval, live scrubber, Undo toast).
-- **`critique`** — Run `nibbo gate --shoot`, inspect desktop + mobile screenshots, and fix the Top 3 pixel-level defects.
-- **`harden`** — Audit empty/error/loading states, `:user-invalid`, keyboard focus rings, reduced motion, and `390px` touch targets.
-
----
-
-## Gate 4 · Living Baseline Lock & Multi-Turn Consistency Gate
-
-### After Approving Round 1 (Lock the Ground Truth)
-```bash
-npx -y nibbo-cli@latest lock --entry index.html
-```
-Writes `.nibbo/lock.json` (approved palette hexes, tokens, fonts, stylesheets, shared UI classes) + `.nibbo/primitives.md` and syncs rules for Claude Code, Cursor, Codex, Trae, Antigravity, Copilot, Windsurf, etc.
-
-### On Every Fresh Chat / Follow-Up Page
-1. **Read First**: Read `.nibbo/brief.md` (`PRODUCT.md`), `.nibbo/taste.md` (`DESIGN.md`), `.nibbo/deal.json` (if present), and `.nibbo/primitives.md` before coding.
-2. **Reuse Verbatim**: Import locked stylesheets & `--nb-*` tokens; never invent off-palette hexes, new fonts, or a different nav bar.
-3. **Run Drift & Browser Gate before finishing**:
-```bash
-npx -y nibbo-cli@latest drift-check <new-page-or-file>
-npx -y nibbo-cli@latest gate <new-page-or-file>
-```
-Fix every `FAIL` / `✗` until `ok: true`, then verify side-by-side against the homepage.
-
----
-
-## CLI Reference (`nibbo-cli@0.7.0`), Live Catalog Sync & Remote MCP
-- **Industry-Guarded Anti-Repeat Dealer**: `npx -y nibbo-cli@latest deal --trade <trade> --tone calm|balanced|bold [--platform web|mobile|all] [--brand "#HEX"] [--count 3] [--pick 1] [--write] [--free-only] [--no-recent] [--json]`
-- **Real Headless Browser Finish Gate & Stop Hook**: `npx -y nibbo-cli@latest gate [entry-or-dir] [--url <url>] [--hook claude|codex] [--max-rounds 3] [--static-only] [--shoot] [--json]`
-- **Static + Browser Check**: `npx -y nibbo-cli@latest check [--mobile] [--slop] [--browser] [--strict] [--json]`
-- **Zero-API-Key Curated Photography**: `npx -y nibbo-cli@latest media search|fetch <query> [--out assets/photos] [--count 3] [--tone light|dark|vivid] [--live]` and `npx -y nibbo-cli@latest media credits [--format html|markdown|text]`
-- **Zero-API-Key Real Brand & UI Icons**: `npx -y nibbo-cli@latest icons fetch <names...> [--out assets/icons] [--color]` and `npx -y nibbo-cli@latest icons scan <file-or-dir> [--out assets/icons] [--color]`
-- **Smart Top-3 Recommender & Local Flow Studio**: `npx -y nibbo-cli@latest recommend "<brief>" --write-draft --open-flow --once` / `npx -y nibbo-cli@latest flow --once`
-- **Sync Rules & Install Claude Stop Hook**: `npx -y nibbo-cli@latest agents sync [--agents claude,cursor,codex|all] [--hooks]`
-- **Force Catalog Sync / Init / Theme / Export / Preview**: `sync`, `init --style <id>`, `theme add <name> --accent "#E8551E"`, `export --to css,tailwind,ts,js,scss,wxss,flutter,swiftui,compose`, `preview [path-or-url]`
+## CLI Reference (`nibbo-cli@0.8.0`) & Remote MCP
+- **Wish-to-World-Class & Anchor-Vision Engine**:
+  - `npx -y nibbo-cli@latest wish "<raw human wish>" [--brand "<Name>"] [--ref img1,img2]`
+  - `npx -y nibbo-cli@latest anchor init --brand "<Name>" [anchor1] [anchor2]`
+  - `npx -y nibbo-cli@latest anchor lock [--dna .nibbo/anchor-dna.json]`
+  - `npx -y nibbo-cli@latest anchor compare [index.html] [--interact "<selector>"] [--url <url>]`
+- **Media, Museum CC0 & Icons**:
+  - `npx -y nibbo-cli@latest media search|fetch <query> [--source studio|museum|wikimedia|all] [--kind cutout|photo] [--count 3] [--out assets/anchors]`
+  - `npx -y nibbo-cli@latest media cutout <input> [output.webp]` *(optional utility for `feature` objects)*
+  - `npx -y nibbo-cli@latest icons fetch <names...> [--out assets/icons] [--color]`
+- **Preset Tracks, Lock, Gate & Export**:
+  - `deal`, `recommend`, `flow --once`, `init --style <id>`, `theme add`, `export --to design-md,css,tailwind,ts,js,scss,wxss,flutter,swiftui,compose`, `lock`, `drift-check`, `gate`, `check`, `preview`, `agents sync --hooks`
 - **Remote MCP (`https://nibbo.jinglan.org/mcp`)**:
   - Claude Code: `claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp`
   - Codex: `codex mcp add nibbo --url https://nibbo.jinglan.org/mcp`
   - Cursor (`.cursor/mcp.json`): `{ "mcpServers": { "nibbo": { "url": "https://nibbo.jinglan.org/mcp" } } }`
-- **Pro activation & referrals**:
-  - Free includes 6 forever-free starter systems (3 websites: `forma-saas`, `travertine-stay`, `clay-craft`; 3 mobile apps: `voxa-ai`, `tempo-day`, `mori-shop`) + MIT `nibbo-cli`.
-  - Pro is a one-time Early-Bird Lifetime Buyout (`$19.9 / ¥99`, regular `$49 / ¥299`, zero subscriptions) unlocking all 50 universal systems (30 commercial websites + 20 mobile apps), 140 art & motion recipes, 27 components, Remote MCP, 3 giftable 7-day guest passes, and all future drops. 1v1 custom design systems start at `¥199 / $29` (includes Lifetime Pro).
-  - Upgrade at `https://nibbo.jinglan.org/?upgrade=lifetime&from=agent`, or sign in to share your referral link (5 activated friends = +30d Pro; 1 paying friend = +90d Pro), then run `npx -y nibbo-cli@latest login`.
+- **Pricing**: **58 systems total** — **7 Free** (6 classic brand benchmarks `brand-apple`..`brand-vercel` + seasonal `winter-holiday`) + MIT `nibbo-cli` with zero sign-up. **Pro Early-Bird Lifetime Buyout** (`$19.9 / ¥99` one-time, reg `$49 / ¥299`, zero subscriptions) unlocks all **51 original commercial Pro systems** (31 websites + 20 4-screen mobile apps), 140 art & motion recipes, 27 interactive components, Remote MCP Pro tools, and future drops at `https://nibbo.jinglan.org/#pricing` (run `npx nibbo-cli login` after upgrading).
 
----
-
-## User-Consented Feedback Loop (CLI & MCP)
-
-When the user explicitly mentions a missing industry template, a bug, a `gate` or `check` false positive, or a feature request for Nibbo:
-1. Solve their immediate design/coding task first.
-2. Then ask concisely: *"Want me to send this feedback / style request to the Nibbo team?"*
-3. **Only after the user explicitly confirms**, submit it with zero secrets or private source code:
-   ```bash
-   npx -y nibbo-cli@latest feedback --category <style|bug|check|agent|idea> --message "<concise summary>" --agent <your-agent-name>
-   ```
-   (Or call the Remote MCP tool `send_feedback`.) Never send feedback silently without consent.
+## User-Consented Feedback Loop
+Only after solving the user's task and getting explicit consent, submit feedback via `npx -y nibbo-cli@latest feedback --category <style|bug|check|agent|idea> --message "..." --agent <name>`.
 
 Support: support@jinglan.org · Terms: https://nibbo.jinglan.org/terms

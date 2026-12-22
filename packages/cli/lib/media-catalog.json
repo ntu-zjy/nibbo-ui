@@ -1,0 +1,5950 @@
+{
+  "schema": "nibbo.media-catalog/v1",
+  "siteOrigin": "https://nibbo.jinglan.org",
+  "count": 165,
+  "trades": [
+    "architecture",
+    "audio",
+    "beauty",
+    "bike",
+    "botanical",
+    "cafe",
+    "cinema",
+    "fintech",
+    "fitness",
+    "logistics",
+    "pet",
+    "restaurant",
+    "saas",
+    "supplements",
+    "typography"
+  ],
+  "entries": [
+    {
+      "id": "pack-photo-cinema-motion",
+      "trades": [
+        "cinema",
+        "fitness",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "电影感",
+          "慢门光影",
+          "运动",
+          "暗绿",
+          "胶片摄影",
+          "动态模糊",
+          "素材包"
+        ],
+        "en": [
+          "cinema",
+          "motion-blur",
+          "sport",
+          "emerald-dark",
+          "35mm-film",
+          "editorial-photo",
+          "pack"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/photo-cinema-motion.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗绿电影感 1/15 秒慢门动态光影摄影",
+        "en": "Deep emerald slow-shutter cinematic motion-blur photograph"
+      }
+    },
+    {
+      "id": "pack-photo-cutout-editorial",
+      "trades": [
+        "beauty",
+        "typography",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "高定人像",
+          "无影骨白",
+          "杂志摄影",
+          "时尚",
+          "雕塑感",
+          "棚拍",
+          "素材包"
+        ],
+        "en": [
+          "editorial-portrait",
+          "fashion",
+          "bone-white",
+          "studio-cutout",
+          "couture",
+          "sculpture",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/photo-cutout-editorial.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "骨白无影棚拍高定杂志感雕塑轮廓摄影",
+        "en": "High-fashion editorial studio cutout on solid bone-white backdrop"
+      }
+    },
+    {
+      "id": "pack-photo-limestone-sun",
+      "trades": [
+        "architecture",
+        "botanical",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "地中海",
+          "石灰岩",
+          "洞石",
+          "午后光影",
+          "酒店",
+          "建筑摄影",
+          "亚麻",
+          "素材包"
+        ],
+        "en": [
+          "limestone",
+          "travertine",
+          "sunlit",
+          "mediterranean",
+          "hotel",
+          "architecture",
+          "linen",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/photo-limestone-sun.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "地中海暖米石灰岩庭院与午后斜阳阴影摄影",
+        "en": "Sunlit Mediterranean honed limestone courtyard with crisp diagonal shadows"
+      }
+    },
+    {
+      "id": "pack-photo-darkroom-metal",
+      "trades": [
+        "bike",
+        "audio",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "暗房",
+          "工业金属",
+          "阳极铝",
+          "微距",
+          "硬件",
+          "轮廓光",
+          "玄武岩",
+          "素材包"
+        ],
+        "en": [
+          "darkroom",
+          "anodized-metal",
+          "hardware",
+          "industrial",
+          "macro",
+          "rim-light",
+          "precision",
+          "pack"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/photo-darkroom-metal.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗房硬光哑光黑阳极铝滚花与原铜环微距摄影",
+        "en": "Darkroom macro of matte black anodized aluminum and brushed copper ring"
+      }
+    },
+    {
+      "id": "pack-photo-nordic-concrete",
+      "trades": [
+        "architecture",
+        "fintech",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "北欧",
+          "清水混凝土",
+          "极简建筑",
+          "阴天柔光",
+          "冷灰",
+          "机构",
+          "素材包"
+        ],
+        "en": [
+          "nordic",
+          "concrete",
+          "minimal-architecture",
+          "overcast",
+          "institutional",
+          "quiet",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/photo-nordic-concrete.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "北欧阴天漫射光下的浅灰清水混凝土建筑立面",
+        "en": "Serene Nordic pale concrete architecture under soft overcast daylight"
+      }
+    },
+    {
+      "id": "pack-photo-film-documentary",
+      "trades": [
+        "cafe",
+        "restaurant",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "胶片纪实",
+          "手冲咖啡",
+          "橡木桌",
+          "陶器",
+          "暖窗光",
+          "生活感",
+          "手作",
+          "素材包"
+        ],
+        "en": [
+          "35mm-film",
+          "coffee",
+          "artisan-table",
+          "stoneware",
+          "warm-window",
+          "documentary",
+          "craft",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/photo-film-documentary.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "35mm 暖调窗光橡木桌与手工陶杯手冲生活纪实",
+        "en": "Warm 35mm film documentary of sunlit oak table, stoneware cup, and raw linen"
+      }
+    },
+    {
+      "id": "pack-3d-emerald-glass",
+      "trades": [
+        "beauty",
+        "supplements",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "3D玻璃",
+          "磨砂翠绿",
+          "焦散光斑",
+          "护肤",
+          "香氛",
+          "生物科技",
+          "器皿",
+          "素材包"
+        ],
+        "en": [
+          "3d-glass",
+          "frosted-emerald",
+          "caustics",
+          "skincare",
+          "fragrance",
+          "biotech",
+          "vessel",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/3d-emerald-glass.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "3D 磨砂鼠尾草翠绿玻璃器皿与浅薄荷灰台面焦散",
+        "en": "3D frosted emerald glass vessel casting caustic light on pale mint-gray plinth"
+      }
+    },
+    {
+      "id": "pack-3d-liquid-chrome",
+      "trades": [
+        "saas",
+        "fintech",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "液态铬银",
+          "3D雕塑",
+          "莫比乌斯",
+          "AI基础设施",
+          "科技",
+          "金属质感",
+          "素材包"
+        ],
+        "en": [
+          "liquid-chrome",
+          "3d-sculpture",
+          "metallic",
+          "ai-infra",
+          "fintech",
+          "silver-ribbon",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/3d-liquid-chrome.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "浅灰白棚拍背景下的冷银拉丝液态铬几何雕塑",
+        "en": "Sculptural 3D liquid-chrome silver torus hovering over clean light studio sweep"
+      }
+    },
+    {
+      "id": "pack-3d-anodized-hardware",
+      "trades": [
+        "bike",
+        "audio",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "阳极铝",
+          "硬件模块",
+          "工业设计",
+          "博朗风",
+          "旋钮",
+          "微孔",
+          "3D渲染",
+          "素材包"
+        ],
+        "en": [
+          "anodized-aluminum",
+          "hardware",
+          "industrial-design",
+          "rotary-dial",
+          "braun",
+          "3d-render",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/3d-anodized-hardware.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "哑光暖灰阳极氧化铝硬件模块与陶土橙旋钮 3D 棚拍",
+        "en": "Precision-machined warm-gray anodized aluminum module with matte terracotta dial"
+      }
+    },
+    {
+      "id": "pack-3d-travertine-monolith",
+      "trades": [
+        "architecture",
+        "typography",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "粗粝洞石",
+          "陶瓷静物",
+          "3D雕塑",
+          "室内软装",
+          "画廊",
+          "中性石色",
+          "素材包"
+        ],
+        "en": [
+          "travertine",
+          "ceramic",
+          "monolith",
+          "still-life",
+          "interior",
+          "gallery",
+          "3d-study",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/3d-travertine-monolith.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "多孔米色洞石几何碑块与哑光炭黑粗陶柱静物 3D",
+        "en": "Honed porous beige travertine monolith and ribbed charcoal ceramic still life"
+      }
+    },
+    {
+      "id": "pack-3d-iridescent-prism",
+      "trades": [
+        "saas",
+        "supplements",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "光学棱镜",
+          "折射焦散",
+          "纯白底",
+          "AI研究",
+          "数据平台",
+          "3D晶体",
+          "素材包"
+        ],
+        "en": [
+          "optical-prism",
+          "refraction",
+          "pure-white",
+          "ai-research",
+          "data",
+          "crystal-3d",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/3d-iridescent-prism.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "纯白影棚内折射钴蓝与琥珀光带的半磨砂光学棱镜",
+        "en": "Semi-frosted optical glass prism refracting subtle cobalt and amber light on pure white"
+      }
+    },
+    {
+      "id": "pack-3d-matte-clay",
+      "trades": [
+        "typography",
+        "saas",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "哑光软陶",
+          "微缩静物",
+          "手账",
+          "桌面工具",
+          "陶土色",
+          "教育",
+          "3D素材包"
+        ],
+        "en": [
+          "matte-clay",
+          "miniatures",
+          "tactile",
+          "journal",
+          "productivity",
+          "terracotta",
+          "3d-pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/3d-matte-clay.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖陶土、奶白与鼠尾草绿哑光软陶桌面微缩静物",
+        "en": "Handcrafted matte clay studio desk miniatures in warm terracotta, cream, and sage"
+      }
+    },
+    {
+      "id": "pack-illus-isometric-town",
+      "trades": [
+        "saas",
+        "architecture",
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "等距插画",
+          "清晰线稿",
+          "微缩城镇",
+          "清洁能源",
+          "天蓝底",
+          "SaaS插画",
+          "素材包"
+        ],
+        "en": [
+          "isometric",
+          "ligne-claire",
+          "architecture-illus",
+          "cleantech",
+          "saas",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-isometric-town.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "天蓝画布上的法比清晰线稿等距微缩建筑插画",
+        "en": "Isometric ligne-claire miniature architectural world on pastel sky-blue canvas"
+      }
+    },
+    {
+      "id": "pack-illus-stipple-mono",
+      "trades": [
+        "saas",
+        "typography",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "黑白点画",
+          "颗粒插画",
+          "炭笔",
+          "开发者工具",
+          "设计系统",
+          "单色",
+          "素材包"
+        ],
+        "en": [
+          "stipple",
+          "monochrome",
+          "charcoal",
+          "devtools",
+          "conceptual",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-stipple-mono.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "灰紫纸底上的深炭黑与粉笔白颗粒点画概念插画",
+        "en": "Monochrome charcoal and chalk stipple-grain conceptual illustration on muted ash"
+      }
+    },
+    {
+      "id": "pack-illus-copperplate-etch",
+      "trades": [
+        "typography",
+        "botanical",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "铜版雕版",
+          "复古细线",
+          "博物学",
+          "羊皮纸",
+          "独立出版",
+          "精品咖啡",
+          "素材包"
+        ],
+        "en": [
+          "copperplate",
+          "etching",
+          "engraving",
+          "parchment",
+          "archival",
+          "publishing",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-copperplate-etch.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖羊皮纸上的 18 世纪细密交叉排线铜版雕版插画",
+        "en": "Delicate 18th-century copperplate intaglio line etching on warm archival parchment"
+      }
+    },
+    {
+      "id": "pack-illus-riso-duotone",
+      "trades": [
+        "typography",
+        "cinema",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "孔版叠印",
+          "双色Riso",
+          "朱红钴蓝",
+          "网点颗粒",
+          "文化节",
+          "创意机构",
+          "素材包"
+        ],
+        "en": [
+          "risograph",
+          "duotone",
+          "vermilion-cobalt",
+          "overprint",
+          "festival",
+          "agency",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-riso-duotone.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "棉纸上荧光朱红与钴蓝轻微错版叠印的双色孔版插画",
+        "en": "Two-tone vermilion and cobalt Risograph overprint illustration with halftone grain"
+      }
+    },
+    {
+      "id": "pack-illus-gouache-courtyard",
+      "trades": [
+        "architecture",
+        "restaurant",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "厚涂水粉",
+          "地中海庭院",
+          "拱门",
+          "陶土暖影",
+          "旅居酒店",
+          "饮食文化",
+          "素材包"
+        ],
+        "en": [
+          "gouache",
+          "courtyard",
+          "mediterranean",
+          "painterly",
+          "hospitality",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-gouache-courtyard.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "冷压棉纸上的地中海午后暖阳厚涂水粉庭院建筑",
+        "en": "Matte gouache architectural courtyard painting with sunlit terracotta shadows"
+      }
+    },
+    {
+      "id": "pack-illus-axon-blueprint",
+      "trades": [
+        "bike",
+        "logistics",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "轴测蓝图",
+          "工程剖视",
+          "靛蓝晒图",
+          "硬科技",
+          "工业制造",
+          "技术插画",
+          "素材包"
+        ],
+        "en": [
+          "axonometric",
+          "blueprint",
+          "cyanotype",
+          "engineering",
+          "hardware",
+          "technical-illus",
+          "pack"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-axon-blueprint.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深靛蓝工程晒图纸上的纯白与冰蓝轴测爆炸结构蓝图",
+        "en": "Precision white-line axonometric cutaway blueprint on deep cyanotype indigo paper"
+      }
+    },
+    {
+      "id": "pack-illus-cutpaper-collage",
+      "trades": [
+        "typography",
+        "saas",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "手工剪纸",
+          "层叠拼贴",
+          "色卡纸",
+          "现代主义",
+          "教育",
+          "作品集",
+          "素材包"
+        ],
+        "en": [
+          "cut-paper",
+          "collage",
+          "cardstock",
+          "modernist",
+          "education",
+          "bold-color",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-cutpaper-collage.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "赭黄、森林绿与钴蓝厚磅艺术卡纸手工层叠剪纸拼贴",
+        "en": "Layered handmade archival cardstock cut-paper collage in ochre, forest green, and cobalt"
+      }
+    },
+    {
+      "id": "pack-illus-botanical-plate",
+      "trades": [
+        "botanical",
+        "beauty",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "植物图谱",
+          "博物水彩",
+          "标本构图",
+          "护肤香氛",
+          "有机茶饮",
+          "象牙棉纸",
+          "素材包"
+        ],
+        "en": [
+          "botanical-plate",
+          "herbarium",
+          "watercolor",
+          "skincare",
+          "organic-tea",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-botanical-plate.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "象牙棉纸上的博物馆级透明水彩植物图谱与棕黑细线",
+        "en": "Botanical herbarium watercolor and fine sepia ink specimen plate on ivory rag paper"
+      }
+    },
+    {
+      "id": "pack-illus-woodblock-poster",
+      "trades": [
+        "typography",
+        "cinema",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "木刻版画",
+          "凸版海报",
+          "普鲁士蓝",
+          "焦橘红",
+          "户外刊物",
+          "独立音乐",
+          "素材包"
+        ],
+        "en": [
+          "woodblock",
+          "linocut",
+          "relief-print",
+          "prussian-blue",
+          "editorial-poster",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-woodblock-poster.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "手工楮皮纸上的普鲁士蓝与焦橘红当代木刻版画海报",
+        "en": "Contemporary two-ink woodblock linocut relief print in Prussian blue and burnt orange"
+      }
+    },
+    {
+      "id": "pack-illus-editorial-line",
+      "trades": [
+        "typography",
+        "cafe",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "法式线稿",
+          "钢笔速写",
+          "专栏插画",
+          "朱红点色",
+          "暖奶白",
+          "人文",
+          "素材包"
+        ],
+        "en": [
+          "editorial-ink",
+          "line-drawing",
+          "fountain-pen",
+          "newsletter",
+          "literary",
+          "minimal-illus",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-editorial-line.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖奶白纸底上的法式黑色钢笔单线速写与朱红水彩点色",
+        "en": "Minimalist fountain-pen editorial ink vignette with a single vermilion watercolor accent"
+      }
+    },
+    {
+      "id": "pack-illus-chalk-storybook",
+      "trades": [
+        "typography",
+        "pet",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "粉彩绘本",
+          "油画棒",
+          "故事场景",
+          "蜂蜜斜阳",
+          "手账",
+          "生活社区",
+          "素材包"
+        ],
+        "en": [
+          "pastel-chalk",
+          "storybook",
+          "cozy",
+          "handcrafted",
+          "warm-interior",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-chalk-storybook.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "干性油画棒与软粉彩颗粒质感的蜂蜜斜阳室内故事场景",
+        "en": "Textured dry oil-pastel and chalk storybook illustration bathed in warm honey sunlight"
+      }
+    },
+    {
+      "id": "pack-illus-nocturne-ink",
+      "trades": [
+        "audio",
+        "cinema",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "暗夜水墨",
+          "午夜靛蓝",
+          "暖琥珀灯",
+          "冥想音频",
+          "独立影展",
+          "暮色",
+          "素材包"
+        ],
+        "en": [
+          "nocturne",
+          "indigo-ink",
+          "warm-lamp",
+          "audio",
+          "cinema",
+          "twilight",
+          "illustration",
+          "pack"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 800,
+      "height": 600,
+      "path": "/art-library/packs/illus-nocturne-ink.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深午夜靛蓝湿画水墨剪影与一盏暖琥珀灯光晕",
+        "en": "Nocturnal midnight-indigo ink wash architectural silhouettes anchored by a single warm amber lamp"
+      }
+    },
+    {
+      "id": "apex-velo-hero-bike",
+      "trades": [
+        "bike",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "公路车",
+          "碳纤维",
+          "赛道",
+          "单车",
+          "工业硬件",
+          "暗场棚拍"
+        ],
+        "en": [
+          "road-bike",
+          "carbon-fiber",
+          "aero-cycling",
+          "bicycle",
+          "hardware",
+          "dark-studio"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1350,
+      "height": 900,
+      "path": "/showcase/apex-velo/art/hero-bike.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深暗赛道背景下的碳纤维气动公路车侧影棚拍",
+        "en": "Aero carbon-fiber road bicycle photographed in a dramatic dark studio"
+      }
+    },
+    {
+      "id": "apex-velo-carbon-weave",
+      "trades": [
+        "bike",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "碳纤维编织",
+          "微距材质",
+          "车架工艺",
+          "工业制造",
+          "公路车"
+        ],
+        "en": [
+          "carbon-weave",
+          "material-macro",
+          "frame-craft",
+          "engineering",
+          "cycling"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/apex-velo/art/carbon-weave.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "高模量碳纤维车架编织纹理暗场微距特写",
+        "en": "Macro close-up of woven high-modulus carbon fiber frame texture"
+      }
+    },
+    {
+      "id": "apex-velo-wind-tunnel",
+      "trades": [
+        "bike",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "风洞测试",
+          "空气动力学",
+          "气动流线",
+          "公路车",
+          "竞速"
+        ],
+        "en": [
+          "wind-tunnel",
+          "aerodynamics",
+          "airflow",
+          "cycling",
+          "performance"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/apex-velo/art/wind-tunnel.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗场风洞空气动力学烟流测试中的气动公路车",
+        "en": "Aero cycling silhouette inside a dark wind-tunnel airflow visualization chamber"
+      }
+    },
+    {
+      "id": "atelier-edu-hero-bench",
+      "trades": [
+        "typography",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "设计工作坊",
+          "手作工作台",
+          "训练营",
+          "教育",
+          "木工纸品",
+          "工坊"
+        ],
+        "en": [
+          "design-workshop",
+          "workbench",
+          "craft-cohort",
+          "education",
+          "studio-table"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/atelier-edu/art/hero-bench.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖光设计工坊实木长桌与手作纸样工具陈列",
+        "en": "Sunlit design workshop timber bench arranged with craft tools and paper specimens"
+      }
+    },
+    {
+      "id": "atelier-edu-critique-table",
+      "trades": [
+        "typography",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "评图桌",
+          "排版校样",
+          "设计教学",
+          "工作室",
+          "出版物"
+        ],
+        "en": [
+          "critique-table",
+          "print-proofs",
+          "design-school",
+          "studio",
+          "editorial"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/atelier-edu/art/critique-table.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "设计学院评图桌面平铺的印张校样与构图草稿",
+        "en": "Design school critique table laid out with printed layouts and editorial proofs"
+      }
+    },
+    {
+      "id": "atelier-edu-artifact-zine",
+      "trades": [
+        "typography",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "独立杂志",
+          "Zine",
+          "印刷物",
+          "装帧",
+          "平面设计",
+          "出版"
+        ],
+        "en": [
+          "zine",
+          "indie-print",
+          "bookbinding",
+          "graphic-design",
+          "editorial-artifact"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/atelier-edu/art/artifact-zine.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "陶土与芥末色调手工装帧独立杂志印刷品特写",
+        "en": "Hand-bound independent design zine and print artifacts in terracotta and mustard tones"
+      }
+    },
+    {
+      "id": "botanical-atelier-hero-amber",
+      "trades": [
+        "botanical",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "琥珀玻璃瓶",
+          "植本香氛",
+          "精油",
+          "调香",
+          "自然光",
+          "护肤"
+        ],
+        "en": [
+          "amber-bottle",
+          "botanical-fragrance",
+          "essential-oil",
+          "apothecary",
+          "skincare"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/botanical-atelier/art/hero-amber.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖羊皮纸光影下的琥珀玻璃香氛瓶与植物标本",
+        "en": "Amber apothecary glass fragrance flacon lit by warm natural studio daylight"
+      }
+    },
+    {
+      "id": "botanical-atelier-botanical-macro",
+      "trades": [
+        "botanical",
+        "beauty",
+        "supplements"
+      ],
+      "tags": {
+        "zh": [
+          "植物微距",
+          "叶片纹理",
+          "草本原料",
+          "有机护肤",
+          "天然"
+        ],
+        "en": [
+          "botanical-macro",
+          "foliage",
+          "herbal-extract",
+          "organic",
+          "natural-ingredient"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/botanical-atelier/art/botanical-macro.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "清晨柔光下草本植物叶片与精油露珠微距摄影",
+        "en": "Macro study of fresh botanical leaves and natural dew in soft morning light"
+      }
+    },
+    {
+      "id": "botanical-atelier-lab-vessels",
+      "trades": [
+        "botanical",
+        "beauty",
+        "supplements"
+      ],
+      "tags": {
+        "zh": [
+          "调香实验室",
+          "玻璃量杯",
+          "萃取器皿",
+          "香氛工坊",
+          "药剂室"
+        ],
+        "en": [
+          "apothecary-lab",
+          "glass-vessels",
+          "distillation",
+          "fragrance-studio",
+          "formulation"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/botanical-atelier/art/lab-vessels.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "植本香氛工坊石台上的玻璃萃取器皿与原液瓶组",
+        "en": "Glass laboratory vessels and botanical distillation flasks on warm stone shelf"
+      }
+    },
+    {
+      "id": "clay-craft-hero-clay",
+      "trades": [
+        "typography",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "软陶",
+          "陶土器物",
+          "手账风",
+          "手作雕塑",
+          "温暖消费工具"
+        ],
+        "en": [
+          "matte-clay",
+          "ceramic-craft",
+          "tactile-objects",
+          "studio",
+          "consumer-tool"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/clay-craft/art/hero-clay.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "燕麦纸暖光桌面上的手作哑光陶土几何器物",
+        "en": "Hand-sculpted matte terracotta and cream clay forms on sunlit oat paper surface"
+      }
+    },
+    {
+      "id": "clay-craft-clay-blocks",
+      "trades": [
+        "typography",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "软陶积木",
+          "模块化",
+          "几何静物",
+          "创意工具",
+          "教育"
+        ],
+        "en": [
+          "clay-blocks",
+          "modular",
+          "geometric-still-life",
+          "creative-tool",
+          "playful"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/clay-craft/art/clay-blocks.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "鼠尾草绿与陶土色哑光软陶模块化几何积木静物",
+        "en": "Modular matte clay blocks in sage, oat, and terracotta arranged in soft daylight"
+      }
+    },
+    {
+      "id": "clay-craft-clay-studio",
+      "trades": [
+        "typography",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "陶艺工作室",
+          "手作工坊",
+          "陶瓷器皿",
+          "自然日光",
+          "空间"
+        ],
+        "en": [
+          "pottery-studio",
+          "ceramic-workshop",
+          "artisan-space",
+          "natural-light",
+          "craft"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/clay-craft/art/clay-studio.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "自然日光洒入的极简手工陶艺工作室与素坯架",
+        "en": "Minimalist daylight ceramics studio shelf displaying matte handmade clay vessels"
+      }
+    },
+    {
+      "id": "cloud-mesh-hero-globe",
+      "trades": [
+        "saas",
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "边缘计算",
+          "全球节点",
+          "云计算",
+          "拓扑网络",
+          "电光紫蓝",
+          "科技"
+        ],
+        "en": [
+          "edge-cloud",
+          "global-network",
+          "globe-nodes",
+          "cdn",
+          "cloud-infra",
+          "saas"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 1024,
+      "height": 1024,
+      "path": "/showcase/cloud-mesh/art/hero-globe.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "电光蓝紫调全球边缘计算节点拓扑球体视觉",
+        "en": "Electric indigo global edge-computing mesh globe visualization"
+      }
+    },
+    {
+      "id": "cloud-mesh-edge-node",
+      "trades": [
+        "saas",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "服务器节点",
+          "云基础设施",
+          "网络硬件",
+          "开发者",
+          "边缘机房"
+        ],
+        "en": [
+          "edge-node",
+          "server-hardware",
+          "cloud-infrastructure",
+          "devtools",
+          "networking"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 900,
+      "height": 600,
+      "path": "/showcase/cloud-mesh/art/edge-node.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "精密模块化边缘计算节点硬件与光束细节",
+        "en": "Precision modular edge-computing server node with luminous optical accents"
+      }
+    },
+    {
+      "id": "cloud-mesh-fiber-light",
+      "trades": [
+        "saas",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "光纤",
+          "高速传输",
+          "低延迟",
+          "数据流",
+          "云网络"
+        ],
+        "en": [
+          "fiber-optics",
+          "high-speed",
+          "low-latency",
+          "data-stream",
+          "cloud"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 900,
+      "height": 600,
+      "path": "/showcase/cloud-mesh/art/fiber-light.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "高密度光纤折射蓝紫光脉的低延迟网络微距",
+        "en": "Macro photograph of luminous indigo fiber-optic light bundles"
+      }
+    },
+    {
+      "id": "cobalt-fintech-hero-monolith",
+      "trades": [
+        "fintech",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "深海蓝",
+          "机构金融",
+          "石碑几何",
+          "财资管理",
+          "企业银行",
+          "稳健"
+        ],
+        "en": [
+          "maritime-navy",
+          "institutional-fintech",
+          "monolith",
+          "treasury",
+          "banking"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/cobalt-fintech/art/hero-monolith.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深海钴蓝建筑感几何石碑与冷银光面机构金融主图",
+        "en": "Architectural deep maritime cobalt monolith symbolizing institutional treasury stability"
+      }
+    },
+    {
+      "id": "cobalt-fintech-network-plate",
+      "trades": [
+        "fintech",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "跨境清算",
+          "汇率网络",
+          "金融账本",
+          "钴蓝",
+          "数据版图"
+        ],
+        "en": [
+          "clearing-network",
+          "fx-ledger",
+          "fintech",
+          "cobalt",
+          "enterprise-finance"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1400,
+      "height": 900,
+      "path": "/showcase/cobalt-fintech/art/network-plate.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "冰白底与皇家钴蓝线条构建的机构跨境清算网络图版",
+        "en": "Crisp institutional cobalt global settlement network plate on ice-white ground"
+      }
+    },
+    {
+      "id": "ember-grill-hero-ribeye",
+      "trades": [
+        "restaurant"
+      ],
+      "tags": {
+        "zh": [
+          "炭火牛排",
+          "肉眼牛排",
+          "干式熟成",
+          "高端餐饮",
+          "美食摄影",
+          "暗调餐桌"
+        ],
+        "en": [
+          "steakhouse",
+          "ribeye",
+          "dry-aged",
+          "fine-dining",
+          "food-photography",
+          "charcoal-grill"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 1024,
+      "height": 1024,
+      "path": "/showcase/ember-grill/art/hero-ribeye.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗调石板上刚出炭炉的干式熟成肉眼牛排与焦糖炭痕",
+        "en": "Charcoal-seared dry-aged ribeye steak plated on dark slate in moody firelight"
+      }
+    },
+    {
+      "id": "ember-grill-cut-wagyu",
+      "trades": [
+        "restaurant"
+      ],
+      "tags": {
+        "zh": [
+          "和牛",
+          "霜降纹理",
+          "牛排切面",
+          "主厨料理",
+          "餐厅"
+        ],
+        "en": [
+          "wagyu",
+          "marbling",
+          "steak-cut",
+          "culinary",
+          "restaurant"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/ember-grill/art/cut-wagyu.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗房侧光下的霜降和牛切块与粗盐迷迭香特写",
+        "en": "Close-up of marbled wagyu beef cut with flaky sea salt on dark butcher slate"
+      }
+    },
+    {
+      "id": "ember-grill-hearth-fire",
+      "trades": [
+        "restaurant"
+      ],
+      "tags": {
+        "zh": [
+          "木柴炭火",
+          "明火烤炉",
+          "火星余烬",
+          "烤肉餐厅",
+          "烟火气"
+        ],
+        "en": [
+          "wood-fire",
+          "hearth",
+          "embers",
+          "open-kitchen",
+          "grill-restaurant"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1440,
+      "height": 960,
+      "path": "/showcase/ember-grill/art/hearth-fire.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "橡木柴火烤炉中跃动的琥珀火焰与炽热炭块",
+        "en": "Glowing oak embers and warm hearth flames inside an open-fire restaurant kitchen"
+      }
+    },
+    {
+      "id": "film-archive-still-ferry",
+      "trades": [
+        "cinema",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "电影剧照",
+          "轮渡",
+          "胶片颗粒",
+          "独立影展",
+          "黄昏海岸",
+          "叙事"
+        ],
+        "en": [
+          "film-still",
+          "ferry",
+          "35mm-grain",
+          "indie-cinema",
+          "twilight",
+          "narrative"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/film-archive/art/still-ferry.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "柯达琥珀胶片色调的暮色跨海轮渡 35mm 电影剧照",
+        "en": "Atmospheric 35mm cinema still of a twilight ferry crossing in Kodak amber tones"
+      }
+    },
+    {
+      "id": "film-archive-still-glass",
+      "trades": [
+        "cinema",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "电影剧照",
+          "玻璃倒影",
+          "光影构图",
+          "放映厅",
+          "艺术电影"
+        ],
+        "en": [
+          "film-still",
+          "glass-reflection",
+          "cinematography",
+          "arthouse",
+          "archive"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/film-archive/art/still-glass.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗调建筑玻璃窗折射城市暖光的艺术电影定格画面",
+        "en": "Arthouse film frame capturing warm nocturnal reflections across architectural glass"
+      }
+    },
+    {
+      "id": "film-archive-still-rain",
+      "trades": [
+        "cinema",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "雨夜街景",
+          "胶片电影",
+          "霓虹倒影",
+          "氛围感",
+          "影展"
+        ],
+        "en": [
+          "rain-night",
+          "cinema-still",
+          "wet-asphalt",
+          "moody",
+          "film-festival"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/film-archive/art/still-rain.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "细雨夜色中映出暖琥珀街灯的 35mm 电影胶片静帧",
+        "en": "35mm film still of a rain-slicked street reflecting solitary amber lamps at night"
+      }
+    },
+    {
+      "id": "film-archive-still-train",
+      "trades": [
+        "cinema",
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "夜间列车",
+          "车窗光影",
+          "公路电影",
+          "复古胶片",
+          "旅行"
+        ],
+        "en": [
+          "night-train",
+          "cinema",
+          "analog-film",
+          "window-light",
+          "journey"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/film-archive/art/still-train.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "夜间铁道列车窗外流动暖光的复古胶片电影剧照",
+        "en": "Vintage analog film frame looking down a quiet night train carriage"
+      }
+    },
+    {
+      "id": "forma-saas-grid-stipple",
+      "trades": [
+        "saas",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "瑞士网格",
+          "极简点阵",
+          "企业软件",
+          "SaaS",
+          "开发文档",
+          "克莱因蓝"
+        ],
+        "en": [
+          "swiss-grid",
+          "stipple",
+          "enterprise-saas",
+          "devtools",
+          "clean-white",
+          "minimal"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1400,
+      "height": 900,
+      "path": "/showcase/forma-saas/art/grid-stipple.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "纯白瑞士细线网格上的克制点阵与系统几何视觉",
+        "en": "Crisp white Swiss hairline grid composition with restrained stipple geometry"
+      }
+    },
+    {
+      "id": "forma-saas-prism-optical",
+      "trades": [
+        "saas",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "光学晶体",
+          "白底科技",
+          "云台",
+          "AI平台",
+          "冷静克制"
+        ],
+        "en": [
+          "optical-prism",
+          "light-tech",
+          "cloud-saas",
+          "ai-platform",
+          "precision"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1400,
+      "height": 900,
+      "path": "/showcase/forma-saas/art/prism-optical.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "纯净白底上折射冷钴蓝光束的精密光学棱镜",
+        "en": "Precision optical glass prism refracting cool cobalt light on pure white"
+      }
+    },
+    {
+      "id": "freight-os-port-cranes",
+      "trades": [
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "港口岸桥",
+          "集装箱码头",
+          "国际航运",
+          "跨境物流",
+          "信号黄",
+          "供应链"
+        ],
+        "en": [
+          "port-cranes",
+          "container-terminal",
+          "shipping",
+          "logistics",
+          "supply-chain",
+          "signal-yellow"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/freight-os/art/port-cranes.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "工业石色与信号黄高对比的深水港集装箱岸桥摄影",
+        "en": "High-contrast industrial port cranes over a global container shipping terminal"
+      }
+    },
+    {
+      "id": "freight-os-corridor-backdrop",
+      "trades": [
+        "logistics",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "货运走廊",
+          "多式联运",
+          "航线宽幅",
+          "全球贸易",
+          "物流调度"
+        ],
+        "en": [
+          "freight-corridor",
+          "shipping-lanes",
+          "wide-banner",
+          "global-trade",
+          "logistics"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1360,
+      "height": 462,
+      "path": "/showcase/freight-os/art/corridor-backdrop.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "宽幅深水航运枢纽与多式联运货运走廊俯拍全景",
+        "en": "Wide panoramic backdrop of an intermodal maritime freight corridor"
+      }
+    },
+    {
+      "id": "freight-os-tracker-hardware",
+      "trades": [
+        "logistics",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "货运追踪器",
+          "物联网硬件",
+          "信号黄",
+          "集装箱传感",
+          "工业设备"
+        ],
+        "en": [
+          "gps-tracker",
+          "iot-hardware",
+          "logistics-sensor",
+          "signal-yellow",
+          "industrial"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/freight-os/art/tracker-hardware.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "信号黄与黑曜磨砂外壳的工业级货运物联网追踪硬件",
+        "en": "Rugged signal-yellow and matte obsidian industrial freight IoT tracker hardware"
+      }
+    },
+    {
+      "id": "kinetic-fit-hero-athlete",
+      "trades": [
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "体能训练",
+          "运动员",
+          "健身房",
+          "熔岩橙",
+          "爆发力",
+          "运动品牌"
+        ],
+        "en": [
+          "athlete",
+          "fitness",
+          "workout",
+          "training",
+          "sport",
+          "dramatic-lighting"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1350,
+      "height": 900,
+      "path": "/showcase/kinetic-fit/art/hero-athlete.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗哑黑训练馆中熔岩橙侧光勾勒的体能运动员",
+        "en": "Athletic sprinter lit by dramatic lava-orange rim lighting in a matte dark gym"
+      }
+    },
+    {
+      "id": "kinetic-fit-gym-plates",
+      "trades": [
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "杠铃片",
+          "力量训练",
+          "健身器材",
+          "工业金属",
+          "健身"
+        ],
+        "en": [
+          "weight-plates",
+          "strength-training",
+          "gym-equipment",
+          "barbell",
+          "fitness"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/kinetic-fit/art/gym-plates.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "哑光黑铸铁竞赛杠铃片与精密滚花杠铃杆特写",
+        "en": "Matte black calibrated bumper plates and knurled barbell in low-key gym light"
+      }
+    },
+    {
+      "id": "kinetic-fit-wearable-sensor",
+      "trades": [
+        "fitness",
+        "supplements",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "运动穿戴",
+          "心率传感器",
+          "体能监测",
+          "智能硬件",
+          "运动科技"
+        ],
+        "en": [
+          "wearable",
+          "fitness-tracker",
+          "heart-rate-sensor",
+          "sport-tech",
+          "hardware"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 880,
+      "height": 880,
+      "path": "/showcase/kinetic-fit/art/wearable-sensor.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "黑曜外壳与橙色织带的极简无屏运动生理传感穿戴设备",
+        "en": "Minimalist screen-free obsidian athletic biometric wearable strap"
+      }
+    },
+    {
+      "id": "koma-optics-hero-hardware",
+      "trades": [
+        "bike",
+        "cinema",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "精密光学",
+          "相机硬件",
+          "工业暗房",
+          "阳极黑铝",
+          "镜头",
+          "硬件旗舰"
+        ],
+        "en": [
+          "optics",
+          "camera-hardware",
+          "industrial-darkroom",
+          "anodized-metal",
+          "lens",
+          "device"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/koma-optics/art/hero-hardware.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "火山石墨暗房中的极简阳极铝光学机身与精密镜头",
+        "en": "Precision anodized aluminum optical camera body in a volcanic graphite darkroom"
+      }
+    },
+    {
+      "id": "koma-optics-finish-silver",
+      "trades": [
+        "bike",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "拉丝银铝",
+          "CNC加工",
+          "金属工艺",
+          "工业设计",
+          "硬件质感"
+        ],
+        "en": [
+          "brushed-silver",
+          "cnc-machined",
+          "metal-finish",
+          "industrial-design",
+          "hardware"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/koma-optics/art/finish-silver.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "CNC 精加工拉丝原银铝合金硬件壳体倒角微距",
+        "en": "Macro view of CNC-machined brushed silver aluminum chamfers and bevels"
+      }
+    },
+    {
+      "id": "koma-optics-macro-dial",
+      "trades": [
+        "bike",
+        "audio",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "实体拨盘",
+          "滚花旋钮",
+          "信号橙",
+          "机械阻尼",
+          "精密仪表"
+        ],
+        "en": [
+          "knurled-dial",
+          "tactile-knob",
+          "signal-orange",
+          "mechanical-craft",
+          "macro"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/koma-optics/art/macro-dial.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗房微距下的精密滚花金属拨盘与信号橙定位点",
+        "en": "Macro close-up of a precision knurled metal rotary dial with signal-orange accent"
+      }
+    },
+    {
+      "id": "ledger-card-card-burgundy",
+      "trades": [
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "企业差旅卡",
+          "勃艮第红",
+          "金属卡片",
+          "高端金融",
+          "支付卡"
+        ],
+        "en": [
+          "corporate-card",
+          "burgundy",
+          "metal-card",
+          "fintech",
+          "expense-management"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1440,
+      "height": 960,
+      "path": "/showcase/ledger-card/art/card-burgundy.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖象牙纸面上的勃艮第酒红哑光金属企业差旅卡",
+        "en": "Matte burgundy anodized metal corporate card resting on warm ivory linen"
+      }
+    },
+    {
+      "id": "ledger-card-card-gold",
+      "trades": [
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "拉丝金卡",
+          "高端支付",
+          "私人银行",
+          "金属银行卡",
+          "财富管理"
+        ],
+        "en": [
+          "brushed-gold-card",
+          "private-banking",
+          "metal-payment-card",
+          "wealth",
+          "fintech"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1440,
+      "height": 960,
+      "path": "/showcase/ledger-card/art/card-gold.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "香槟拉丝金属质感黑金级企业卡静物摄影",
+        "en": "Brushed champagne-gold metal payment card photographed in soft architectural light"
+      }
+    },
+    {
+      "id": "ledger-card-card-obsidian",
+      "trades": [
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "黑曜黑卡",
+          "企业金融",
+          "金属卡",
+          "金库安全",
+          "支付"
+        ],
+        "en": [
+          "obsidian-card",
+          "black-metal-card",
+          "fintech",
+          "corporate-treasury",
+          "vault"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1440,
+      "height": 960,
+      "path": "/showcase/ledger-card/art/card-obsidian.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深邃哑光黑曜金属企业卡与锋利侧光倒角特写",
+        "en": "Deep matte obsidian titanium corporate card catching a razor edge highlight"
+      }
+    },
+    {
+      "id": "manatee-grid-hero-world",
+      "trades": [
+        "saas",
+        "architecture",
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "清洁能源",
+          "等距世界",
+          "城市电网",
+          "通栏插画",
+          "环保科技",
+          "SaaS"
+        ],
+        "en": [
+          "clean-energy",
+          "isometric-world",
+          "smart-grid",
+          "full-bleed-illustration",
+          "climate-tech",
+          "saas"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/manatee-grid/art/hero-world.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "天蓝底通栏等距线稿清洁能源社区与微电网世界插画",
+        "en": "Full-bleed isometric ligne-claire illustration of a clean-energy neighborhood grid"
+      }
+    },
+    {
+      "id": "manatee-grid-installer-vignette",
+      "trades": [
+        "saas",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "工程师插画",
+          "住宅能源",
+          "本地服务",
+          "线稿小品",
+          "消费科技"
+        ],
+        "en": [
+          "installer-vignette",
+          "home-energy",
+          "service-illustration",
+          "ligne-claire",
+          "consumer-tech"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 900,
+      "path": "/showcase/manatee-grid/art/installer-vignette.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "清晰线稿风格的住宅热泵与太阳能安装服务场景小品",
+        "en": "Ligne-claire editorial vignette of residential clean-energy installation"
+      }
+    },
+    {
+      "id": "manatee-grid-stipple-system",
+      "trades": [
+        "saas",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "系统结构图",
+          "颗粒点画",
+          "产品原理",
+          "科技插画",
+          "蓝白"
+        ],
+        "en": [
+          "system-diagram",
+          "stipple-art",
+          "product-architecture",
+          "tech-illustration",
+          "cobalt"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/manatee-grid/art/stipple-system.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "细腻颗粒点画质感的模块化智能系统运行示意插画",
+        "en": "Tactile stipple-shaded editorial illustration of a modular distributed system"
+      }
+    },
+    {
+      "id": "matcha-kyoto-hero-chawan",
+      "trades": [
+        "cafe",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "宇治抹茶",
+          "手打茶碗",
+          "茶筅",
+          "茶室",
+          "和纸暖调",
+          "精品茶饮"
+        ],
+        "en": [
+          "matcha",
+          "chawan",
+          "ceremonial-tea",
+          "kyoto",
+          "teahouse",
+          "artisan-beverage"
+        ]
+      },
+      "tone": "light",
+      "orientation": "square",
+      "width": 1200,
+      "height": 1200,
+      "path": "/showcase/matcha-kyoto/art/hero-chawan.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "手捏粗陶茶碗中泛起细腻翠绿泡沫的宇治抹茶棚拍",
+        "en": "Ceremonial Uji matcha with vibrant emerald micro-foam in a handcrafted stoneware chawan"
+      }
+    },
+    {
+      "id": "matcha-kyoto-granite-mill",
+      "trades": [
+        "cafe",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "石磨",
+          "碾茶工艺",
+          "手作抹茶",
+          "匠人精神",
+          "花岗岩"
+        ],
+        "en": [
+          "granite-mill",
+          "stone-ground-matcha",
+          "tea-craft",
+          "artisan",
+          "kyoto"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/matcha-kyoto/art/granite-mill.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "传统花岗岩石磨缓缓碾出翠绿细腻抹茶粉的特写",
+        "en": "Traditional granite stone mill grinding vibrant emerald matcha powder"
+      }
+    },
+    {
+      "id": "matcha-kyoto-uji-tea-field",
+      "trades": [
+        "cafe",
+        "botanical",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "宇治茶园",
+          "晨雾茶山",
+          "原产地",
+          "有机茶饮",
+          "自然风景"
+        ],
+        "en": [
+          "tea-field",
+          "uji-plantation",
+          "origin-story",
+          "organic-tea",
+          "landscape"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/matcha-kyoto/art/uji-tea-field.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "薄雾笼罩的京都宇治梯田绿茶园晨光摄影",
+        "en": "Misty morning sunlight over terraced green tea fields in Uji, Kyoto"
+      }
+    },
+    {
+      "id": "musee-verre-exhibit-glass-hall",
+      "trades": [
+        "architecture",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "玻璃美术馆",
+          "现代展厅",
+          "建筑采光",
+          "策展空间",
+          "艺术"
+        ],
+        "en": [
+          "glass-museum",
+          "gallery-hall",
+          "architectural-light",
+          "exhibition",
+          "culture"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 720,
+      "path": "/showcase/musee-verre/art/exhibit-glass-hall.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "天光透入的极简玻璃与石膏美术馆主展厅空间摄影",
+        "en": "Daylit minimalist glass and plaster museum exhibition hall"
+      }
+    },
+    {
+      "id": "musee-verre-exhibit-marble-bust",
+      "trades": [
+        "architecture",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "大理石雕塑",
+          "竖幅展品",
+          "古典艺术",
+          "美术馆画册",
+          "石膏质感"
+        ],
+        "en": [
+          "marble-sculpture",
+          "portrait-plate",
+          "museum-exhibit",
+          "classical-art",
+          "gallery"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 720,
+      "height": 960,
+      "path": "/showcase/musee-verre/art/exhibit-marble-bust.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖石膏展厅柔和顶光下的古典白色大理石雕塑竖幅",
+        "en": "Vertical museum gallery plate of a classical white marble sculpture in soft skylight"
+      }
+    },
+    {
+      "id": "musee-verre-exhibit-obsidian-prism",
+      "trades": [
+        "architecture",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "黑曜棱镜",
+          "当代雕塑",
+          "暗厅展品",
+          "装置艺术",
+          "极简"
+        ],
+        "en": [
+          "obsidian-prism",
+          "contemporary-sculpture",
+          "dark-gallery",
+          "installation",
+          "monolith"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 720,
+      "path": "/showcase/musee-verre/art/exhibit-obsidian-prism.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗场美术馆聚光灯下的几何黑曜石装置雕塑",
+        "en": "Geometric obsidian glass sculpture illuminated inside a dark museum vault"
+      }
+    },
+    {
+      "id": "musee-verre-exhibit-travertine-cloister",
+      "trades": [
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "洞石回廊",
+          "拱廊光影",
+          "博物馆建筑",
+          "极简空间",
+          "石材"
+        ],
+        "en": [
+          "travertine-cloister",
+          "colonnade",
+          "museum-architecture",
+          "stone-shadows",
+          "spatial"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 720,
+      "path": "/showcase/musee-verre/art/exhibit-travertine-cloister.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "斜阳穿过哑光洞石列柱回廊投出几何光影的建筑摄影",
+        "en": "Warm sunlight casting rhythmic shadows across a honed travertine museum cloister"
+      }
+    },
+    {
+      "id": "neo-summit-hero-stage",
+      "trades": [
+        "cinema",
+        "audio",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "科技峰会",
+          "发布会舞台",
+          "先锋灯光",
+          "活动主图",
+          "酸黄黑曜"
+        ],
+        "en": [
+          "tech-summit",
+          "keynote-stage",
+          "avant-lighting",
+          "conference",
+          "launch-event"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/neo-summit/art/hero-stage.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "黑曜剧场中酸黄光束切割的先锋科技峰会主舞台",
+        "en": "Avant-garde conference main stage lit by sharp acid-chartreuse beams in obsidian dark"
+      }
+    },
+    {
+      "id": "neo-summit-speaker-sculpt",
+      "trades": [
+        "cinema",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "演讲海报",
+          "几何雕塑",
+          "活动视觉",
+          "先锋设计",
+          "创意大会"
+        ],
+        "en": [
+          "summit-sculpture",
+          "editorial-poster",
+          "design-festival",
+          "avant-garde",
+          "event"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/neo-summit/art/speaker-sculpt.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "高对比暗场轮廓光下的先锋大会几何金属视觉雕塑",
+        "en": "High-contrast sculptural metal emblem under avant-garde festival lighting"
+      }
+    },
+    {
+      "id": "neo-summit-venue-hall",
+      "trades": [
+        "cinema",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "工业场馆",
+          "大会空间",
+          "礼堂",
+          "展览场地",
+          "建筑"
+        ],
+        "en": [
+          "event-venue",
+          "auditorium",
+          "industrial-hall",
+          "summit-space",
+          "architecture"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/neo-summit/art/venue-hall.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "粗野混凝土工业礼堂与阶梯式发布会会场建筑摄影",
+        "en": "Brutalist concrete auditorium hall prepared for an evening design summit"
+      }
+    },
+    {
+      "id": "nordic-studio-hero-concrete",
+      "trades": [
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "北欧建筑",
+          "清水混凝土",
+          "建筑事务所",
+          "极简住宅",
+          "冷雾白"
+        ],
+        "en": [
+          "nordic-architecture",
+          "raw-concrete",
+          "architect-monograph",
+          "minimalist-building",
+          "daylight"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/nordic-studio/art/hero-concrete.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "柔和北欧天光下的清水混凝土极简建筑立面与庭院",
+        "en": "Minimalist Nordic raw concrete architectural facade under calm diffused daylight"
+      }
+    },
+    {
+      "id": "nordic-studio-pavilion-timber",
+      "trades": [
+        "architecture",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "原木展亭",
+          "木构建筑",
+          "自然空间",
+          "森林小屋",
+          "室内设计"
+        ],
+        "en": [
+          "timber-pavilion",
+          "wood-architecture",
+          "nordic-interior",
+          "quiet-space",
+          "craft"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/nordic-studio/art/pavilion-timber.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "原色橡木梁柱与大面落地玻璃构成的北欧静谧展亭",
+        "en": "Serene Scandinavian pale timber architectural pavilion with floor-to-ceiling glass"
+      }
+    },
+    {
+      "id": "nordic-studio-stair-light",
+      "trades": [
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "几何楼梯",
+          "建筑光影",
+          "室内空间",
+          "混凝土",
+          "极简构图"
+        ],
+        "en": [
+          "architectural-stair",
+          "daylight-shadow",
+          "minimal-interior",
+          "concrete-geometry",
+          "space"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/nordic-studio/art/stair-light.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "天窗斜光滑过浅灰石材悬挑楼梯的极简室内建筑摄影",
+        "en": "Sculptural cantilevered stone staircase sliced by crisp architectural skylight"
+      }
+    },
+    {
+      "id": "orbit-growth-deep-work",
+      "trades": [
+        "saas",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "深度专注",
+          "书桌美学",
+          "个人成长",
+          "效率工具",
+          "暖杏紫罗兰"
+        ],
+        "en": [
+          "deep-work",
+          "desk-setup",
+          "productivity",
+          "focus-app",
+          "warm-workspace"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/orbit-growth/art/deep-work.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "晨光书桌与极简笔记本构成的个人深度专注工作氛围",
+        "en": "Warm sunlit minimalist desk scene evoking calm deep work and daily focus"
+      }
+    },
+    {
+      "id": "orbit-growth-desk-ritual",
+      "trades": [
+        "saas",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "晨间仪式",
+          "手账笔记",
+          "咖啡与桌面",
+          "习惯追踪",
+          "效率"
+        ],
+        "en": [
+          "morning-ritual",
+          "journal-desk",
+          "habit-tracker",
+          "workspace",
+          "calm-productivity"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/orbit-growth/art/desk-ritual.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖杏色清晨桌面上的手写计划本、钢笔与温热陶杯",
+        "en": "Morning desk ritual with open linen notebook, fountain pen, and warm ceramic mug"
+      }
+    },
+    {
+      "id": "orbit-growth-focus-prism",
+      "trades": [
+        "saas",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "紫罗兰棱镜",
+          "目标聚焦",
+          "几何玻璃",
+          "现代SaaS",
+          "方图"
+        ],
+        "en": [
+          "indigo-prism",
+          "focus-symbol",
+          "glass-geometry",
+          "modern-saas",
+          "square-visual"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/orbit-growth/art/focus-prism.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖杏台面上折射靛紫光晕的透明几何专注棱镜",
+        "en": "Translucent geometric prism casting a soft indigo-violet glow on warm apricot ground"
+      }
+    },
+    {
+      "id": "prism-stake-hero-prism",
+      "trades": [
+        "fintech",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "加密质押",
+          "深空钴蓝",
+          "晶体金库",
+          "Web3",
+          "量化金融"
+        ],
+        "en": [
+          "crypto-staking",
+          "cobalt-prism",
+          "digital-vault",
+          "web3",
+          "quant-fintech"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 1024,
+      "height": 1024,
+      "path": "/showcase/prism-stake/art/hero-prism.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深空暗场中折射电光钴蓝的精密数字资产棱镜",
+        "en": "Faceted optical prism glowing with electric cobalt inside an abyssal darkroom"
+      }
+    },
+    {
+      "id": "prism-stake-baremetal-rack",
+      "trades": [
+        "fintech",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "裸金属机柜",
+          "验证节点",
+          "数据中心",
+          "安全基础设施",
+          "运维"
+        ],
+        "en": [
+          "baremetal-rack",
+          "validator-node",
+          "datacenter",
+          "infra-security",
+          "servers"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/prism-stake/art/baremetal-rack.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "机构级裸金属验证节点服务器机柜冷光摄影",
+        "en": "Institutional bare-metal validator server rack lit with restrained cobalt status optics"
+      }
+    },
+    {
+      "id": "prism-stake-vault-hardware",
+      "trades": [
+        "fintech",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "硬件金库",
+          "冷存储",
+          "多签安全",
+          "金融硬件",
+          "精密金属"
+        ],
+        "en": [
+          "hardware-vault",
+          "cold-storage",
+          "multisig",
+          "security-device",
+          "fintech"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/prism-stake/art/vault-hardware.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "精密阳极金属多签硬件安全模块暗场特写",
+        "en": "Precision-machined dark metal hardware security vault module"
+      }
+    },
+    {
+      "id": "riso-studio-riso-poster",
+      "trades": [
+        "typography",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "孔版海报",
+          "朱红钴蓝",
+          "平面设计",
+          "创意工作室",
+          "印刷艺术"
+        ],
+        "en": [
+          "riso-poster",
+          "screenprint",
+          "graphic-design",
+          "creative-studio",
+          "overprint"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/riso-studio/art/riso-poster.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "棉纸上荧光朱红与钴蓝双色孔版叠印几何艺术海报",
+        "en": "Two-color Risograph geometric art poster printed in vermilion and cobalt on cotton rag"
+      }
+    },
+    {
+      "id": "riso-studio-riso-books",
+      "trades": [
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "独立出版物",
+          "画册堆叠",
+          "装帧设计",
+          "孔版印刷",
+          "书店"
+        ],
+        "en": [
+          "art-books",
+          "indie-publishing",
+          "book-design",
+          "risograph",
+          "editorial-stack"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/riso-studio/art/riso-books.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "手工骑马钉与裸脊装帧的双色孔版画册陈列摄影",
+        "en": "Stack of exposed-spine independent art books printed with vibrant Risograph inks"
+      }
+    },
+    {
+      "id": "riso-studio-riso-press",
+      "trades": [
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "印刷机滚筒",
+          "油墨工坊",
+          "手作印制",
+          "设计工作室",
+          "实体工艺"
+        ],
+        "en": [
+          "riso-press",
+          "print-shop",
+          "ink-drums",
+          "craft-studio",
+          "analog-print"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/riso-studio/art/riso-press.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "独立印刷工作室内的孔版印刷滚筒与鲜艳大豆油墨色卡",
+        "en": "Independent print studio featuring Risograph ink drums and freshly pulled color proofs"
+      }
+    },
+    {
+      "id": "solace-bio-hero-runner",
+      "trades": [
+        "fitness",
+        "supplements"
+      ],
+      "tags": {
+        "zh": [
+          "晨跑",
+          "暗绿电影感",
+          "健康长寿",
+          "耐力运动",
+          "生物科技"
+        ],
+        "en": [
+          "runner",
+          "emerald-cinema",
+          "longevity",
+          "endurance-sport",
+          "biotech-wellness"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/solace-bio/art/hero-runner.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "松绿电影感晨光薄雾中奔跑的耐力跑者动态剪影",
+        "en": "Cinematic emerald-toned photograph of an endurance runner moving through dawn mist"
+      }
+    },
+    {
+      "id": "solace-bio-vial-3d",
+      "trades": [
+        "supplements",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "玻璃精华瓶",
+          "竖幅产品图",
+          "生物制剂",
+          "纯净补剂",
+          "磨砂绿"
+        ],
+        "en": [
+          "glass-vial",
+          "portrait-product",
+          "biotech-serum",
+          "supplement",
+          "frosted-emerald"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 960,
+      "height": 1200,
+      "path": "/showcase/solace-bio/art/vial-3d.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "纯白极简光影下直立的磨砂翠绿生物玻璃精华瓶竖幅",
+        "en": "Vertical studio study of a frosted emerald biotech glass vial on crisp alabaster ground"
+      }
+    },
+    {
+      "id": "solace-bio-liquid-glass",
+      "trades": [
+        "supplements",
+        "beauty",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "水波焦散",
+          "晶莹液滴",
+          "纯净成分",
+          "护肤补剂",
+          "竖幅静物"
+        ],
+        "en": [
+          "liquid-glass",
+          "water-caustics",
+          "pure-formula",
+          "wellness",
+          "portrait-macro"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 960,
+      "height": 1200,
+      "path": "/showcase/solace-bio/art/liquid-glass.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "通透玻璃器皿中翠绿微光折射水波纹理的竖幅微距",
+        "en": "Vertical macro of luminous clear liquid refracting emerald caustics through thick glass"
+      }
+    },
+    {
+      "id": "solace-bio-portrait-emerald",
+      "trades": [
+        "supplements",
+        "beauty",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "健康肖像",
+          "暗绿光影",
+          "高定人像",
+          "生命力",
+          "竖幅"
+        ],
+        "en": [
+          "wellness-portrait",
+          "emerald-shadow",
+          "editorial-human",
+          "vitality",
+          "portrait"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "portrait",
+      "width": 960,
+      "height": 1200,
+      "path": "/showcase/solace-bio/art/portrait-emerald.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "深松绿影棚暖侧光下的沉静健康生活人物竖幅肖像",
+        "en": "Editorial vertical portrait bathed in deep emerald shadows and warm directional side light"
+      }
+    },
+    {
+      "id": "solace-bio-sunlit-macro",
+      "trades": [
+        "supplements",
+        "botanical",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "日光叶脉",
+          "自然成分",
+          "植物微距",
+          "有机健康",
+          "竖幅"
+        ],
+        "en": [
+          "sunlit-botanical",
+          "leaf-macro",
+          "natural-wellness",
+          "organic",
+          "portrait"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 960,
+      "height": 1200,
+      "path": "/showcase/solace-bio/art/sunlit-macro.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "穿透清晨露珠与植物叶片的金色日光竖幅微距",
+        "en": "Vertical macro of golden morning sunlight illuminating translucent botanical leaves"
+      }
+    },
+    {
+      "id": "studio-type-klein-letterpress",
+      "trades": [
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "克莱因蓝",
+          "凸版铅字",
+          "字体铸造厂",
+          "平面排版",
+          "画廊白"
+        ],
+        "en": [
+          "klein-blue",
+          "letterpress",
+          "type-foundry",
+          "typography",
+          "graphic-studio"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/studio-type/art/klein-letterpress.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "画廊纯白棉纸上的克莱因蓝凸版活字压印微距摄影",
+        "en": "Deep Klein-blue letterpress impression on crisp gallery-white cotton paper"
+      }
+    },
+    {
+      "id": "studio-type-ink-trap-macro",
+      "trades": [
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "墨陷阱",
+          "金属活字",
+          "字体微距",
+          "排版工艺",
+          "方图"
+        ],
+        "en": [
+          "ink-trap",
+          "metal-type",
+          "typography-macro",
+          "foundry-craft",
+          "square"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/studio-type/art/ink-trap-macro.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "精密铸造金属活字边缘与油墨光泽的微距特写",
+        "en": "Macro close-up of cast metal letterpress blocks and crisp cobalt ink edges"
+      }
+    },
+    {
+      "id": "studio-type-specimen-stack",
+      "trades": [
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "字体样张",
+          "校样纸堆",
+          "设计事务所",
+          "出版物",
+          "极简白"
+        ],
+        "en": [
+          "type-specimen",
+          "print-sheets",
+          "design-agency",
+          "editorial-paper",
+          "minimal-white"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/studio-type/art/specimen-stack.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "整齐叠放的瑞士风字体样张印张与蓝墨色条摄影",
+        "en": "Neatly stacked Swiss typographic specimen sheets accented with Klein cobalt"
+      }
+    },
+    {
+      "id": "synth-mono-hero-synth",
+      "trades": [
+        "audio",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "桌面合成器",
+          "包豪斯",
+          "音频硬件",
+          "电子音乐",
+          "拉丝铝",
+          "红黄蓝"
+        ],
+        "en": [
+          "synthesizer",
+          "bauhaus",
+          "audio-hardware",
+          "modular-music",
+          "brushed-aluminum"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/synth-mono/art/hero-synth.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "拉丝铝合金与包豪斯红蓝黄键帽的桌面模块化合成器",
+        "en": "Desktop brushed-aluminum modular synthesizer with Bauhaus red, cobalt, and yellow controls"
+      }
+    },
+    {
+      "id": "synth-mono-alu-chassis",
+      "trades": [
+        "audio",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "铝合金机身",
+          "精密声学",
+          "工业外壳",
+          "扬声器孔",
+          "极简硬件"
+        ],
+        "en": [
+          "aluminum-chassis",
+          "acoustic-grille",
+          "industrial-hardware",
+          "audio-gear",
+          "braun"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1536,
+      "height": 1024,
+      "path": "/showcase/synth-mono/art/stage-aluminum-desk.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "精密铣削拉丝银色铝合金合成器机身与声学微孔特写",
+        "en": "Precision-milled brushed silver aluminum synthesizer chassis with acoustic perforations"
+      }
+    },
+    {
+      "id": "synth-mono-knobs-macro",
+      "trades": [
+        "audio",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "合成器旋钮",
+          "电位器",
+          "声学操控",
+          "微距",
+          "包豪斯色"
+        ],
+        "en": [
+          "synth-knobs",
+          "potentiometers",
+          "tactile-audio",
+          "macro-controls",
+          "bauhaus"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "path": "/showcase/synth-mono/art/synth-macro-lower.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "红蓝黄黑四色实体合成器旋钮与推子微距特写",
+        "en": "Macro view of tactile matte red, cobalt, and yellow synthesizer rotary knobs"
+      }
+    },
+    {
+      "id": "travertine-stay-hero-cliff",
+      "trades": [
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "悬崖酒店",
+          "洞石度假",
+          "地中海",
+          "民宿",
+          "海景建筑",
+          "日光"
+        ],
+        "en": [
+          "cliff-hotel",
+          "travertine-resort",
+          "mediterranean",
+          "boutique-stay",
+          "hospitality",
+          "architecture"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 900,
+      "path": "/showcase/travertine-stay/art/hero-cliff.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "地中海午后阳光下俯瞰海岸的暖米洞石悬崖精品酒店",
+        "en": "Sunlit honed travertine boutique hotel perched quietly above a calm Mediterranean coast"
+      }
+    },
+    {
+      "id": "travertine-stay-pool-dusk",
+      "trades": [
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "无边泳池",
+          "黄昏度假",
+          "庭院水景",
+          "精品酒店",
+          "旅居"
+        ],
+        "en": [
+          "infinity-pool",
+          "dusk-resort",
+          "courtyard-water",
+          "boutique-hotel",
+          "retreat"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/travertine-stay/art/pool-dusk.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "薄暮微光中平静如镜的洞石庭院泳池与橄榄树影",
+        "en": "Mirror-still stone courtyard pool framed by travertine walls and olive trees at dusk"
+      }
+    },
+    {
+      "id": "travertine-stay-suite-linen",
+      "trades": [
+        "architecture",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "酒店套房",
+          "原色亚麻",
+          "暖灰泥墙",
+          "极简卧室",
+          "室内设计"
+        ],
+        "en": [
+          "hotel-suite",
+          "raw-linen",
+          "plaster-interior",
+          "minimal-bedroom",
+          "hospitality"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1200,
+      "height": 800,
+      "path": "/showcase/travertine-stay/art/suite-linen.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "微风轻拂亚麻帘与暖米石灰泥墙的极简度假套房",
+        "en": "Calm boutique suite with raw oatmeal linen, lime plaster walls, and warm afternoon light"
+      }
+    },
+    {
+      "id": "vector-db-hero-hnsw",
+      "trades": [
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "向量数据库",
+          "HNSW索引",
+          "人工智能",
+          "磷绿终端",
+          "开发者平台",
+          "高维检索"
+        ],
+        "en": [
+          "vector-database",
+          "hnsw-graph",
+          "ai-infra",
+          "phosphor-green",
+          "devtools",
+          "dark-tech"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1440,
+      "height": 960,
+      "path": "/showcase/vector-db/art/anchor-vector-cloud.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "黑曜暗底上磷绿光点相连的高维向量检索图谱视觉",
+        "en": "Phosphor-green high-dimensional vector graph lattice set against terminal obsidian"
+      }
+    },
+    {
+      "id": "vector-db-cluster-rack",
+      "trades": [
+        "saas",
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "算力集群",
+          "服务器机架",
+          "分布式存储",
+          "基础设施",
+          "暗场"
+        ],
+        "en": [
+          "compute-cluster",
+          "server-rack",
+          "distributed-db",
+          "infrastructure",
+          "darkroom"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1536,
+      "height": 1024,
+      "path": "/showcase/vector-db/art/stage-optics-lab.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "高吞吐分布式向量集群服务器阵列暗房摄影",
+        "en": "High-throughput server cluster racks photographed in low-key emerald and obsidian tones"
+      }
+    },
+    {
+      "id": "vector-db-nvme-silicon",
+      "trades": [
+        "saas",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "硅晶圆",
+          "NVMe存储",
+          "芯片微距",
+          "底层性能",
+          "硬核开发"
+        ],
+        "en": [
+          "silicon-wafer",
+          "nvme-storage",
+          "chip-macro",
+          "low-latency",
+          "hardware-infra"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 1536,
+      "height": 1024,
+      "path": "/showcase/vector-db/art/optical-bench-lower.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "精密硅晶圆与高速固态存储芯片暗场微距摄影",
+        "en": "Macro close-up of dark precision silicon wafer and high-speed storage architecture"
+      }
+    },
+    {
+      "id": "velour-skin-hero-trio",
+      "trades": [
+        "beauty",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "美妆护肤",
+          "奶油珊瑚",
+          "精华套装",
+          "独立站产品图",
+          "柔焦棚拍"
+        ],
+        "en": [
+          "skincare-trio",
+          "coral-velour",
+          "beauty-dtc",
+          "cosmetic-bottles",
+          "studio-product"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 1024,
+      "height": 1024,
+      "path": "/showcase/velour-skin/art/hero-trio.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "奶油暖白底上珊瑚红与梅子色极简护肤瓶组棚拍",
+        "en": "Trio of sculptural botanical skincare bottles in coral and cream studio lighting"
+      }
+    },
+    {
+      "id": "velour-skin-botanical-oil",
+      "trades": [
+        "beauty",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "精华油",
+          "滴管瓶",
+          "植萃护肤",
+          "琥珀光泽",
+          "美妆方图"
+        ],
+        "en": [
+          "botanical-oil",
+          "dropper-serum",
+          "facial-oil",
+          "skincare",
+          "beauty"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/velour-skin/art/botanical-oil.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "日光透射下的琥珀色植萃面部精华油玻璃滴管瓶",
+        "en": "Luminous golden botanical facial oil in a clear glass dropper bottle"
+      }
+    },
+    {
+      "id": "velour-skin-swatch-macro",
+      "trades": [
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "乳霜质地",
+          "膏体微距",
+          "珊瑚色",
+          "丝绒肌理",
+          "护肤成分"
+        ],
+        "en": [
+          "cream-swatch",
+          "texture-macro",
+          "velour-coral",
+          "cosmetic-formula",
+          "beauty"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/velour-skin/art/swatch-macro.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "丝绒柔滑质地的奶油珊瑚护肤膏体与光泽微距特写",
+        "en": "Macro texture study of whipped coral-tinted botanical skincare cream"
+      }
+    },
+    {
+      "id": "vital-pack-hero-stack",
+      "trades": [
+        "supplements",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "每日补剂",
+          "电光青柠",
+          "营养订阅",
+          "健康消费品",
+          "方图棚拍"
+        ],
+        "en": [
+          "daily-supplements",
+          "electric-lime",
+          "nutrition-pack",
+          "wellness-dtc",
+          "studio-stack"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 1024,
+      "height": 1024,
+      "path": "/showcase/vital-pack/art/hero-stack.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "纯白实验室台面上电光青柠与深森绿每日补剂极简包装堆叠",
+        "en": "Clean lab-white studio stack of electric-lime and forest-green daily supplement packs"
+      }
+    },
+    {
+      "id": "vital-pack-capsules-macro",
+      "trades": [
+        "supplements"
+      ],
+      "tags": {
+        "zh": [
+          "透明胶囊",
+          "维生素",
+          "营养配方",
+          "微距摄影",
+          "临床健康"
+        ],
+        "en": [
+          "capsules-macro",
+          "vitamins",
+          "nutraceutical",
+          "supplement-formula",
+          "clinical"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/vital-pack/art/capsules-macro.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "通透植物软胶囊与细腻营养微珠的高清微距棚拍",
+        "en": "Crisp macro study of translucent plant-based supplement capsules on clean white surface"
+      }
+    },
+    {
+      "id": "vital-pack-lab-amber",
+      "trades": [
+        "supplements",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "实验室琥珀瓶",
+          "配方研发",
+          "营养检测",
+          "健康科学",
+          "方图"
+        ],
+        "en": [
+          "lab-amber-jar",
+          "formulation",
+          "wellness-science",
+          "supplement-bottle",
+          "clean-lab"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/vital-pack/art/lab-amber.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "电光青柠光斑下的琥珀玻璃补剂瓶与科研台面",
+        "en": "Amber glass supplement vessel on a clean white lab plinth with crisp lime reflections"
+      }
+    },
+    {
+      "id": "volt-ride-hero-ebike",
+      "trades": [
+        "bike",
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "电助力单车",
+          "城市出行",
+          "酸黄黑边",
+          "微出行",
+          "智能两轮"
+        ],
+        "en": [
+          "ebike",
+          "urban-mobility",
+          "acid-volt",
+          "electric-bicycle",
+          "clean-hardware"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 1350,
+      "height": 900,
+      "path": "/showcase/volt-ride/art/hero-ebike.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "极简清水混凝土背景前的酸黄配色城市电助力单车",
+        "en": "Sleek matte urban e-bike with acid-volt accents against pale concrete mist"
+      }
+    },
+    {
+      "id": "volt-ride-city-commute",
+      "trades": [
+        "bike",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "城市通勤",
+          "骑行生活",
+          "街道建筑",
+          "绿色出行",
+          "电单车"
+        ],
+        "en": [
+          "city-commute",
+          "urban-cycling",
+          "street-mobility",
+          "ebike-lifestyle",
+          "clean-transport"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 960,
+      "height": 640,
+      "path": "/showcase/volt-ride/art/city-commute.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "清晨极简城市街道上轻快穿行的电助力单车通勤画面",
+        "en": "Urban commuter riding a minimalist electric bike along a crisp morning city avenue"
+      }
+    },
+    {
+      "id": "volt-ride-battery-swap",
+      "trades": [
+        "bike",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "快换电池",
+          "新能源硬件",
+          "工业模块",
+          "续航",
+          "电单车"
+        ],
+        "en": [
+          "swappable-battery",
+          "ev-hardware",
+          "modular-power",
+          "industrial-design",
+          "ebike"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 880,
+      "height": 880,
+      "path": "/showcase/volt-ride/art/battery-swap.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "可拆卸一体化阳极铝电池模组与酸黄锁扣微距特写",
+        "en": "Close-up of a sleek removable anodized e-bike battery pack with acid-volt latch"
+      }
+    },
+    {
+      "id": "whisker-lab-hero-pets-bowl",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "萌宠",
+          "宠物鲜粮",
+          "暖橘奶酪",
+          "猫狗营养",
+          "陶瓷宠碗",
+          "宠物独立站"
+        ],
+        "en": [
+          "pet-nutrition",
+          "fresh-pet-food",
+          "dogs-and-cats",
+          "ceramic-bowl",
+          "tangerine-cream",
+          "pet-dtc"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 1200,
+      "height": 1200,
+      "path": "/showcase/whisker-lab/art/hero-pets-bowl.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖奶油影棚中欢快期待新鲜宠物鲜粮碗的萌宠主视觉",
+        "en": "Joyful studio photograph of a healthy pet beside a fresh ceramic meal bowl in warm cream light"
+      }
+    },
+    {
+      "id": "whisker-lab-meal-beef",
+      "trades": [
+        "pet",
+        "restaurant"
+      ],
+      "tags": {
+        "zh": [
+          "牛肉鲜粮",
+          "宠物餐",
+          "天然食材",
+          "狗狗饮食",
+          "俯拍方图"
+        ],
+        "en": [
+          "beef-pet-meal",
+          "fresh-dog-food",
+          "natural-ingredients",
+          "pet-care",
+          "overhead-bowl"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/whisker-lab/art/meal-beef.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "陶瓷碗中新鲜慢煮牛肉与胡萝卜南瓜颗粒宠物鲜粮俯拍",
+        "en": "Overhead studio shot of fresh slow-cooked beef and vegetable pet meal in matte ceramic bowl"
+      }
+    },
+    {
+      "id": "whisker-lab-meal-chicken",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "鸡肉鲜粮",
+          "高蛋白宠粮",
+          "天然宠物餐",
+          "猫狗鲜食"
+        ],
+        "en": [
+          "chicken-pet-meal",
+          "lean-protein",
+          "fresh-pet-food",
+          "pet-nutrition"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/whisker-lab/art/meal-chicken.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "低脂鲜嫩鸡胸肉与绿叶蔬菜搭配的宠物鲜粮陶瓷碗",
+        "en": "Fresh poached chicken and greens pet nutrition bowl photographed on warm butter cream"
+      }
+    },
+    {
+      "id": "whisker-lab-meal-duck",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "鸭肉鲜粮",
+          "低敏配方",
+          "宠物健康",
+          "鲜粮定制"
+        ],
+        "en": [
+          "duck-pet-meal",
+          "hypoallergenic",
+          "fresh-pet-food",
+          "pet-diet"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/whisker-lab/art/meal-duck.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖橘背景下的低敏鸭肉梨子配方宠物定制鲜粮碗",
+        "en": "Hypoallergenic fresh duck and sweet-potato pet meal served in a clean ceramic dish"
+      }
+    },
+    {
+      "id": "whisker-lab-meal-salmon",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "三文鱼鲜粮",
+          "美毛护肤",
+          "Omega3",
+          "猫狗营养",
+          "鲜粮"
+        ],
+        "en": [
+          "salmon-pet-meal",
+          "omega-3",
+          "coat-health",
+          "fresh-pet-food",
+          "pet-nutrition"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 900,
+      "height": 900,
+      "path": "/showcase/whisker-lab/art/meal-salmon.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "富含深海三文鱼与蓝莓的美毛宠物鲜粮碗棚拍",
+        "en": "Fresh Atlantic salmon and berry pet nutrition bowl styled in bright studio light"
+      }
+    },
+    {
+      "id": "alpin-trail-lodge-sanctuary",
+      "trades": [
+        "architecture",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "山间木屋",
+          "高山旅宿",
+          "户外徒步",
+          "阿尔卑斯",
+          "旅行"
+        ],
+        "en": [
+          "alpine-lodge",
+          "mountain-stay",
+          "outdoor-sanctuary",
+          "hiking",
+          "travel"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 520,
+      "path": "/systems/alpin-trail/art/lodge-sanctuary.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "晴朗高山草甸旁的极简原木与石灰岩山间木屋",
+        "en": "Sunlit alpine timber and limestone mountain lodge surrounded by pine ridges"
+      }
+    },
+    {
+      "id": "alpin-trail-trail-ridge",
+      "trades": [
+        "fitness",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "山脊步道",
+          "徒步路线",
+          "竖幅户外",
+          "越野跑",
+          "自然"
+        ],
+        "en": [
+          "mountain-ridge",
+          "hiking-trail",
+          "portrait-outdoor",
+          "trail-running",
+          "alpine"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 780,
+      "height": 920,
+      "path": "/systems/alpin-trail/art/trail-ridge.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "通向云端晴空的石灰岩高山山脊徒步小径竖幅摄影",
+        "en": "Vertical photograph of a winding sunlit alpine ridge hiking trail"
+      }
+    },
+    {
+      "id": "atelier-home-room-living",
+      "trades": [
+        "architecture",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "智能家居",
+          "暗调客厅",
+          "氛围灯光",
+          "室内建筑",
+          "空间美学"
+        ],
+        "en": [
+          "smart-home",
+          "moody-living-room",
+          "tungsten-lighting",
+          "interior-architecture",
+          "calm-space"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 560,
+      "path": "/systems/atelier-home/art/room-living.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "钨丝暖光柔照的深石板灰极简建筑感客厅空间",
+        "en": "Architectural matte-slate living room bathed in warm dimmed tungsten light"
+      }
+    },
+    {
+      "id": "atelier-home-room-bedroom",
+      "trades": [
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "夜间卧室",
+          "睡眠灯光",
+          "极简家居",
+          "智能调光",
+          "室内"
+        ],
+        "en": [
+          "calm-bedroom",
+          "night-dimmer",
+          "smart-interior",
+          "minimal-home",
+          "architecture"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 560,
+      "path": "/systems/atelier-home/art/room-bedroom.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "夜色中柔和壁灯烘托的静谧极简现代卧室空间",
+        "en": "Tranquil evening minimalist bedroom illuminated by soft architectural wall sconce"
+      }
+    },
+    {
+      "id": "atlas-transit-station-arch",
+      "trades": [
+        "logistics",
+        "architecture",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "瑞士铁路",
+          "拱形车站",
+          "轨道交通",
+          "公共交通",
+          "建筑摄影"
+        ],
+        "en": [
+          "swiss-rail",
+          "station-arch",
+          "transit-hub",
+          "railway-architecture",
+          "mobility"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 420,
+      "path": "/systems/atlas-transit/art/station-arch.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "瑞士极简钢构拱顶高铁车站站台与秩序光影",
+        "en": "Clean geometric Swiss railway station vaulted canopy in crisp daylight"
+      }
+    },
+    {
+      "id": "bloom-habit-plant-hero",
+      "trades": [
+        "botanical",
+        "supplements"
+      ],
+      "tags": {
+        "zh": [
+          "室内绿植",
+          "植物养成",
+          "习惯打卡",
+          "冥想",
+          "温和生活"
+        ],
+        "en": [
+          "houseplant",
+          "botanical-ritual",
+          "habit-garden",
+          "mindfulness",
+          "calm-green"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 580,
+      "path": "/systems/bloom-habit/art/plant-hero.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "奶油暖光窗台上的陶盆绿植与舒展叶片特写",
+        "en": "Sunlit potted botanical houseplant on a warm cream windowsill"
+      }
+    },
+    {
+      "id": "bloom-habit-garden-month",
+      "trades": [
+        "botanical",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "植物手账",
+          "花园笔记",
+          "自然节律",
+          "水彩绿意",
+          "生活美学"
+        ],
+        "en": [
+          "botanical-journal",
+          "garden-rhythm",
+          "nature-illustration",
+          "wellness",
+          "calm"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 420,
+      "path": "/systems/bloom-habit/art/garden-month.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "柔和植物插画感四季绿植生长花园横幅画面",
+        "en": "Calm botanical garden study in warm cream, moss green, and sunlit ochre"
+      }
+    },
+    {
+      "id": "cargo-pulse-hero-port",
+      "trades": [
+        "logistics"
+      ],
+      "tags": {
+        "zh": [
+          "集装箱港",
+          "航运物流",
+          "运单追踪",
+          "港口调度",
+          "信号黄"
+        ],
+        "en": [
+          "container-port",
+          "shipping-hub",
+          "cargo-dispatch",
+          "logistics",
+          "maritime"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 840,
+      "height": 560,
+      "path": "/systems/cargo-pulse/art/hero-port.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "俯瞰秩序井然的集装箱码头堆场与装卸桥吊",
+        "en": "Aerial view of an active container port terminal with signal-yellow gantry cranes"
+      }
+    },
+    {
+      "id": "cargo-pulse-corridor-map",
+      "trades": [
+        "logistics",
+        "saas"
+      ],
+      "tags": {
+        "zh": [
+          "物流航线",
+          "运输网络",
+          "路线地图",
+          "供应链调度"
+        ],
+        "en": [
+          "corridor-map",
+          "freight-network",
+          "route-telemetry",
+          "supply-chain",
+          "logistics"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "landscape",
+      "width": 840,
+      "height": 560,
+      "path": "/systems/cargo-pulse/art/corridor-map.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "建筑灰底与信号黄折线构成的区域货运调度网络图",
+        "en": "Architectural concrete-gray regional freight dispatch corridor visualization"
+      }
+    },
+    {
+      "id": "cargo-pulse-van-hub",
+      "trades": [
+        "logistics",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "新能源物流车",
+          "城市配送",
+          "仓储枢纽",
+          "车队调度",
+          "方图"
+        ],
+        "en": [
+          "delivery-van",
+          "urban-fleet",
+          "warehouse-hub",
+          "last-mile",
+          "logistics"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 720,
+      "height": 720,
+      "path": "/systems/cargo-pulse/art/van-hub.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "现代混凝土分拨中心整装待发的纯电货运车队方图",
+        "en": "Square studio view of an electric cargo van parked at a minimalist concrete dispatch hub"
+      }
+    },
+    {
+      "id": "forge-dev-hero-silicon",
+      "trades": [
+        "saas",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "开发运维",
+          "芯片晶圆",
+          "服务器",
+          "暗场硬件",
+          "DevOps"
+        ],
+        "en": [
+          "devops",
+          "silicon-chip",
+          "developer-ops",
+          "dark-slate",
+          "infrastructure"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 840,
+      "height": 560,
+      "path": "/systems/forge-dev/art/hero-silicon.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗房石板灰光影下泛起薄荷微光的精密处理器硅片",
+        "en": "Precision matte darkroom silicon processor macro with restrained healthy-mint glint"
+      }
+    },
+    {
+      "id": "kinetix-pay-titanium-card",
+      "trades": [
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "钛金卡",
+          "多币种支付",
+          "全球金融",
+          "香槟金",
+          "黑曜暗房"
+        ],
+        "en": [
+          "titanium-card",
+          "multi-currency",
+          "fintech-pay",
+          "champagne-gold",
+          "obsidian"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 480,
+      "path": "/systems/kinetix-pay/art/titanium-card.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "黑曜暗房中的拉丝钛金属多币种支付卡与香槟金高光",
+        "en": "Brushed titanium multi-currency payment card with champagne-gold bevels in dark studio"
+      }
+    },
+    {
+      "id": "kinetix-pay-chrome-vault",
+      "trades": [
+        "fintech"
+      ],
+      "tags": {
+        "zh": [
+          "金属金库",
+          "资产托管",
+          "精密机械",
+          "安全支付",
+          "方图"
+        ],
+        "en": [
+          "chrome-vault",
+          "asset-custody",
+          "precision-metal",
+          "fintech-security",
+          "square"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 600,
+      "height": 600,
+      "path": "/systems/kinetix-pay/art/chrome-vault.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗场聚光灯下的精密镀铬金融金库圆盘机械特写",
+        "en": "Precision brushed-chrome metallic vault mechanism photographed in dark obsidian light"
+      }
+    },
+    {
+      "id": "loom-social-frame-coastal",
+      "trades": [
+        "cinema",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "海岸胶片",
+          "影像社区",
+          "拍立得",
+          "旅拍画报",
+          "自然光"
+        ],
+        "en": [
+          "coastal-film",
+          "photo-community",
+          "editorial-snap",
+          "seascape",
+          "analog"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 560,
+      "path": "/systems/loom-social/art/frame-coastal.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "柔和胶片色调的安静海岸线与礁石午后摄影画报",
+        "en": "Editorial analog coastal photograph bathed in warm afternoon gallery light"
+      }
+    },
+    {
+      "id": "loom-social-frame-night",
+      "trades": [
+        "cinema",
+        "audio"
+      ],
+      "tags": {
+        "zh": [
+          "暗夜街拍",
+          "胶片方图",
+          "城市光影",
+          "摄影社区"
+        ],
+        "en": [
+          "night-street-photo",
+          "square-film",
+          "urban-mood",
+          "photography"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 560,
+      "height": 560,
+      "path": "/systems/loom-social/art/frame-night.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "静谧城市街角暖光橱窗的胶片夜间扫街方图",
+        "en": "Square analog night street photograph of a solitary warm-lit architectural corner"
+      }
+    },
+    {
+      "id": "loom-social-frame-still",
+      "trades": [
+        "cinema",
+        "cafe",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "生活静物",
+          "光影桌面",
+          "影像策展",
+          "极简方图"
+        ],
+        "en": [
+          "still-life-photo",
+          "sunlit-table",
+          "curated-visuals",
+          "minimal-square"
+        ]
+      },
+      "tone": "light",
+      "orientation": "square",
+      "width": 560,
+      "height": 560,
+      "path": "/systems/loom-social/art/frame-still.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "斜射窗光下的极简陶杯与影调静物方图摄影",
+        "en": "Minimalist square still-life photograph of stoneware and crisp window shadows"
+      }
+    },
+    {
+      "id": "luma-cam-shot-coast",
+      "trades": [
+        "cinema",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "海滨风光",
+          "相机样张",
+          "胶片色彩",
+          "摄影作品",
+          "宽幅"
+        ],
+        "en": [
+          "coast-sample",
+          "camera-photo",
+          "film-color",
+          "landscape-photography",
+          "cinema"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 520,
+      "path": "/systems/luma-cam/art/shot-coast.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "低饱和电影色调的薄暮海岸礁石与海平线样张摄影",
+        "en": "Moody twilight coastline sample photograph with rich analog shadow retention"
+      }
+    },
+    {
+      "id": "luma-cam-shot-forest",
+      "trades": [
+        "cinema",
+        "botanical",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "幽静森林",
+          "丁达尔光",
+          "相机样张",
+          "自然摄影",
+          "方图"
+        ],
+        "en": [
+          "misty-forest",
+          "camera-sample",
+          "woodland-light",
+          "nature-photo",
+          "square"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 640,
+      "height": 640,
+      "path": "/systems/luma-cam/art/shot-forest.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "晨雾松林间穿透树冠的一束柔和天光方图样张",
+        "en": "Square fine-art photograph of mist drifting through deep emerald evergreen trees"
+      }
+    },
+    {
+      "id": "luma-cam-shot-kyoto",
+      "trades": [
+        "cinema",
+        "architecture",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "京都小巷",
+          "木格建筑",
+          "黄昏灯笼",
+          "竖幅街拍",
+          "旅行摄影"
+        ],
+        "en": [
+          "kyoto-alley",
+          "wooden-lattice",
+          "twilight-street",
+          "portrait-photo",
+          "travel"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "portrait",
+      "width": 780,
+      "height": 960,
+      "path": "/systems/luma-cam/art/shot-kyoto.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暮色京都安静木构小巷与温暖暖帘灯光的竖幅摄影",
+        "en": "Vertical twilight street photograph of a quiet Kyoto wooden alley glowing with warm light"
+      }
+    },
+    {
+      "id": "mint-crypto-hardware-key",
+      "trades": [
+        "fintech",
+        "saas",
+        "bike"
+      ],
+      "tags": {
+        "zh": [
+          "冷钱包",
+          "硬件密钥",
+          "单色石墨",
+          "多签安全",
+          "加密货币"
+        ],
+        "en": [
+          "hardware-key",
+          "cold-wallet",
+          "multisig-security",
+          "monochrome-graphite",
+          "crypto"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 420,
+      "path": "/systems/mint-crypto/art/hardware-key.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "墨水屏质感石墨灰暗场中的极简金属硬件安全密钥",
+        "en": "Minimalist matte-graphite hardware security key photographed in monochrome darkroom light"
+      }
+    },
+    {
+      "id": "mori-shop-kettle",
+      "trades": [
+        "cafe",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "手冲壶",
+          "独立电商",
+          "器物静物",
+          "竖幅商品",
+          "极简家居"
+        ],
+        "en": [
+          "pour-over-kettle",
+          "boutique-shop",
+          "craft-object",
+          "portrait-product",
+          "coffee-gear"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/kettle.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "哑光麻布暖白底上的极简手工哑黑细嘴手冲壶竖幅静物",
+        "en": "Vertical still-life of a matte minimalist gooseneck pour-over kettle on alabaster linen"
+      }
+    },
+    {
+      "id": "mori-shop-kettle-detail",
+      "trades": [
+        "cafe",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "壶嘴微距",
+          "手作器物",
+          "金属工艺",
+          "竖幅细节",
+          "咖啡器具"
+        ],
+        "en": [
+          "kettle-detail",
+          "craft-macro",
+          "metalwork",
+          "portrait-detail",
+          "coffee"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/kettle-detail.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "手工锻打手冲壶木质手柄与细嘴弧度的竖幅质感特写",
+        "en": "Vertical detail shot of handcrafted kettle spout geometry and natural timber handle"
+      }
+    },
+    {
+      "id": "mori-shop-lamp",
+      "trades": [
+        "architecture",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "纸灯",
+          "台灯",
+          "极简家具",
+          "和纸灯具",
+          "竖幅静物"
+        ],
+        "en": [
+          "table-lamp",
+          "washi-lighting",
+          "minimal-homeware",
+          "portrait-product",
+          "interior"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/lamp.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "温柔散射暖光的极简和纸与陶土底座台灯竖幅静物",
+        "en": "Vertical studio plate of a sculptural washi-paper and stoneware table lamp"
+      }
+    },
+    {
+      "id": "mori-shop-lamp-detail",
+      "trades": [
+        "architecture",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "灯罩纸纹",
+          "暖光细节",
+          "器物微距",
+          "极简室内",
+          "竖幅"
+        ],
+        "en": [
+          "lamp-texture",
+          "paper-grain",
+          "warm-glow",
+          "interior-detail",
+          "portrait"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/lamp-detail.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "手工和纸灯罩纤维肌理与黄铜旋钮开关竖幅微距",
+        "en": "Vertical macro of handmade washi lamp shade fibers and warm brass toggle"
+      }
+    },
+    {
+      "id": "mori-shop-incense",
+      "trades": [
+        "botanical",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "线香",
+          "香插器皿",
+          "禅意香氛",
+          "极简零售",
+          "竖幅静物"
+        ],
+        "en": [
+          "incense-holder",
+          "botanical-scent",
+          "stoneware-craft",
+          "zen-home",
+          "portrait-product"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/incense.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "原石香插与袅袅青烟的极简线香静物竖幅摄影",
+        "en": "Vertical still life of minimalist stoneware incense holder with delicate rising wisp"
+      }
+    },
+    {
+      "id": "mori-shop-incense-detail",
+      "trades": [
+        "botanical",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "天然木香",
+          "陶釉细节",
+          "香氛生活",
+          "竖幅微距"
+        ],
+        "en": [
+          "incense-detail",
+          "natural-wood",
+          "ceramic-glaze",
+          "fragrance-craft",
+          "portrait"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/incense-detail.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "天然檀木线香束与粗陶釉面颗粒肌理竖幅细节",
+        "en": "Vertical macro of natural sandalwood incense sticks beside unglazed ceramic texture"
+      }
+    },
+    {
+      "id": "mori-shop-diffuser",
+      "trades": [
+        "botanical",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "无火香薰",
+          "室内扩香",
+          "玻璃香氛瓶",
+          "居家器物",
+          "竖幅静物"
+        ],
+        "en": [
+          "reed-diffuser",
+          "home-fragrance",
+          "glass-flacon",
+          "botanical-home",
+          "portrait-product"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/diffuser.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖白亚麻背景前静置的极简茶色玻璃无火扩香瓶竖幅",
+        "en": "Vertical gallery product shot of a minimalist tinted-glass reed diffuser on warm alabaster"
+      }
+    },
+    {
+      "id": "mori-shop-diffuser-detail",
+      "trades": [
+        "botanical",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "扩香藤条",
+          "瓶口微距",
+          "香氛细节",
+          "极简电商",
+          "竖幅"
+        ],
+        "en": [
+          "diffuser-detail",
+          "fragrance-macro",
+          "botanical-oil",
+          "minimal-retail",
+          "portrait"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 800,
+      "height": 1000,
+      "path": "/systems/mori-shop/art/diffuser-detail.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "扩香玻璃瓶口光线折射与天然藤条纹理竖幅特写",
+        "en": "Vertical close-up of natural rattan diffuser reeds and warm sunlight through glass"
+      }
+    },
+    {
+      "id": "muse-ticket-stage-concert",
+      "trades": [
+        "audio",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "音乐会",
+          "剧场舞台",
+          "聚光灯",
+          "演艺票务",
+          "竖幅海报"
+        ],
+        "en": [
+          "concert-stage",
+          "theater",
+          "spotlight",
+          "live-music",
+          "portrait-event"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "portrait",
+      "width": 780,
+      "height": 860,
+      "path": "/systems/muse-ticket/art/stage-concert.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "丝绒黑曜剧场中聚光灯洒落的室内乐音乐会舞台竖幅",
+        "en": "Vertical atmospheric photograph of a velvet-dark concert hall stage under a single warm spotlight"
+      }
+    },
+    {
+      "id": "muse-ticket-stage-dance",
+      "trades": [
+        "cinema",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "现代舞",
+          "剧场演出",
+          "舞台摄影",
+          "文化活动",
+          "暗场"
+        ],
+        "en": [
+          "contemporary-dance",
+          "performing-arts",
+          "theater-stage",
+          "cultural-event",
+          "dramatic"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 520,
+      "path": "/systems/muse-ticket/art/stage-dance.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗场舞台暖金光束中起舞的现代舞剪影摄影",
+        "en": "Dramatic stage photograph of contemporary dance silhouettes caught in golden theater light"
+      }
+    },
+    {
+      "id": "nori-sound-cover-nocturne",
+      "trades": [
+        "audio",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "黑胶唱片",
+          "暗房音乐",
+          "专辑封面",
+          "空间音频",
+          "方图"
+        ],
+        "en": [
+          "vinyl-album",
+          "nocturne-audio",
+          "music-cover",
+          "spatial-sound",
+          "square"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 640,
+      "height": 640,
+      "path": "/systems/nori-sound/art/cover-nocturne.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗房午夜质感空间音频与独立黑胶专辑方图封面",
+        "en": "Square darkroom vinyl album cover artwork in deep midnight slate and warm terracotta"
+      }
+    },
+    {
+      "id": "nori-sound-cover-botanical",
+      "trades": [
+        "audio",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "环境音乐",
+          "植物声景",
+          "冥想播客",
+          "唱片视觉",
+          "方图"
+        ],
+        "en": [
+          "ambient-music",
+          "botanical-soundscape",
+          "podcast-cover",
+          "acoustic",
+          "square"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 640,
+      "height": 640,
+      "path": "/systems/nori-sound/art/cover-botanical.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暗绿植物光影构成的治愈环境音乐与自然声景专辑方图",
+        "en": "Square ambient soundscape album artwork featuring shadowy nocturnal foliage"
+      }
+    },
+    {
+      "id": "nori-sound-cover-coastal",
+      "trades": [
+        "audio",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "海浪白噪音",
+          "独立民谣",
+          "音频封面",
+          "胶片蓝调",
+          "方图"
+        ],
+        "en": [
+          "coastal-ambient",
+          "indie-folk",
+          "audio-artwork",
+          "film-blue",
+          "square"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "width": 640,
+      "height": 640,
+      "path": "/systems/nori-sound/art/cover-coastal.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暮色海岸蓝调氛围的独立音频与海浪白噪音专辑方图",
+        "en": "Square twilight coastal artwork tailored for indie audio and focus playlists"
+      }
+    },
+    {
+      "id": "paws-club-hero-shiba",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "柴犬",
+          "萌宠",
+          "宠物商店",
+          "狗狗肖像",
+          "暖杏背景",
+          "方图"
+        ],
+        "en": [
+          "shiba-inu",
+          "happy-dog",
+          "pet-store",
+          "puppy-portrait",
+          "warm-apricot",
+          "square"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 720,
+      "height": 720,
+      "path": "/systems/paws-club/art/hero-shiba.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖杏色纯净棚拍背景中眼神明亮的微笑柴犬肖像方图",
+        "en": "Square studio portrait of a cheerful Shiba Inu against a warm cream backdrop"
+      }
+    },
+    {
+      "id": "paws-club-prod-duck",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "鸭肉冻干",
+          "宠物零食",
+          "养宠商品",
+          "干净棚拍",
+          "方图"
+        ],
+        "en": [
+          "duck-treats",
+          "pet-snacks",
+          "pet-shop",
+          "product-square",
+          "dog-food"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 680,
+      "height": 680,
+      "path": "/systems/paws-club/art/prod-duck.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "干净纯白棚拍台面上的天然鸭肉冻干宠物零食块方图",
+        "en": "Clean studio square shot of natural freeze-dried duck pet treats"
+      }
+    },
+    {
+      "id": "paws-club-prod-salmon",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "三文鱼宠粮",
+          "猫咪营养",
+          "宠物用品",
+          "美毛零食",
+          "方图"
+        ],
+        "en": [
+          "salmon-pet-product",
+          "cat-treats",
+          "pet-nutrition",
+          "clean-studio",
+          "square"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 680,
+      "height": 680,
+      "path": "/systems/paws-club/art/prod-salmon.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "浅暖白底棚拍的天然三文鱼配方宠物营养颗粒方图",
+        "en": "Square product photograph of wild salmon pet nutrition bites on clean cream surface"
+      }
+    },
+    {
+      "id": "paws-club-prod-toy",
+      "trades": [
+        "pet"
+      ],
+      "tags": {
+        "zh": [
+          "宠物玩具",
+          "棉绳结",
+          "磨牙玩具",
+          "萌宠电商",
+          "方图"
+        ],
+        "en": [
+          "pet-toy",
+          "rope-toy",
+          "dog-accessories",
+          "pet-boutique",
+          "square"
+        ]
+      },
+      "tone": "vivid",
+      "orientation": "square",
+      "width": 680,
+      "height": 680,
+      "path": "/systems/paws-club/art/prod-toy.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "天然有机棉编织暖橘配色狗狗互动磨牙玩具棚拍方图",
+        "en": "Square studio product shot of a minimalist woven cotton dog toy in tangerine and cream"
+      }
+    },
+    {
+      "id": "pulse-health-glass-drop",
+      "trades": [
+        "supplements",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "医疗健康",
+          "纯净水滴",
+          "临床极简",
+          "睡眠监测",
+          "生命体征"
+        ],
+        "en": [
+          "clinical-health",
+          "glass-drop",
+          "medical-minimal",
+          "recovery",
+          "biometrics"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 420,
+      "path": "/systems/pulse-health/art/glass-drop.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "极简临床白底上清澈凝结的玻璃质感水滴与翠绿光晕",
+        "en": "Crisp clinical-white minimalist study of a luminous glass water droplet with subtle emerald glint"
+      }
+    },
+    {
+      "id": "savor-table-hero-table",
+      "trades": [
+        "restaurant",
+        "cafe"
+      ],
+      "tags": {
+        "zh": [
+          "画报餐桌",
+          "地中海料理",
+          "精品餐厅",
+          "订座",
+          "竖幅美食"
+        ],
+        "en": [
+          "editorial-table",
+          "bistro-dining",
+          "restaurant",
+          "table-setting",
+          "portrait-food"
+        ]
+      },
+      "tone": "light",
+      "orientation": "portrait",
+      "width": 780,
+      "height": 880,
+      "path": "/systems/savor-table/art/hero-table.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "午后日光洒满的亚麻餐桌、手工陶盘与应季料理竖幅画报",
+        "en": "Vertical editorial dining photograph of a sunlit linen table set with seasonal bistro dishes"
+      }
+    },
+    {
+      "id": "savor-table-dish-pasta",
+      "trades": [
+        "restaurant"
+      ],
+      "tags": {
+        "zh": [
+          "手工意面",
+          "西餐料理",
+          "主厨菜单",
+          "美食摄影",
+          "暖光"
+        ],
+        "en": [
+          "artisan-pasta",
+          "italian-bistro",
+          "chef-dish",
+          "culinary-photo",
+          "restaurant"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 520,
+      "path": "/systems/savor-table/art/dish-pasta.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "手工粗陶浅盘中盛放的鲜罗勒手工意面暖光美食摄影",
+        "en": "Warm daylight food photograph of handmade fresh pasta with herbs in an artisan ceramic plate"
+      }
+    },
+    {
+      "id": "savor-table-dish-matcha",
+      "trades": [
+        "cafe",
+        "restaurant"
+      ],
+      "tags": {
+        "zh": [
+          "抹茶甜品",
+          "下午茶",
+          "咖啡甜点",
+          "精致烘焙",
+          "方图"
+        ],
+        "en": [
+          "matcha-dessert",
+          "patisserie",
+          "cafe-sweet",
+          "tea-pairing",
+          "square-food"
+        ]
+      },
+      "tone": "light",
+      "orientation": "square",
+      "width": 600,
+      "height": 600,
+      "path": "/systems/savor-table/art/dish-matcha.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖米石台上手工白瓷碟盛放的京都抹茶甜点方图",
+        "en": "Square editorial food shot of a delicate matcha pastry plated on matte stoneware"
+      }
+    },
+    {
+      "id": "tempo-day-desk-morning",
+      "trades": [
+        "saas",
+        "typography"
+      ],
+      "tags": {
+        "zh": [
+          "清晨书桌",
+          "日程专注",
+          "纸感手账",
+          "极简办公",
+          "效率应用"
+        ],
+        "en": [
+          "morning-desk",
+          "focus-planner",
+          "stationery",
+          "calm-workspace",
+          "productivity"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 780,
+      "height": 440,
+      "path": "/systems/tempo-day/art/desk-morning.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "清晨柔光洒在象牙手账本与极简实木书桌上的专注瞬间",
+        "en": "Warm ivory stationery notebook and minimalist wooden desk bathed in crisp morning sunlight"
+      }
+    },
+    {
+      "id": "tempo-day-stone-hourglass",
+      "trades": [
+        "saas",
+        "architecture"
+      ],
+      "tags": {
+        "zh": [
+          "石材沙漏",
+          "时间管理",
+          "专注计时",
+          "静物方图",
+          "极简"
+        ],
+        "en": [
+          "stone-hourglass",
+          "time-focus",
+          "minimal-object",
+          "timer",
+          "square"
+        ]
+      },
+      "tone": "light",
+      "orientation": "square",
+      "width": 600,
+      "height": 600,
+      "path": "/systems/tempo-day/art/stone-hourglass.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "暖象牙石台上的哑光石灰岩极简时间沙漏静物方图",
+        "en": "Square still life of a minimalist honed stone and clear glass hourglass on warm ivory"
+      }
+    },
+    {
+      "id": "bencho-alpine-panorama",
+      "trades": [
+        "architecture",
+        "fitness"
+      ],
+      "tags": {
+        "zh": [
+          "高山雪峰",
+          "全景风景",
+          "旅行户外",
+          "清新留白",
+          "自然"
+        ],
+        "en": [
+          "alpine-mountains",
+          "panorama",
+          "travel-landscape",
+          "outdoor",
+          "serene-nature"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "width": 1344,
+      "height": 756,
+      "path": "/art/bencho-alpine.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "晴朗薄云下的阿尔卑斯高山群峰与开阔山谷全景摄影",
+        "en": "Crisp panoramic alpine mountain ridge and serene high-altitude valley under clear sky"
+      }
+    },
+    {
+      "id": "winter-holiday-tree-cutout",
+      "kind": "cutout",
+      "trades": [
+        "botanical",
+        "typography",
+        "cinema"
+      ],
+      "tags": {
+        "zh": [
+          "圣诞树",
+          "3D毛绒",
+          "透明抠图",
+          "节日",
+          "跨年",
+          "丝绒",
+          "视觉锚点"
+        ],
+        "en": [
+          "christmas",
+          "holiday",
+          "3d-plush",
+          "velvet-tree",
+          "cutout",
+          "alpha",
+          "anchor",
+          "festive"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "portrait",
+      "path": "/showcase/winter-holiday/art/tree-cutout.webp",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "3D 毛绒丝绒圣诞树透明抠图，饰以红星、珍珠球与黄铜挂饰",
+        "en": "3D flocked velvet Christmas tree transparent cutout with red star, pearl, and brass ornaments"
+      },
+      "width": 763,
+      "height": 1002
+    },
+    {
+      "id": "winter-holiday-giftbox",
+      "kind": "photo",
+      "trades": [
+        "botanical",
+        "beauty"
+      ],
+      "tags": {
+        "zh": [
+          "圣诞礼盒",
+          "火漆",
+          "香槟缎带",
+          "冬日",
+          "节日",
+          "静物"
+        ],
+        "en": [
+          "christmas",
+          "gift-box",
+          "wax-seal",
+          "holiday",
+          "festive",
+          "still-life"
+        ]
+      },
+      "tone": "light",
+      "orientation": "landscape",
+      "path": "/showcase/winter-holiday/art/hero-holiday-giftbox.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "勃艮第圣诞火漆典藏礼盒配香槟丝带与松枝蜂蜡长烛",
+        "en": "Burgundy holiday gift box with champagne silk ribbon, wax seal, and pine tapers"
+      },
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "winter-holiday-champagne",
+      "kind": "photo",
+      "trades": [
+        "restaurant",
+        "botanical"
+      ],
+      "tags": {
+        "zh": [
+          "跨年",
+          "2027",
+          "香槟对杯",
+          "水晶杯",
+          "黄铜",
+          "礼盒"
+        ],
+        "en": [
+          "new-year",
+          "2027",
+          "champagne",
+          "crystal-coupes",
+          "celebration",
+          "brass"
+        ]
+      },
+      "tone": "dark",
+      "orientation": "square",
+      "path": "/showcase/winter-holiday/art/gift-champagne.jpg",
+      "source": "nibbo-studio",
+      "license": "Nibbo Commercial-Safe (MIT/Original)",
+      "credit": "Nibbo Studio Library",
+      "alt": {
+        "zh": "2027 跨年手工水晶香槟对杯与深松绿天鹅绒礼盒",
+        "en": "New Year 2027 hand-blown crystal champagne coupes in deep pine velvet box"
+      },
+      "width": 960,
+      "height": 960
+    }
+  ]
+}
