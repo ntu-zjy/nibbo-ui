@@ -19,6 +19,7 @@ import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { parseColor, contrast, toHex, mix } from './color.mjs';
 import { compileDesignMd } from './design-md.mjs';
+import { preferOwnerDoc } from './owner-docs.mjs';
 import { buildTokens, ensureContrast, bestOn, modeOf, toCssVars } from './tokens.mjs';
 import { findChromeBinary, MinimalWebSocket } from './gate.mjs';
 
@@ -193,7 +194,7 @@ export function createStarterAnchorDna({
 /**
  * xQc-inspired zero-jargon Wishful entry point (`nibbo wish "<raw human wish>"`).
  * Captures an uncompromising World-Class wish and pre-arms `.nibbo/wish.json` + `.nibbo/anchor-dna.json`
- * with the 4 Screenshot-Proof Deep-Craft Pillars.
+ * with the 4 deep-craft pillars.
  */
 export async function createWishBrief(
   cwd = process.cwd(),
@@ -648,7 +649,7 @@ export async function lockAnchorDna(
   await writeFile(path.join(nibboDir, 'tokens.json'), JSON.stringify(tokenDoc, null, 2) + '\n', 'utf8');
   await writeFile(path.join(nibboDir, 'tokens.css'), tokensCss, 'utf8');
   await writeFile(path.join(nibboDir, 'DESIGN.md'), designMd, 'utf8');
-  await writeFile(path.join(nibboDir, 'taste.md'), designMd, 'utf8');
+  await writeFile(path.join(nibboDir, 'taste.md'), await preferOwnerDoc(cwd, 'taste.md', designMd), 'utf8');
   await writeFile(path.join(nibboDir, 'lock.json'), JSON.stringify(lockPayload, null, 2) + '\n', 'utf8');
 
   const written = [
@@ -1067,7 +1068,7 @@ export async function buildAnchorCompareSheet(
       anchorRoles: anchorCards.map(a => a.role),
       critiqueQuestions: [
         'World-Class Bar: Would a designer on Dribbble/Awwwards stop scrolling and ask "how did an AI build this?"',
-        'Screenshot-Proof Moat: If a user screenshots the anchor or hero and pastes it into vanilla AI, would their clone completely fail to reproduce our live physics, separated layers, and lower-band craft?',
+        'Story First: Do the headline, first screen and button alone give the reader, the claim and the action from story.md, with nothing from the Refuse list in taste.md?',
         'World Fidelity & Continuity: Even for `evoke` anchors never pasted into HTML, does the whole page (including Sections 2-4) belong to that exact world?',
         'Zero Pixel Defects: Any headline clipping, awkward overlap, weak contrast, or mobile breakage?',
       ],

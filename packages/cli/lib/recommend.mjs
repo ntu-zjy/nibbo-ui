@@ -4,147 +4,146 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { resolveSiteOrigin, resolveSystemUrls } from './catalog.mjs';
+import { matchTrades, matchesTerm } from './deal.mjs';
+import { LOOK_FIT, TOPIC_FIT, TRADE_FIT } from './style-fit.mjs';
 
 const DRAFT_REL = path.join('.nibbo', 'flow-draft.json');
 
-// Bilingual semantic clusters: if the query mentions any term in `triggers`, boost matching tags/slugs.
-const SEMANTIC_CLUSTERS = [
-  {
-    triggers: ['咖啡', '手冲', '烘焙', '豆单', '茶饮', '饮品', '咖啡馆', 'coffee', 'cafe', 'roastery', 'espresso', 'pourover', 'tea', 'brew'],
-    boostIds: { 'velvet-cafe': 18, 'botanical-atelier': 9, 'mori-shop': 8, 'travertine-stay': 6 },
-    tagZh: '精品咖啡与风味体验',
-    tagEn: 'specialty coffee & tasting craft',
-  },
-  {
-    triggers: ['金融', '财资', '支付', '跨境', '汇率', '账本', '银行', '财务', '记账', '清结算', 'fintech', 'treasury', 'payment', 'fx', 'bank', 'ledger', 'finance', 'billing'],
-    boostIds: { 'cobalt-fintech': 18, 'kinetix-pay': 16, 'forma-saas': 8, 'mint-crypto': 6 },
-    tagZh: '金融账本与多币种精度',
-    tagEn: 'financial precision & multi-currency clarity',
-  },
-  {
-    triggers: ['saas', 'b2b', '云平台', '企业软件', '开发者', 'api', '监控', '工作台', '协同', '中台', 'cloud', 'platform', 'devtools', 'enterprise', 'dashboard', 'workspace'],
-    boostIds: { 'forma-saas': 18, 'cobalt-fintech': 11, 'forge-dev': 12, 'voxa-ai': 7 },
-    tagZh: '企业级信息秩序与实时台面',
-    tagEn: 'enterprise grid order & live telemetry',
-  },
-  {
-    triggers: ['运维', '告警', '灰度', '日志', '服务器', 'sre', 'devops', '终端', '部署', 'ops', 'alerts', 'canary', 'logs', 'infra', 'terminal'],
-    boostIds: { 'forge-dev': 20, 'forma-saas': 11, 'mint-crypto': 7 },
-    tagZh: '高密度实时告警与终端操控',
-    tagEn: 'high-density live alerts & ops control',
-  },
-  {
-    triggers: ['加密', '区块链', 'web3', '冷钱包', '多签', '数字资产', '比特币', '安全钱包', 'crypto', 'wallet', 'vault', 'multisig', 'blockchain', 'defi'],
-    boostIds: { 'mint-crypto': 20, 'kinetix-pay': 11, 'cobalt-fintech': 8 },
-    tagZh: '硬核单色安全感与多签校验',
-    tagEn: 'monochrome security & multisig trust',
-  },
-  {
-    triggers: ['硬件', '相机', '光学', '镜头', '音箱', '耳机', '键盘', '工业设计', '3c', '智能设备', 'hardware', 'camera', 'optics', 'industrial', 'audio', 'gadget', 'device'],
-    boostIds: { 'koma-optics': 18, 'luma-cam': 15, 'atelier-home': 10, 'nori-sound': 9 },
-    tagZh: '精密工业质感与实体操控感',
-    tagEn: 'precision hardware craft & tactile controls',
-  },
-  {
-    triggers: ['智能家居', 'iot', '物联网', '灯光', '温控', '能耗', '全屋', 'smart home', 'homekit', 'dimmer', 'lighting', 'thermostat'],
-    boostIds: { 'atelier-home': 20, 'koma-optics': 10, 'nordic-studio': 7 },
-    tagZh: '空间光影调控与极简硬件界面',
-    tagEn: 'architectural light control & calm home UI',
-  },
-  {
-    triggers: ['香氛', '香水', '护肤', '美妆', '植物', '精油', '有机', '个护', '独立电商', '出海独立站', 'fragrance', 'perfume', 'skincare', 'botanical', 'beauty', 'apothecary', 'dtc'],
-    boostIds: { 'botanical-atelier': 18, 'mori-shop': 14, 'travertine-stay': 8, 'musee-verre': 7 },
-    tagZh: '原料档案感与高溢价独立站气质',
-    tagEn: 'botanical dossier & tactile DTC storytelling',
-  },
-  {
-    triggers: ['电商', '商城', '器物', '买手店', '陶瓷', '家具', '家居', '零售', '独立站', 'shop', 'store', 'ecommerce', 'retail', 'boutique', 'catalog', 'goods'],
-    boostIds: { 'mori-shop': 17, 'botanical-atelier': 12, 'koma-optics': 9, 'travertine-stay': 7 },
-    tagZh: '画册级静物陈列与顺畅下单体验',
-    tagEn: 'editorial product catalog & clean checkout',
-  },
-  {
-    triggers: ['酒店', '民宿', '度假', '旅宿', '庄园', '预订', '旅行', '旅游', 'hotel', 'resort', 'villa', 'stay', 'hospitality', 'booking', 'vacation'],
-    boostIds: { 'travertine-stay': 20, 'alpin-trail': 12, 'nordic-studio': 8, 'savor-table': 6 },
-    tagZh: '日光建筑画报与直订日历体验',
-    tagEn: 'sunlit architectural editorial & direct booking',
-  },
-  {
-    triggers: ['交通', '铁路', '高铁', '地铁', '航班', '通勤', '出行', '时刻表', '户外', '徒步', '登山', 'transit', 'rail', 'train', 'flight', 'commute', 'hiking', 'trail', 'outdoor'],
-    boostIds: { 'atlas-transit': 17, 'alpin-trail': 16, 'travertine-stay': 6 },
-    tagZh: '零歧义时刻票根与地形行程指引',
-    tagEn: 'unmistakable transit passes & route clarity',
-  },
-  {
-    triggers: ['建筑', '室内', '空间', '设计事务所', '作品集', '极简', '北欧', '混凝土', 'architecture', 'interior', 'monograph', 'concrete', 'nordic', 'portfolio', 'minimal'],
-    boostIds: { 'nordic-studio': 19, 'musee-verre': 10, 'atelier-home': 8, 'riso-studio': 7 },
-    tagZh: '建筑留白比例与作品档案结构',
-    tagEn: 'architectural restraint & monograph grid',
-  },
-  {
-    triggers: ['美术馆', '展览', '艺术', '画廊', '文化', '奢侈', '珠宝', '时尚', '策展', 'museum', 'gallery', 'art', 'exhibition', 'luxury', 'fashion', 'culture'],
-    boostIds: { 'musee-verre': 20, 'loom-social': 12, 'muse-ticket': 11, 'nordic-studio': 7 },
-    tagZh: '展馆级海报景深与零圆角画册张力',
-    tagEn: 'museum poster depth & sharp editorial tension',
-  },
-  {
-    triggers: ['峰会', '大会', '发布会', '活动', '演出', '音乐会', '戏剧', '票务', '选座', '黑客松', 'summit', 'conference', 'event', 'concert', 'theater', 'tickets', 'festival', 'launch'],
-    boostIds: { 'neo-summit': 18, 'muse-ticket': 17, 'riso-studio': 9 },
-    tagZh: '强冲击海报节奏与议程票务闭环',
-    tagEn: 'high-impact poster energy & ticketing flow',
-  },
-  {
-    triggers: ['摄影', '胶片', '社区', '社交', '灵感板', '拍立得', '画报', '视觉', 'photo', 'photography', 'film', 'social', 'community', 'moodboard', 'visual', 'polaroid'],
-    boostIds: { 'loom-social': 19, 'luma-cam': 15, 'musee-verre': 9, 'riso-studio': 7 },
-    tagZh: '无干扰画廊影像流与胶片策展感',
-    tagEn: 'gallery-first photo stream & film curation',
-  },
-  {
-    triggers: ['音乐', '黑胶', '播客', '音频', '阅读', '专栏', '杂志', '出版', '印刷', '字体', 'music', 'vinyl', 'podcast', 'audio', 'reading', 'newsletter', 'print', 'publishing', 'riso'],
-    boostIds: { 'nori-sound': 15, 'folio-cast': 16, 'riso-studio': 15, 'muse-ticket': 6 },
-    tagZh: '沉浸声学媒体与编辑出版物秩序',
-    tagEn: 'tactile audio playback & editorial publishing',
-  },
-  {
-    triggers: ['健康', '医疗', '睡眠', '体检', '化验', '生物', '营养', '长寿', '补剂', '运动', '习惯', '打卡', '冥想', '情绪', 'health', 'medical', 'sleep', 'biotech', 'wellness', 'clinical', 'habit', 'mindfulness'],
-    boostIds: { 'pulse-health': 18, 'solace-bio': 16, 'bloom-habit': 15, 'tempo-day': 7 },
-    tagZh: '清晰生命体征可视化与温和节律感',
-    tagEn: 'clinical telemetry clarity & calm daily rhythm',
-  },
-  {
-    triggers: ['ai', '助手', '对话', '聊天', '语音', 'agent', '知识库', '效率', '笔记', '待办', '日程', '专注', '手账', '教育', '工具', 'assistant', 'chat', 'llm', 'productivity', 'notes', 'todo', 'calendar', 'focus', 'journal', 'tool'],
-    boostIds: { 'voxa-ai': 16, 'clay-craft': 14, 'tempo-day': 13, 'forma-saas': 9, 'bloom-habit': 7 },
-    tagZh: '低焦虑暖纸交互与清晰透明反馈',
-    tagEn: 'calm warm-paper interaction & clear tool feedback',
-  },
-  {
-    triggers: ['美食', '餐厅', '食谱', '烘焙', '料理', '订座', '本地生活', '环保', '能源', '热泵', '清洁', 'food', 'restaurant', 'recipe', 'dining', 'cleantech', 'energy', 'home service'],
-    boostIds: { 'savor-table': 17, 'manatee-grid': 16, 'velvet-cafe': 10, 'travertine-stay': 7 },
-    tagZh: '明快生活气息与直观交互引导',
-    tagEn: 'warm editorial hospitality & approachable clarity',
-  },
-];
-
-const DARK_HINTS = ['深色', '暗黑', '暗房', '夜', '黑金', '硬核', '科技感', '工业', '电影感', 'dark', 'noir', 'obsidian', 'night', 'cinema', 'cyber', 'neon'];
-const LIGHT_HINTS = ['浅色', '白底', '极简', '清爽', '暖白', '纸感', '明亮', '日光', '温柔', 'light', 'white', 'bright', 'minimal', 'warm', 'paper', 'sunlit', 'clean'];
-const WEB_HINTS = ['官网', '网站', '独立站', '落地页', '主页', '品牌站', '宣传页', 'web', 'website', 'landing', 'homepage', 'site', 'saas'];
+const DARK_HINTS = ['深色', '暗黑', '暗房', '夜', '黑金', '硬核', '科技感', '电影感', 'dark', 'dark mode', 'noir', 'obsidian', 'night', 'cinematic', 'cyberpunk', 'neon'];
+const LIGHT_HINTS = ['浅色', '白底', '清爽', '暖白', '纸感', '明亮', '日光', '温柔', '奶油', 'light', 'white', 'bright', 'warm', 'paper', 'sunlit', 'clean', 'cream'];
+const WEB_HINTS = ['官网', '网站', '独立站', '落地页', '主页', '品牌站', '宣传页', '活动页', 'web', 'website', 'landing', 'landing page', 'homepage', 'site'];
 const APP_HINTS = ['app', '手机', '移动端', '小程序', 'ios', 'android', '客户端', 'mobile', 'phone', 'native'];
+
+// Trades broad enough to sit on top of any business ("宠物独立站", "coffee brand"). They only count
+// as a real match when nothing more specific was said.
+const GENERIC_TRADES = new Set(['saas', 'dtc', 'agency', 'hardware', 'events']);
+// Everyday words that happen to be trade aliases. Useful as a hint, not as proof.
+const AMBIGUOUS_ALIASES = new Set([
+  'brand', 'platform', 'media', 'stage', 'stay', 'press', 'launch', 'watch', 'device', 'training', 'creative', 'studio',
+  'print', 'art', 'arts', 'learning', 'health', 'token', 'vault', 'forum', 'instrument', 'sound', 'film', 'energy', 'cloud',
+  'productivity', 'industrial', 'mobility', 'spatial', 'landscape', 'nutrition',
+  '空间', '活动', '创意', '艺术', '健康', '营养', '效率工具', '软件', '工作室', '学习', '媒体', '科技',
+]);
+// Catalog keywords shared by many exhibits, or plain words that say nothing about the business.
+const GENERIC_KEYWORDS = new Set([
+  'website', '官网', '网站', 'landing page', 'app', 'mobile', 'ios', '手机', '移动端', '小程序', 'design.md', '经典品牌', '免费',
+  'brand', 'saas', 'creative', 'hardware', 'finance', 'life', 'media', 'travel', 'website design', '硬件', '工业', '订阅', '社区',
+  '竞赛', '力量', '恢复', '轨迹', '装备', '运动', '节日', '消费服务', '设计系统', 'can', 'pop', 'care', 'home', 'service', 'friendly', 'craft',
+  'sport', 'edge', 'cloud', 'api', 'ai', 'gift', 'promo', '3d', 'industrial', 'audio', 'dog', 'cat',
+]);
+
+const OWN_WEIGHTS = [20, 17, 15, 13, 12, 11];
+const NEAR_WEIGHTS = [9, 8, 7, 6, 5];
+const TOPIC_BOOST = 1.35;
+const LOOK_SCALE = 0.6;
+
+const TABLE_IDS = new Set(
+  [...Object.values(TRADE_FIT), ...TOPIC_FIT, ...LOOK_FIT].flatMap(f => [...f.own, ...f.near, ...f.also])
+);
 
 function normalizeQuery(q = '') {
   return String(q || '').trim().toLowerCase();
 }
 
+// "不要做成 SaaS 那种" / "not another SaaS page" must not count as asking for SaaS.
+function dropRejected(q) {
+  return q
+    .replace(/(不要|不想|避免|拒绝|讨厌|不喜欢|(?<!特)别(?:做|用|像|太|搞))[^，。,.;；、！!？?\n]{0,16}/g, ' ')
+    .replace(/\b(?:not|avoid|without|hate|don't want|no)\s+[^,.;!?\n]{1,24}/g, ' ');
+}
+
+const hitTerm = (q, terms) => terms.find(t => matchesTerm(q, t));
+
 export function inferPreferredKind(query = '', explicitKind = 'all') {
   if (explicitKind === 'web' || explicitKind === 'app') return explicitKind;
   const q = normalizeQuery(query);
   if (!q) return 'all';
-  const hasWeb = WEB_HINTS.some(w => q.includes(w));
-  const hasApp = APP_HINTS.some(w => q.includes(w));
+  const hasWeb = Boolean(hitTerm(q, WEB_HINTS));
+  const hasApp = Boolean(hitTerm(q, APP_HINTS));
   if (hasWeb && !hasApp) return 'web';
   if (hasApp && !hasWeb) return 'app';
   return 'all';
 }
 
+/** Everything the query says about business and look, resolved against the shared fit tables. */
+function readSignals(q) {
+  const topics = [];
+  let rest = q;
+  for (const t of TOPIC_FIT) {
+    const term = hitTerm(rest, t.terms);
+    if (!term) continue;
+    topics.push({ fit: t, term, scale: TOPIC_BOOST, countsAsOwn: true, business: true });
+    // Consumed, so "AI 视频" is a video tool and does not also count as a generic AI product.
+    rest = rest.split(term).join(' | ');
+  }
+  const tradeHits = matchTrades(rest);
+  const isSpecific = h => !GENERIC_TRADES.has(h.trade) && !AMBIGUOUS_ALIASES.has(h.alias);
+  const hasSpecific = topics.length > 0 || tradeHits.some(isSpecific);
+  const trades = tradeHits
+    .filter(h => TRADE_FIT[h.trade])
+    .map(h => {
+      const solid = isSpecific(h) || (!hasSpecific && !AMBIGUOUS_ALIASES.has(h.alias));
+      return { fit: TRADE_FIT[h.trade], term: h.alias, scale: solid ? 1 : 0.5, countsAsOwn: solid, business: true };
+    });
+  const looks = [];
+  for (const l of LOOK_FIT) {
+    const term = hitTerm(q, l.terms);
+    if (term) looks.push({ fit: l, term, scale: LOOK_SCALE, countsAsOwn: false, business: false });
+  }
+  return [...topics, ...trades, ...looks];
+}
+
+function weightFor(signal, id) {
+  const { fit, scale, countsAsOwn } = signal;
+  const ownIdx = fit.own.indexOf(id);
+  if (ownIdx >= 0 && countsAsOwn) return { own: true, points: OWN_WEIGHTS[Math.min(ownIdx, OWN_WEIGHTS.length - 1)] * scale };
+  const nearIdx = [...(countsAsOwn ? [] : fit.own), ...fit.near].indexOf(id);
+  if (nearIdx >= 0) return { own: false, points: NEAR_WEIGHTS[Math.min(nearIdx, NEAR_WEIGHTS.length - 1)] * scale };
+  return null;
+}
+
+function keywordHits(sys, q) {
+  const skip = String(sys.category || '').toLowerCase();
+  const hits = [];
+  for (const kw of sys.keywords || []) {
+    const k = String(kw).toLowerCase();
+    if (k.length < 2 || k === skip || GENERIC_KEYWORDS.has(k)) continue;
+    if (k !== sys.id && matchesTerm(q, k)) hits.push(kw);
+  }
+  return hits;
+}
+
+function buildNote(match, total, signals) {
+  const topic = signals.find(s => s.business) || signals[0];
+  if (match === 'weak') {
+    return topic?.business
+      ? {
+          zh: `${total} 套里没有专为「${topic.fit.zh}」做的。下面几套只借版式，颜色、主图和文案要按你的品牌重做。`,
+          en: `None of the ${total} systems was built for ${topic.fit.en}. Borrow the layout from these; redo the colour, main image and copy for your own brand.`,
+        }
+      : {
+          zh: '只看出了你喜欢的感觉，还不知道你卖什么。补一句「卖什么、给谁」，结果会准很多。',
+          en: 'This only tells us the look you like. Add what you sell and who it is for to get a proper match.',
+        };
+  }
+  if (match === 'none') {
+    return {
+      zh: `${total} 套里没有对得上的，这次不推荐。可以补一句「卖什么、给谁、想要什么感觉」再试；也可以直接从你自己的品牌做起：写好 story.md 和 taste.md，出一张专属主图，再用 anchor lock 从图里取色。`,
+      en: `None of the ${total} systems fits, so nothing is recommended. Try again with what you sell, who it is for and how it should feel, or start from your own brand: write story.md and taste.md, make one main image, then run anchor lock to take the colours from it.`,
+    };
+  }
+  return null;
+}
+
+/**
+ * Rank live systems for a brief, entirely offline.
+ *
+ * `match` tells the caller how far to trust the ranking:
+ *   strong  the first pick was built for this kind of business
+ *   weak    nothing was built for it; the picks are only worth borrowing a layout from
+ *   none    nothing relates to the brief, `recommendations` is empty
+ *   browse  no brief given, picks are just a starting point
+ */
 export function recommendSystems(
   catalog,
   {
@@ -155,7 +154,8 @@ export function recommendSystems(
     apiBase = '',
   } = {}
 ) {
-  const q = normalizeQuery(query);
+  const fullQuery = normalizeQuery(query);
+  const q = dropRejected(fullQuery).trim();
   const effectiveKind = kind === 'web' || kind === 'app' ? kind : 'all';
   const inferredKind = inferPreferredKind(q, effectiveKind);
   const siteOrigin = resolveSiteOrigin(catalog, apiBase);
@@ -167,147 +167,97 @@ export function recommendSystems(
     return true;
   });
 
-  const wantsDark = DARK_HINTS.some(w => q.includes(w));
-  const wantsLight = LIGHT_HINTS.some(w => q.includes(w));
-  const englishTokens = q.split(/[^a-z0-9-]+/).filter(t => t.length >= 2);
+  const browsing = !fullQuery;
+  const wantsDark = Boolean(hitTerm(q, DARK_HINTS));
+  const wantsLight = Boolean(hitTerm(q, LIGHT_HINTS));
+  const signals = browsing ? [] : readSignals(q);
 
   const scored = candidates.map((sys, idx) => {
     let score = 0;
+    let own = null;
+    let near = null;
     const matchedKeywords = [];
-    const matchedThemesZh = [];
-    const matchedThemesEn = [];
-
-    // 1. Direct slug / specimen / title / keyword hits
-    const hay = [
-      sys.id,
-      sys.specimen || '',
-      sys.name?.zh || '',
-      sys.name?.en || '',
-      sys.desc?.zh || '',
-      sys.desc?.en || '',
-      sys.tagline?.zh || '',
-      sys.tagline?.en || '',
-      ...(sys.keywords || []),
-    ]
-      .join(' ')
-      .toLowerCase();
+    const addKeyword = k => {
+      if (!matchedKeywords.includes(k)) matchedKeywords.push(k);
+    };
 
     if (q) {
-      if (q.includes(sys.id.toLowerCase())) {
-        score += 30;
-        matchedKeywords.push(sys.id);
+      const brandName = sys.id.startsWith('brand-') ? sys.id.slice(6) : '';
+      if (matchesTerm(q, sys.id) || (brandName && matchesTerm(q, brandName))) {
+        score += 40;
+        own = { fit: null, term: brandName || sys.id };
+        addKeyword(brandName || sys.id);
       }
-      for (const kw of sys.keywords || []) {
-        const k = String(kw).toLowerCase();
-        if (k.length >= 2 && q.includes(k)) {
-          score += k.length >= 4 ? 7 : 5;
-          if (!matchedKeywords.includes(kw)) matchedKeywords.push(kw);
+
+      for (const signal of signals) {
+        const w = weightFor(signal, sys.id);
+        if (!w) continue;
+        score += w.points;
+        addKeyword(signal.term);
+        if (w.own) own = own || signal;
+        else if (!near || (signal.business && !near.business)) near = signal;
+      }
+
+      // A word the tables already scored is not extra evidence.
+      const scoredTerms = signals.map(x => x.term);
+      const hits = keywordHits(sys, q).filter(k => {
+        const kw = String(k).toLowerCase();
+        return !TABLE_IDS.has(sys.id) || !scoredTerms.some(t => t.includes(kw) || kw.includes(t));
+      });
+      if (hits.length) {
+        hits.forEach(addKeyword);
+        if (TABLE_IDS.has(sys.id)) {
+          score += Math.min(12, hits.reduce((n, k) => n + (String(k).length >= 4 ? 6 : 4), 0));
+        } else {
+          // Exhibits synced after this CLI was released are not in the tables yet; their keywords are the only evidence.
+          score += 20 + 8 * (hits.length - 1);
+          own = own || { fit: null, term: hits[0] };
         }
       }
-      for (const tok of englishTokens) {
-        if (hay.includes(tok)) {
-          score += 3;
-          if (!matchedKeywords.includes(tok)) matchedKeywords.push(tok);
-        }
-      }
     }
 
-    // 2. Semantic domain cluster scoring
-    for (const cluster of SEMANTIC_CLUSTERS) {
-      const hitTrigger = cluster.triggers.find(tr => q.includes(tr));
-      if (!hitTrigger) continue;
-      const boost = cluster.boostIds[sys.id] || 0;
-      if (boost > 0) {
-        score += boost;
-        if (!matchedKeywords.includes(hitTrigger)) matchedKeywords.push(hitTrigger);
-        if (!matchedThemesZh.includes(cluster.tagZh)) matchedThemesZh.push(cluster.tagZh);
-        if (!matchedThemesEn.includes(cluster.tagEn)) matchedThemesEn.push(cluster.tagEn);
-      }
+    const signal = score;
+    if (signal > 0) {
+      if (effectiveKind === 'all' && inferredKind !== 'all' && sys.kind === inferredKind) score += 6;
+      if (wantsDark && !wantsLight && sys.dark) score += 4;
+      if (wantsLight && !wantsDark && !sys.dark) score += 4;
     }
+    score += FLAGSHIP_TIEBREAK[sys.id] || (0.4 - idx * 0.005);
 
-    // 3. Soft platform alignment when query hints web vs app
-    if (effectiveKind === 'all' && inferredKind !== 'all') {
-      if (sys.kind === inferredKind) score += 6;
-    }
-
-    // 4. Explicit light/dark preference
-    if (wantsDark && !wantsLight && sys.dark) score += 6;
-    if (wantsLight && !wantsDark && !sys.dark) score += 5;
-
-    // 5. Curated flagship tie-breaker when query is blank/generic
-    const flagshipBoost = {
-      'forma-saas': 3.5,
-      'travertine-stay': 3.4,
-      'koma-optics': 3.3,
-      'cobalt-fintech': 3.2,
-      'loom-social': 3.1,
-      'voxa-ai': 3.0,
-      'velvet-cafe': 2.9,
-      'musee-verre': 2.8,
-    }[sys.id] || (1.5 - idx * 0.02);
-
-    score += flagshipBoost;
-
-    return {
-      sys,
-      score,
-      matchedKeywords: matchedKeywords.slice(0, 5),
-      matchedThemesZh,
-      matchedThemesEn,
-    };
+    return { sys, score, signal, own, near, matchedKeywords: matchedKeywords.slice(0, 5) };
   });
 
-  scored.sort((a, b) => b.score - a.score);
+  const ranked = (browsing ? scored : scored.filter(x => x.signal > 0)).sort((a, b) => b.score - a.score);
+  const limit = Math.max(1, Number(top) || 3);
+  const picked = pickDiverse(ranked, Math.min(limit, ranked.length), { fixedTone: wantsDark || wantsLight });
 
-  // Pick diverse Top N: keep #1 unconditionally; for #2/#3 slightly prefer contrasting dark/light or category if close
-  const limit = Math.max(1, Math.min(Number(top) || 3, scored.length));
-  const picked = [];
-  const pool = [...scored];
-
-  while (picked.length < limit && pool.length > 0) {
-    if (picked.length === 0) {
-      picked.push(pool.shift());
-      continue;
-    }
-    const topRemainingScore = pool[0].score;
-    let bestIdx = 0;
-    let bestAdjusted = -Infinity;
-    for (let i = 0; i < Math.min(pool.length, 8); i++) {
-      const cand = pool[i];
-      // Never sacrifice a huge relevance lead just for diversity
-      if (topRemainingScore - cand.score > 10) break;
-      let adj = cand.score;
-      const sameCategoryCount = picked.filter(p => p.sys.category === cand.sys.category).length;
-      const sameDarkCount = picked.filter(p => p.sys.dark === cand.sys.dark).length;
-      if (sameCategoryCount > 0) adj -= 2.5 * sameCategoryCount;
-      if (!wantsDark && !wantsLight && sameDarkCount >= 2) adj -= 2.0;
-      if (adj > bestAdjusted) {
-        bestAdjusted = adj;
-        bestIdx = i;
-      }
-    }
-    picked.push(pool.splice(bestIdx, 1)[0]);
-  }
+  const match = browsing ? 'browse' : !picked.length ? 'none' : picked[0].own ? 'strong' : 'weak';
+  const note = buildNote(match, candidates.length, signals);
 
   const recommendations = picked.map((item, rank) => {
     const s = item.sys;
     const urls = resolveSystemUrls(s, siteOrigin);
     const kindLabelZh = s.kind === 'web' ? '商业网站' : '移动 App';
-    const kindLabelEn = s.kind === 'web' ? 'Website' : 'Mobile App';
-    const themeZh = item.matchedThemesZh[0];
-    const themeEn = item.matchedThemesEn[0];
+    const kindLabelEn = s.kind === 'web' ? 'website' : 'mobile app';
 
-    const reasonZh = themeZh
-      ? `匹配你的「${themeZh}」诉求：${s.desc.zh}`
-      : item.matchedKeywords.length
-        ? `命中关键词（${item.matchedKeywords.slice(0, 3).join(' / ')}），${kindLabelZh}骨架与色板开箱可用`
-        : `${kindLabelZh}代表风格：${s.desc.zh}`;
-
-    const reasonEn = themeEn
-      ? `Matches your ${themeEn} direction: ${s.desc.en}`
-      : item.matchedKeywords.length
-        ? `Matched (${item.matchedKeywords.slice(0, 3).join(', ')}); ready-to-build ${kindLabelEn.toLowerCase()} layout & AA palette`
-        : `Signature ${kindLabelEn.toLowerCase()} system: ${s.desc.en}`;
+    let reasonZh;
+    let reasonEn;
+    if (item.own?.fit) {
+      reasonZh = `按「${item.own.fit.zh}」做的：${s.desc.zh}`;
+      reasonEn = `Built for ${item.own.fit.en}: ${s.desc.en}`;
+    } else if (item.own) {
+      reasonZh = `你提到了「${item.own.term}」：${s.desc.zh}`;
+      reasonEn = `You mentioned “${item.own.term}”: ${s.desc.en}`;
+    } else if (item.near) {
+      reasonZh = item.near.business ? `只借版式：${s.desc.zh}` : `接近「${item.near.fit.zh}」：${s.desc.zh}`;
+      reasonEn = item.near.business ? `Layout only: ${s.desc.en}` : `Close to ${item.near.fit.en}: ${s.desc.en}`;
+    } else if (item.matchedKeywords.length) {
+      reasonZh = `命中关键词（${item.matchedKeywords.slice(0, 3).join(' / ')}）：${s.desc.zh}`;
+      reasonEn = `Matched ${item.matchedKeywords.slice(0, 3).join(', ')}: ${s.desc.en}`;
+    } else {
+      reasonZh = `${kindLabelZh}代表风格：${s.desc.zh}`;
+      reasonEn = `A signature ${kindLabelEn}: ${s.desc.en}`;
+    }
 
     return {
       rank: rank + 1,
@@ -321,6 +271,7 @@ export function recommendSystems(
       specimen: s.specimen,
       desc: s.desc,
       score: Math.round(item.score * 10) / 10,
+      fit: browsing ? 'browse' : item.own ? 'built-for' : 'borrow',
       matchedKeywords: item.matchedKeywords,
       reason: { zh: reasonZh, en: reasonEn },
       palette: s.locked || !s.bg
@@ -345,9 +296,12 @@ export function recommendSystems(
   });
 
   const recIds = recommendations.map(r => r.id).join(',');
-  const flowCommand = q
-    ? `npx -y nibbo-cli@latest flow --recommend "${recIds}" --query "${q.replace(/"/g, "'")}" --once`
-    : `npx -y nibbo-cli@latest flow --recommend "${recIds}" --once`;
+  const flowCommand = [
+    'npx -y nibbo-cli@latest flow',
+    recIds ? `--recommend "${recIds}"` : '',
+    fullQuery ? `--query "${fullQuery.replace(/["\\$`]/g, "'")}"` : '',
+    '--once',
+  ].filter(Boolean).join(' ');
 
   return {
     query: String(query || '').trim(),
@@ -356,9 +310,51 @@ export function recommendSystems(
     lang: lang === 'en' ? 'en' : 'zh',
     totalEvaluated: candidates.length,
     catalogRevision: catalog?.revision || null,
+    match,
+    note,
     recommendations,
     flowCommand,
   };
+}
+
+// Orders the shelf when no brief is given and breaks exact ties otherwise.
+const FLAGSHIP_TIEBREAK = {
+  'forma-saas': 0.95,
+  'travertine-stay': 0.9,
+  'koma-optics': 0.85,
+  'cobalt-fintech': 0.8,
+  'loom-social': 0.75,
+  'voxa-ai': 0.7,
+  'velvet-cafe': 0.65,
+  'musee-verre': 0.6,
+};
+
+/** Keep #1 as is; for the rest prefer a different category or tone when scores are close. */
+function pickDiverse(ranked, limit, { fixedTone = false } = {}) {
+  const picked = [];
+  const pool = [...ranked];
+  while (picked.length < limit && pool.length > 0) {
+    if (picked.length === 0) {
+      picked.push(pool.shift());
+      continue;
+    }
+    const lead = pool[0].score;
+    let bestIdx = 0;
+    let bestAdjusted = -Infinity;
+    for (let i = 0; i < Math.min(pool.length, 8); i++) {
+      const cand = pool[i];
+      if (lead - cand.score > 10) break;
+      let adjusted = cand.score;
+      adjusted -= 2.5 * picked.filter(p => p.sys.category === cand.sys.category).length;
+      if (!fixedTone && picked.filter(p => p.sys.dark === cand.sys.dark).length >= 2) adjusted -= 2;
+      if (adjusted > bestAdjusted) {
+        bestAdjusted = adjusted;
+        bestIdx = i;
+      }
+    }
+    picked.push(pool.splice(bestIdx, 1)[0]);
+  }
+  return picked;
 }
 
 export async function writeFlowDraft(cwd, draft = {}) {

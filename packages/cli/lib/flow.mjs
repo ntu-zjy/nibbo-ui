@@ -12,6 +12,7 @@ import { buildTokens, toCssVars, NS } from './tokens.mjs';
 import { buildMobileContract } from './mobile.mjs';
 import { syncAgentRules } from './agents.mjs';
 import { compileDesignMd } from './design-md.mjs';
+import { buildFlowStoryMd, buildFlowTasteMd, preferOwnerDoc } from './owner-docs.mjs';
 import {
   getBundledCatalog,
   loadCatalog,
@@ -30,9 +31,9 @@ const CLI_PKG_PATH = path.join(__dirname, '..', 'package.json');
 
 async function readCliVersion() {
   try {
-    return JSON.parse(await readFile(CLI_PKG_PATH, 'utf8')).version || '0.8.0';
+    return JSON.parse(await readFile(CLI_PKG_PATH, 'utf8')).version || '0.8.1';
   } catch {
-    return '0.8.0';
+    return '0.8.1';
   }
 }
 
@@ -773,9 +774,15 @@ export function generateFlowFiles(state, lang = 'zh', catalog = null) {
   const tokensJson = JSON.stringify(tokenDoc, null, 2);
   const tokensCss = `${baseCssVars}\n\n${toCssVars(tokenDoc, baseCssVars)}\n`;
   const mobileMd = buildMobileContract(syntheticStyle, tokenDoc, lang);
-  const storyMd = zh
-    ? `# ${state.productName || pal.name.zh} · 语气与表达边界\n\n- 核心主张：${state.oneLiner}\n- 语气原则：克制、具体、直接说清产品差异（${state.diff || '以可核验事实为准'}），禁用任何营销套话。\n`
-    : `# ${state.productName || pal.name.en} · Voice & Copy Guardrails\n\n- Core promise: ${state.oneLiner}\n- Tone rule: Concrete, direct, and grounded in verifiable product differences (${state.diff || 'concrete facts only'}); zero hype buzzwords.\n`;
+  const docName = state.productName || (zh ? pal.name.zh : pal.name.en);
+  const storyMd = buildFlowStoryMd({ state, name: docName, sections: enabledSections, zh });
+  const tasteMd = buildFlowTasteMd({
+    state,
+    name: docName,
+    styleName: zh ? pal.name.zh : pal.name.en,
+    avoids: activeAvoids,
+    zh,
+  });
 
   const secSummary = enabledSections.map(s => (zh ? s.labelZh : s.labelEn)).join(' → ');
   const modSummary = activeModules.map(m => (zh ? m.name.zh : m.name.en)).join(zh ? '、' : ', ');
@@ -812,7 +819,7 @@ export function generateFlowFiles(state, lang = 'zh', catalog = null) {
       'brief.md': briefMd + '\n',
       'outline.md': outlineMd + '\n',
       'DESIGN.md': designMd + '\n',
-      'taste.md': designMd + '\n',
+      'taste.md': tasteMd,
       'story.md': storyMd,
       'mobile.md': mobileMd,
       'tokens.json': tokensJson + '\n',
@@ -857,7 +864,8 @@ export async function saveFlowState(cwd, inputState, { lang = 'zh', catalog = nu
   const written = [];
 
   for (const [filename, content] of Object.entries(generated.files)) {
-    await writeFile(path.join(nibboDir, filename), content, 'utf8');
+    generated.files[filename] = await preferOwnerDoc(cwd, filename, content);
+    await writeFile(path.join(nibboDir, filename), generated.files[filename], 'utf8');
     written.push(`.nibbo/${filename}`);
   }
 
@@ -1018,6 +1026,7 @@ export async function startFlowServer({
     const effectiveLang = loaded.exists ? loaded.lang : draft?.lang || reqLang;
     let state = loaded.state;
     let recommendations = [];
+    let recommendNote = null;
     let draftApplied = false;
     let initialQuery = String(query || draft?.query || '').trim();
     let initialStep = 1;
@@ -1053,7 +1062,13 @@ export async function startFlowServer({
       .filter(Boolean);
 
     if (cliIds.length) {
-      recommendations = hydrateRecommendationsFromIds(cliIds, activeCatalog, { apiBase });
+      const reasonMap = {};
+      if (initialQuery) {
+        const rec = recommendSystems(activeCatalog, { query: initialQuery, top: 12, lang: effectiveLang, apiBase });
+        recommendNote = rec.match === 'weak' ? rec.note : null;
+        for (const r of rec.recommendations) reasonMap[r.id] = r.reason;
+      }
+      recommendations = hydrateRecommendationsFromIds(cliIds, activeCatalog, { apiBase, reasonMap });
       if (!loaded.exists && recommendations[0]) {
         const p = getPalette(recommendations[0].id, activeCatalog);
         state = normalizeState({ ...state, baseId: p.id, accent: safePaletteColors(p).accent, radiusId: p.defaultRadius, fontId: p.defaultFont }, effectiveLang, activeCatalog);
@@ -1075,6 +1090,7 @@ export async function startFlowServer({
     } else if (initialQuery) {
       const rec = recommendSystems(activeCatalog, { query: initialQuery, lang: effectiveLang, apiBase });
       recommendations = rec.recommendations;
+      recommendNote = rec.note;
       if (!loaded.exists && recommendations[0]) {
         const p = getPalette(recommendations[0].id, activeCatalog);
         state = normalizeState({ ...state, baseId: p.id, accent: safePaletteColors(p).accent, radiusId: p.defaultRadius, fontId: p.defaultFont }, effectiveLang, activeCatalog);
@@ -1087,6 +1103,7 @@ export async function startFlowServer({
         apiBase,
       });
       recommendations = rec.recommendations;
+      recommendNote = rec.note;
     }
 
     return {
@@ -1094,6 +1111,7 @@ export async function startFlowServer({
       effectiveLang,
       state,
       recommendations,
+      recommendNote,
       draftApplied,
       initialQuery,
       initialStep,
@@ -1134,6 +1152,7 @@ export async function startFlowServer({
         initialStep: session.initialStep,
         initialQuery: session.initialQuery,
         initialRecommendations: session.recommendations,
+        initialRecommendNote: session.recommendNote,
         draftApplied: session.draftApplied,
         draftSource: session.draftSource,
         onceMode: Boolean(once),
@@ -1177,6 +1196,7 @@ export async function startFlowServer({
         state: session.state,
         proLocked: locked,
         recommendations: session.recommendations,
+        recommendNote: session.recommendNote,
         catalogMeta: getCatalogMeta(),
         checks: generated.checks,
         oneLinePrompt: generated.oneLinePrompt,

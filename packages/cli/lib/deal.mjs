@@ -1,6 +1,6 @@
 // Industry-Guarded Anti-Repeat Combinatorial Dealer (`packages/cli/lib/deal.mjs`)
 // Zero external dependencies. Combines industry guardrails + anti-repeat history
-// with Nibbo's 58 design systems (7 free + 51 original commercial Pro) + 6-layer 140-item visual/motion library
+// with Nibbo's 58 design systems (7 free + 51 original commercial Pro) + 6-layer 149-item visual/motion library
 // and a 3-gear expressiveness dial (`calm` | `balanced` | `bold`).
 import crypto from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -19,6 +19,7 @@ import {
   mix,
   toHex,
 } from './color.mjs';
+import { tradeAffinity } from './style-fit.mjs';
 
 const DEAL_REL = path.join('.nibbo', 'deal.json');
 const HISTORY_REL = path.join('.nibbo', 'history.json');
@@ -379,7 +380,28 @@ function matchesAlias(normalized, entry) {
   return normalized.includes(entry.alias);
 }
 
+/** Whole-word for Latin terms, substring for Chinese. `text` must already be lowercase. */
+export function matchesTerm(text, term) {
+  const t = String(term).toLowerCase();
+  return matchesAlias(text, { alias: t, isAscii: /^[\x20-\x7e]+$/.test(t) });
+}
+
 const MOBILE_HINT_ENTRIES = ALIAS_INDEX.filter(e => e.trade === 'mobile');
+
+/**
+ * Every trade a brief mentions, longest alias first. A matched span is consumed, so
+ * "普拉提工作室" is a fitness studio and does not also count as a design studio.
+ */
+export function matchTrades(input = '') {
+  let rest = String(input || '').toLowerCase();
+  const hits = [];
+  for (const entry of ALIAS_INDEX) {
+    if (entry.trade === 'mobile' || !matchesAlias(rest, entry)) continue;
+    rest = rest.split(entry.alias).join(' | ');
+    if (!hits.some(h => h.trade === entry.trade)) hits.push({ trade: entry.trade, kind: entry.kind, alias: entry.alias });
+  }
+  return hits;
+}
 
 /**
  * Classify a natural ZH/EN trade or page description into `{ kind, trade, siteKind }`.
@@ -546,11 +568,13 @@ const HARD_TECH_TERMINAL_CRYPTO_SYSTEMS = new Set([
   'prism-stake',
   'cloud-mesh',
   'forge-dev',
-  'mint-crypto',
 ]);
 
 const PLACE_FORBIDDEN_SYSTEMS = new Set([
   ...HARD_TECH_TERMINAL_CRYPTO_SYSTEMS,
+  'mint-crypto',
+  'solace-bio',
+  'riso-studio',
   'koma-optics',
   'apex-velo',
   'volt-ride',
@@ -568,7 +592,6 @@ const PLACE_FORBIDDEN_SYSTEMS = new Set([
   'nori-sound',
   'muse-ticket',
   'vital-pack',
-  'whisker-lab',
   'paws-club',
 ]);
 
@@ -586,10 +609,15 @@ const TECH_EXCLUDED_NONTECH_SYSTEMS = new Set([
   'matcha-kyoto',
   'mori-shop',
   'atelier-edu',
+  'studio-type',
+  'pulse-health',
 ]);
 
 const COMMERCE_FORBIDDEN_SYSTEMS = new Set([
   ...HARD_TECH_TERMINAL_CRYPTO_SYSTEMS,
+  'mint-crypto',
+  'solace-bio',
+  'riso-studio',
   'freight-os',
   'cargo-pulse',
   'neo-summit',
@@ -658,7 +686,6 @@ const CALM_AVOID_SYSTEMS = new Set([
   'kinetic-fit',
   'prism-stake',
   'vector-db',
-  'mint-crypto',
   'forge-dev',
   'vital-pack',
   'volt-ride',
@@ -669,23 +696,23 @@ const CALM_AVOID_SYSTEMS = new Set([
 const SYSTEM_TONE_BUCKETS = {
   calm: new Set([
     'forma-saas', 'travertine-stay', 'nordic-studio', 'botanical-atelier', 'matcha-kyoto',
-    'mori-shop', 'tempo-day', 'folio-cast', 'bloom-habit', 'pulse-health', 'solace-bio',
-    'velvet-cafe', 'savor-table', 'clay-craft', 'atelier-edu', 'voxa-ai', 'alpin-trail',
+    'mori-shop', 'tempo-day', 'folio-cast', 'bloom-habit', 'pulse-health', 'riso-studio',
+    'mint-crypto', 'savor-table', 'clay-craft', 'atelier-edu', 'voxa-ai', 'alpin-trail',
     'cobalt-fintech',
   ]),
   balanced: new Set([
     'musee-verre', 'manatee-grid', 'orbit-growth', 'cloud-mesh', 'cobalt-fintech',
     'travertine-stay', 'botanical-atelier', 'clay-craft', 'atelier-edu', 'velour-skin',
-    'solace-bio', 'ledger-card', 'synth-mono', 'freight-os', 'koma-optics', 'film-archive',
+    'riso-studio', 'mint-crypto', 'studio-type', 'ledger-card', 'synth-mono', 'freight-os', 'koma-optics', 'film-archive',
     'loom-social', 'atlas-transit', 'atelier-home', 'velvet-cafe', 'savor-table',
     'voxa-ai', 'mori-shop', 'alpin-trail', 'pulse-health', 'kinetix-pay', 'luma-cam', 'nori-sound',
   ]),
   bold: new Set([
     'whisker-lab', 'paws-club', 'ember-grill', 'velour-skin', 'vital-pack',
     'apex-velo', 'volt-ride', 'kinetic-fit', 'freight-os', 'synth-mono',
-    'ledger-card', 'studio-type', 'cargo-pulse', 'neo-summit', 'riso-studio',
+    'ledger-card', 'studio-type', 'cargo-pulse', 'neo-summit', 'solace-bio',
     'koma-optics', 'vector-db', 'prism-stake', 'film-archive', 'musee-verre',
-    'cloud-mesh', 'kinetix-pay', 'luma-cam', 'nori-sound', 'mint-crypto',
+    'cloud-mesh', 'kinetix-pay', 'luma-cam', 'nori-sound', 'velvet-cafe', 'pomo-fizz',
     'muse-ticket', 'forge-dev', 'loom-social', 'atlas-transit',
   ]),
 };
@@ -716,43 +743,6 @@ const TONE_LAYER_PREFS = {
     balanced: new Set(['mot-sliding-tab-pill', 'mot-tactile-press-spring', 'mot-hover-image-peek', 'mot-stagger-bento', 'mot-double-arrow-swap', 'mot-svg-arrow-draw', 'mot-mask-line-reveal', 'mot-image-curtain-wipe', 'mot-sticky-stack-cards', 'mot-mobile-sticky-cta', 'mot-mobile-touch-ripple']),
     bold: new Set(['mot-split-char-wave', 'mot-3plane-parallax', 'mot-scroll-zoom-cinema', 'mot-magnetic-cta', 'mot-glass-specular-tilt', 'mot-spotlight-border', 'mot-marquee-kinetic', 'mot-odometer-number', 'mot-scroll-spin-glyph', 'mot-horizontal-film-scrub', 'mot-ambient-orb-drift', 'mot-audio-eq-wave', 'mot-live-pulse-ring', 'mot-mobile-snap-deck', 'mot-mobile-touch-ripple']),
   },
-};
-
-// Domain-priority system affinities per trade (ordered highest -> secondary)
-const TRADE_SYSTEM_AFFINITY = {
-  cafe: ['velvet-cafe', 'matcha-kyoto', 'travertine-stay', 'botanical-atelier', 'savor-table', 'clay-craft', 'nordic-studio', 'atelier-edu', 'mori-shop', 'folio-cast', 'bloom-habit', 'musee-verre'],
-  bakery: ['savor-table', 'clay-craft', 'velvet-cafe', 'botanical-atelier', 'travertine-stay', 'matcha-kyoto', 'atelier-edu', 'mori-shop', 'whisker-lab', 'velour-skin', 'folio-cast'],
-  restaurant: ['ember-grill', 'savor-table', 'travertine-stay', 'musee-verre', 'botanical-atelier', 'matcha-kyoto', 'velvet-cafe', 'atelier-edu', 'mori-shop', 'nordic-studio', 'clay-craft'],
-  bar: ['ember-grill', 'film-archive', 'musee-verre', 'savor-table', 'travertine-stay', 'botanical-atelier', 'matcha-kyoto', 'atelier-edu'],
-  hotel: ['travertine-stay', 'nordic-studio', 'alpin-trail', 'botanical-atelier', 'musee-verre', 'matcha-kyoto', 'savor-table', 'atelier-edu', 'mori-shop', 'loom-social', 'bloom-habit'],
-  clinic: ['pulse-health', 'solace-bio', 'nordic-studio', 'travertine-stay', 'bloom-habit', 'botanical-atelier', 'tempo-day', 'matcha-kyoto', 'clay-craft', 'atelier-edu', 'mori-shop'],
-  florist: ['botanical-atelier', 'bloom-habit', 'matcha-kyoto', 'travertine-stay', 'velour-skin', 'mori-shop', 'clay-craft', 'nordic-studio', 'musee-verre', 'atelier-edu', 'savor-table'],
-  fitness: ['kinetic-fit', 'vital-pack', 'pulse-health', 'solace-bio', 'bloom-habit', 'alpin-trail', 'volt-ride', 'apex-velo', 'travertine-stay'],
-  pet: ['whisker-lab', 'paws-club', 'clay-craft', 'mori-shop', 'botanical-atelier', 'bloom-habit', 'velour-skin', 'manatee-grid', 'savor-table', 'travertine-stay', 'velvet-cafe'],
-  beauty: ['velour-skin', 'botanical-atelier', 'musee-verre', 'mori-shop', 'solace-bio', 'travertine-stay', 'matcha-kyoto', 'nordic-studio', 'loom-social', 'bloom-habit'],
-  supplements: ['vital-pack', 'solace-bio', 'pulse-health', 'botanical-atelier', 'bloom-habit', 'matcha-kyoto', 'mori-shop', 'travertine-stay', 'velour-skin'],
-  tea: ['matcha-kyoto', 'botanical-atelier', 'velvet-cafe', 'mori-shop', 'travertine-stay', 'nordic-studio', 'clay-craft', 'bloom-habit', 'atelier-edu', 'savor-table', 'folio-cast'],
-  dtc: ['mori-shop', 'botanical-atelier', 'velour-skin', 'whisker-lab', 'vital-pack', 'matcha-kyoto', 'musee-verre', 'travertine-stay', 'nordic-studio', 'paws-club', 'clay-craft'],
-  saas: ['forma-saas', 'cloud-mesh', 'orbit-growth', 'manatee-grid', 'cobalt-fintech', 'tempo-day', 'voxa-ai', 'freight-os', 'vector-db', 'ledger-card', 'studio-type'],
-  devtool: ['vector-db', 'forge-dev', 'cloud-mesh', 'forma-saas', 'synth-mono', 'koma-optics', 'freight-os', 'cobalt-fintech', 'studio-type', 'orbit-growth', 'prism-stake'],
-  ai: ['vector-db', 'voxa-ai', 'cloud-mesh', 'forma-saas', 'orbit-growth', 'koma-optics', 'synth-mono', 'neo-summit', 'prism-stake', 'forge-dev', 'tempo-day'],
-  logistics: ['freight-os', 'cargo-pulse', 'atlas-transit', 'forma-saas', 'cobalt-fintech', 'cloud-mesh', 'manatee-grid', 'volt-ride', 'forge-dev', 'ledger-card'],
-  fintech: ['cobalt-fintech', 'ledger-card', 'kinetix-pay', 'forma-saas', 'prism-stake', 'cloud-mesh', 'orbit-growth', 'mint-crypto', 'freight-os'],
-  crypto: ['prism-stake', 'mint-crypto', 'kinetix-pay', 'vector-db', 'cobalt-fintech', 'neo-summit', 'cloud-mesh', 'ledger-card', 'forge-dev'],
-  hardware: ['koma-optics', 'synth-mono', 'atelier-home', 'apex-velo', 'volt-ride', 'solace-bio', 'luma-cam', 'nori-sound', 'vital-pack', 'nordic-studio'],
-  bike: ['apex-velo', 'volt-ride', 'koma-optics', 'kinetic-fit', 'alpin-trail', 'atlas-transit', 'synth-mono', 'freight-os'],
-  audio: ['synth-mono', 'nori-sound', 'koma-optics', 'luma-cam', 'film-archive', 'folio-cast', 'muse-ticket', 'atelier-home'],
-  optics: ['koma-optics', 'luma-cam', 'loom-social', 'nordic-studio', 'musee-verre', 'film-archive', 'synth-mono', 'atelier-home'],
-  gaming: ['neo-summit', 'kinetic-fit', 'muse-ticket', 'apex-velo', 'vector-db', 'prism-stake', 'koma-optics', 'film-archive', 'nori-sound', 'luma-cam', 'studio-type'],
-  agency: ['riso-studio', 'studio-type', 'nordic-studio', 'musee-verre', 'neo-summit', 'clay-craft', 'loom-social', 'atelier-edu', 'folio-cast'],
-  museum: ['musee-verre', 'nordic-studio', 'film-archive', 'muse-ticket', 'botanical-atelier', 'riso-studio', 'loom-social', 'travertine-stay', 'folio-cast'],
-  cinema: ['film-archive', 'muse-ticket', 'ember-grill', 'musee-verre', 'nori-sound', 'luma-cam', 'neo-summit', 'folio-cast'],
-  typography: ['studio-type', 'riso-studio', 'musee-verre', 'nordic-studio', 'folio-cast', 'atelier-edu', 'clay-craft', 'loom-social'],
-  education: ['atelier-edu', 'clay-craft', 'orbit-growth', 'folio-cast', 'tempo-day', 'manatee-grid', 'voxa-ai', 'bloom-habit', 'riso-studio', 'forma-saas'],
-  editorial: ['folio-cast', 'riso-studio', 'musee-verre', 'studio-type', 'loom-social', 'botanical-atelier', 'nordic-studio', 'film-archive', 'atelier-edu'],
-  architecture: ['nordic-studio', 'travertine-stay', 'musee-verre', 'atelier-home', 'alpin-trail', 'studio-type', 'botanical-atelier', 'matcha-kyoto'],
-  events: ['neo-summit', 'muse-ticket', 'riso-studio', 'studio-type', 'film-archive', 'musee-verre', 'kinetic-fit'],
-  mobile: ['velvet-cafe', 'paws-club', 'tempo-day', 'voxa-ai', 'mori-shop', 'kinetix-pay', 'savor-table', 'loom-social', 'pulse-health', 'bloom-habit', 'folio-cast', 'alpin-trail', 'cargo-pulse'],
 };
 
 // Map legacy system.recommendedPackId aliases to canonical 24 artPack IDs
@@ -889,8 +879,8 @@ function filterSystems(allSystems, classification, effectivePlatform, { freeOnly
       if (HARD_TECH_TERMINAL_CRYPTO_SYSTEMS.has(s.id)) return false;
       if (trade === 'fitness' && s.id === 'kinetic-fit') return tone !== 'calm';
       if (trade === 'fitness' && s.id === 'vital-pack') return tone !== 'calm';
-      if (trade === 'bar' && (s.id === 'ember-grill' || s.id === 'film-archive')) return true;
-      if (trade === 'restaurant' && s.id === 'ember-grill') return true;
+      if (trade === 'bar' && (s.id === 'velvet-cafe' || s.id === 'ember-grill' || s.id === 'film-archive')) return true;
+      if (trade === 'restaurant' && (s.id === 'ember-grill' || s.id === 'velvet-cafe')) return true;
       if (PLACE_FORBIDDEN_SYSTEMS.has(s.id)) return false;
       if (isStrictLightPlace && s.dark) return false;
       if (!allowDarkHearth && trade !== 'fitness' && s.dark) return false;
@@ -923,24 +913,28 @@ function filterSystems(allSystems, classification, effectivePlatform, { freeOnly
   return pool;
 }
 
+function describesTrade(sys, { trade, raw }) {
+  // Ids and categories are left out: `mint-crypto` is a language coach, `prism-stake` is filed under saas.
+  const keywords = (sys.keywords || []).filter(k => k !== sys.id && k !== sys.category);
+  const hay = `${sys.desc?.en || ''} ${sys.desc?.zh || ''} ${keywords.join(' ')}`.toLowerCase();
+  let points = matchesTerm(hay, trade) ? 14 : 0;
+  if (raw && raw.length >= 2 && matchesTerm(hay, raw)) points += 12;
+  return points;
+}
+
 function scoreSystem(sys, classification, tone, effectivePlatform) {
   const { kind, trade, siteKind, allowDarkHearth } = classification;
   let score = 10;
 
   // 1. Direct trade affinity list
-  const affinity = TRADE_SYSTEM_AFFINITY[trade] || [];
+  const affinity = tradeAffinity(trade);
   const affIdx = affinity.indexOf(sys.id);
   if (affIdx >= 0) {
     score += Math.max(12, 48 - affIdx * 3.2);
   }
 
   // 2. Dynamic keyword match (ensures live-synced future systems score properly too!)
-  const kws = (sys.keywords || []).map(k => String(k).toLowerCase());
-  const hay = `${sys.id} ${sys.category || ''} ${sys.desc?.en || ''} ${sys.desc?.zh || ''} ${kws.join(' ')}`.toLowerCase();
-  if (hay.includes(trade)) score += 14;
-  if (classification.raw && classification.raw.length >= 2 && hay.includes(classification.raw.toLowerCase())) {
-    score += 12;
-  }
+  score += describesTrade(sys, classification);
 
   // 3. Tone alignment (calm | balanced | bold)
   if (SYSTEM_TONE_BUCKETS[tone]?.has(sys.id)) {
@@ -1690,11 +1684,16 @@ export async function dealDesign({
   const usedMotions = new Set();
 
   const hands = [];
+  const affinity = tradeAffinity(classification.trade);
+  const relatedSystems = freeOnly ? [] : systemPool.filter(s => affinity.includes(s.id) || describesTrade(s, classification) > 0);
 
   for (let i = 0; i < effectiveCount; i++) {
     const drawExp = i === 0 ? 2.5 : 1.85;
+    // A repeat from the right trade beats something new from the wrong one.
+    const related = relatedSystems.filter(s => !usedSystems.has(s.id));
+    const freshRelated = related.filter(s => !history.all.systems.has(s.id));
     const sys = weightedDraw(
-      systemPool,
+      [freshRelated, related, systemPool].find(pool => pool.length),
       s => scoreSystem(s, classification, cleanTone, effectivePlatform),
       rng,
       {

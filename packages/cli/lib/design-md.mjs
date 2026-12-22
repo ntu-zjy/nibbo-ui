@@ -76,16 +76,51 @@ function deriveRadiusScale(radii = {}) {
   const cardPx = parseRadiusPx(radii.card ?? radii.md, 12);
   const btnPx = parseRadiusPx(radii.button ?? radii.btn, cardPx >= 16 ? 10 : Math.min(cardPx, 8));
   const sharp = cardPx <= 4;
+  const largePx = radii.large == null ? null : parseRadiusPx(radii.large, cardPx);
+  if (cardPx === 0 && btnPx === 0) {
+    return { xs: '0px', sm: '0px', md: '0px', lg: '0px', xl: '0px', button: '0px', pill: radii.pill || '9999px', full: '9999px' };
+  }
   return {
     xs: sharp ? '2px' : '4px',
     sm: sharp ? '4px' : '6px',
     md: `${btnPx >= 900 ? Math.min(cardPx, 10) : btnPx}px`,
     lg: `${cardPx}px`,
-    xl: `${sharp ? Math.max(cardPx, 6) : Math.min(cardPx + 8, 28)}px`,
+    xl: `${largePx ?? (sharp ? Math.max(cardPx, 6) : Math.min(cardPx + 8, 28))}px`,
     button: btnPx >= 900 ? '9999px' : `${btnPx}px`,
     pill: radii.pill || '9999px',
     full: '9999px',
   };
+}
+
+const FLUID_MIN = 390;
+const FLUID_MAX = 1440;
+const rem = (px) => `${+(px / 16).toFixed(4)}rem`;
+
+/** `clamp()` that lands exactly on the measured 390px and 1440px sizes. */
+export function fluidSize(mobilePx, desktopPx) {
+  if (!(desktopPx > mobilePx)) return rem(desktopPx);
+  const slope = (desktopPx - mobilePx) / (FLUID_MAX - FLUID_MIN);
+  const base = mobilePx - slope * FLUID_MIN;
+  return `clamp(${rem(mobilePx)}, ${rem(base)} + ${+(slope * 100).toFixed(3)}vw, ${rem(desktopPx)})`;
+}
+
+const TYPE_USAGE = {
+  'display-xl': 'Hero H1 (1 per page)',
+  'display-lg': 'Oversized statements between hero and section level',
+  'display-md': 'Section H2 headers',
+  'title-lg': 'Card and panel titles',
+  'body-md': 'Reading text (max `65ch`)',
+  'caption-uppercase': 'Dates, codes, units, form labels (no kicker above headings)',
+};
+
+/** Expand measured heading/body rows into the roles the component contracts reference. */
+function resolveMeasuredScale(scale) {
+  if (!scale?.['display-xl']) return null;
+  const xl = scale['display-xl'];
+  const md = scale['display-md'] || { ...xl, desktop: Math.round(xl.desktop * 0.7), mobile: Math.round(xl.mobile * 0.8) };
+  const mean = (a, b) => Math.round(Math.sqrt(a * b) * 2) / 2;
+  const lg = { ...md, desktop: mean(xl.desktop, md.desktop), mobile: Math.max(md.mobile, mean(xl.mobile, md.mobile)), lineHeight: +((xl.lineHeight + md.lineHeight) / 2).toFixed(2) };
+  return { ...scale, 'display-lg': lg, 'display-md': md };
 }
 
 function ensureCjkStack(stack, isSerif = false) {
@@ -117,6 +152,31 @@ function yamlStr(v) {
  * @param {object} spec Normalized design system input from any Nibbo generator.
  * @returns {string} Full DESIGN.md v2 markdown string (with YAML frontmatter).
  */
+function buildPageImages(spec) {
+  const images = Array.isArray(spec.pageImages) ? spec.pageImages : [];
+  const rule =
+    'Give each page one image people remember, and give it the most space. Describe it in `taste.md`: subject, material, light, crop. Every other image stays quieter.';
+  if (!images.length || !spec.liveSpecimenUrl) return ['### The One Image', '', rule, ''];
+  const origin = new URL(spec.liveSpecimenUrl).origin;
+  const [lead, ...rest] = images.map((img) => ({ ...img, file: img.path.split('/').pop(), url: `${origin}${img.path}` }));
+  return [
+    '### The One Image',
+    '',
+    rule,
+    '',
+    `The live page leans on \`${lead.file}\`${lead.alt ? ` (${lead.alt})` : ''}. Leave it out and the first screen loses its subject.`,
+    '',
+    '```bash',
+    'mkdir -p assets/img && cd assets/img',
+    ...[lead, ...rest].map((img) => `curl -fsSLO ${img.url}`),
+    '```',
+    '',
+    ...(rest.some((img) => img.alt) ? [...rest.filter((img) => img.alt).map((img) => `- \`${img.file}\`: ${img.alt}`), ''] : []),
+    'Download them, do not hotlink. They are stand-ins: they show sample subjects, and other Nibbo users have the same files. Before launch, replace the lead image with one of the owner\'s own product that keeps the same crop, light and position. If a download fails, say so instead of shipping an empty hero.',
+    '',
+  ];
+}
+
 export function compileDesignMd(spec = {}) {
   const title = spec.title || spec.name || spec.id || 'Untitled System';
   const slug = spec.id || spec.slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -169,11 +229,17 @@ export function compileDesignMd(spec = {}) {
   const onContrastC = p.onContrast
     ? safeColor(p.onContrast, '#FAF9F5')
     : ensureContrast(isDark ? WHITE : canvasC, contrastBgC, 7.0);
-  const onContrastMutedC = ensureContrast(mix(onContrastC, contrastBgC, 0.35), contrastBgC, 4.5);
+  const onContrastMutedC = ensureContrast(
+    p.onContrastMuted ? safeColor(p.onContrastMuted, toHex(onContrastC)) : mix(onContrastC, contrastBgC, 0.35),
+    contrastBgC,
+    4.5
+  );
 
-  const primaryHoverC = isDark
-    ? mix(accentC, WHITE, 0.12)
-    : mix(accentC, BLACK, 0.12);
+  const primaryHoverC = p.accentHover
+    ? safeColor(p.accentHover, toHex(accentC))
+    : isDark
+      ? mix(accentC, WHITE, 0.12)
+      : mix(accentC, BLACK, 0.12);
   const primaryActiveC = isDark
     ? mix(accentC, WHITE, 0.2)
     : mix(accentC, BLACK, 0.22);
@@ -255,6 +321,23 @@ export function compileDesignMd(spec = {}) {
     'nav-link': { fontFamily: bodyFont, fontSize: '14px', fontWeight: 500, lineHeight: 1.4, letterSpacing: '0em' },
   };
 
+  const measured = resolveMeasuredScale(spec.typeScale);
+  if (measured) {
+    for (const [role, t] of Object.entries(measured)) {
+      typographyScale[role] = {
+        fontFamily: role === 'caption-uppercase' ? monoFont : role === 'body-md' || t.family === 'body' ? bodyFont : displayFont,
+        fontSize: `${t.desktop}px`,
+        fontWeight: t.weight,
+        lineHeight: t.lineHeight,
+        letterSpacing: `${t.tracking || 0}em`,
+        ...(t.transform ? { textTransform: t.transform } : {}),
+      };
+    }
+    if (measured['title-lg']) typographyScale['display-sm'] = { ...typographyScale['title-lg'] };
+  }
+  const btnSpec = spec.button || {};
+  if (spec.button) Object.assign(typographyScale.button, { fontSize: `${btnSpec.size}px`, fontWeight: btnSpec.weight });
+
   // 3. Radii & Spacing
   const radii = deriveRadiusScale(spec.radii || {});
   const spacing = {
@@ -265,8 +348,13 @@ export function compileDesignMd(spec = {}) {
     lg: '24px',
     xl: '32px',
     xxl: '48px',
-    section: '96px',
+    section: `${spec.layout?.section || 96}px`,
+    ...(spec.layout?.sectionMobile ? { 'section-mobile': `${spec.layout.sectionMobile}px` } : {}),
   };
+  const containerWidth = spec.layout?.container ? `${spec.layout.container}px` : '1200–1280px';
+  const outline = `${spec.borderWidth || '1px'} solid {colors.hairline}`;
+  const btnPadding = spec.button ? `0 ${btnSpec.padX}px` : '12px 22px';
+  const btnHeight = `${Math.max(44, btnSpec.height || 44)}px`;
 
   // 4. 22 Stateful Component Contracts (all referencing {colors.*}, {typography.*}, {rounded.*})
   const navHeight = spec.navHeight || '64px';
@@ -274,7 +362,7 @@ export function compileDesignMd(spec = {}) {
     'top-nav': {
       backgroundColor: '{colors.canvas}',
       textColor: '{colors.ink}',
-      borderBottom: '1px solid {colors.hairline}',
+      borderBottom: outline,
       typography: '{typography.nav-link}',
       height: navHeight,
     },
@@ -287,7 +375,7 @@ export function compileDesignMd(spec = {}) {
     'hero-visual-stage': {
       backgroundColor: '{colors.surface-card}',
       textColor: '{colors.ink}',
-      border: '1px solid {colors.hairline}',
+      border: outline,
       rounded: '{rounded.xl}',
     },
     'button-primary': {
@@ -295,8 +383,8 @@ export function compileDesignMd(spec = {}) {
       textColor: '{colors.on-primary}',
       typography: '{typography.button}',
       rounded: '{rounded.button}',
-      padding: '12px 22px',
-      minHeight: '44px',
+      padding: btnPadding,
+      minHeight: btnHeight,
     },
     'button-primary-hover': {
       backgroundColor: '{colors.primary-hover}',
@@ -334,7 +422,7 @@ export function compileDesignMd(spec = {}) {
     'button-icon-circular': {
       backgroundColor: '{colors.surface-elevated}',
       textColor: '{colors.ink}',
-      border: '1px solid {colors.hairline}',
+      border: outline,
       rounded: '{rounded.full}',
       size: '44px',
     },
@@ -346,7 +434,7 @@ export function compileDesignMd(spec = {}) {
     'feature-card': {
       backgroundColor: '{colors.surface-card}',
       textColor: '{colors.ink}',
-      border: '1px solid {colors.hairline}',
+      border: outline,
       typography: '{typography.title-md}',
       rounded: '{rounded.lg}',
       padding: '28px',
@@ -354,7 +442,7 @@ export function compileDesignMd(spec = {}) {
     'editorial-article-card': {
       backgroundColor: '{colors.surface-soft}',
       textColor: '{colors.ink}',
-      border: '1px solid {colors.hairline}',
+      border: outline,
       typography: '{typography.display-sm}',
       rounded: '{rounded.lg}',
       padding: '32px',
@@ -377,7 +465,7 @@ export function compileDesignMd(spec = {}) {
     'pricing-tier-card': {
       backgroundColor: '{colors.surface-elevated}',
       textColor: '{colors.ink}',
-      border: '1px solid {colors.hairline}',
+      border: outline,
       typography: '{typography.title-lg}',
       rounded: '{rounded.lg}',
       padding: '32px',
@@ -473,6 +561,7 @@ export function compileDesignMd(spec = {}) {
       `    fontWeight: ${t.fontWeight}`,
       `    lineHeight: ${t.lineHeight}`,
       `    letterSpacing: ${yamlStr(t.letterSpacing)}`,
+      ...(t.textTransform ? [`    textTransform: ${t.textTransform}`] : []),
     ]),
     '',
     'rounded:',
@@ -513,11 +602,13 @@ export function compileDesignMd(spec = {}) {
   const motionCharacter = motion.character || 'Crisp, physically grounded deceleration with zero rubbery overshoot.';
   const motionRecipes = Array.isArray(spec.motionRecipes) ? spec.motionRecipes : [];
 
+  const shadows = Array.isArray(spec.shadows) ? spec.shadows : [];
+  const screens = Array.isArray(spec.screens) ? spec.screens : [];
   const signatureComponents = Array.isArray(spec.signatureComponents) ? spec.signatureComponents : [];
   const dos = Array.isArray(spec.dos) && spec.dos.length
     ? spec.dos
     : [
-        `Anchor every primary page surface on \`{colors.canvas}\` (${colors.canvas}) and separate modules through tonal stepping and \`1px solid {colors.hairline}\` hairlines.`,
+        `Anchor every primary page surface on \`{colors.canvas}\` (${colors.canvas}) and separate modules through tonal stepping and \`${spec.borderWidth || '1px'} solid {colors.hairline}\` lines.`,
         `Use \`{colors.on-primary}\` (${colors['on-primary']}) on \`{colors.primary}\` (${colors.primary}) — mathematically verified at ${fmtRatio(onAccentC, accentC)}.`,
         `Alternate band surfaces (\`canvas\` -> \`surface-contrast\` -> \`surface-soft\` -> \`canvas\`) so two identical surfaces never stack consecutively.`,
         `Keep body prose constrained to \`62–68ch\` with \`font-variant-numeric: tabular-nums\` on every price, counter, and metric.`,
@@ -564,7 +655,7 @@ export function compileDesignMd(spec = {}) {
     `- **Primary Mode**: \`${mode}\`${spec.modeNote ? ` — ${spec.modeNote}` : ''}`,
     spec.audience ? `- **Target Audience**: ${spec.audience}` : null,
     spec.temperature ? `- **Visual Temperature**: ${spec.temperature}` : null,
-    spec.density ? `- **Density & Reading Measure**: ${spec.density}` : `- **Density & Reading Measure**: Editorial \`62–68ch\` prose measure; structured 12-column desktop grid capped at \`1200–1280px\`.`,
+    spec.density ? `- **Density & Reading Measure**: ${spec.density}` : `- **Density & Reading Measure**: Editorial \`62–68ch\` prose measure; structured 12-column desktop grid capped at \`${containerWidth}\`.`,
     spec.signatureCue ? `- **Signature Visual Cue**: ${spec.signatureCue}` : null,
     `- **Banned Clichés (DO NOT USE)**: ${bans.join(' · ')}`,
     ...(anchors.length
@@ -597,7 +688,7 @@ export function compileDesignMd(spec = {}) {
     `| Primary Ink | \`colors.ink\` | \`--nb-ink\` | \`${colors.ink}\` | On Canvas: **${fmtRatio(inkC, canvasC)}** |`,
     `| Body Ink | \`colors.body\` | \`--nb-ink-body\` | \`${colors.body}\` | Long-form prose (On Canvas: ${fmtRatio(bodyC, canvasC)}) |`,
     `| Muted Ink | \`colors.muted\` | \`--nb-ink-muted\` | \`${colors.muted}\` | Metadata & captions (On Canvas: **${fmtRatio(mutedC, canvasC)}**) |`,
-    `| Hairline Border | \`colors.hairline\` | \`--nb-border\` | \`${colors.hairline}\` | 1px structural dividers & card outlines |`,
+    `| Hairline Border | \`colors.hairline\` | \`--nb-border\` | \`${colors.hairline}\` | ${spec.borderWidth || '1px'} structural dividers & card outlines |`,
     `| Brand Accent | \`colors.primary\` | \`--nb-accent\` | \`${colors.primary}\` | Primary CTA fills & focal highlights |`,
     `| On Accent Ink | \`colors.on-primary\` | \`--nb-accent-ink\` | \`${colors['on-primary']}\` | On Accent: **${fmtRatio(onAccentC, accentC)}** (strict WCAG AA) |`,
     `| Accessible Link | \`colors.link-accessible\` | \`--nb-link\` | \`${colors['link-accessible']}\` | Inline text links on canvas (**${fmtRatio(linkAccessibleC, canvasC)}**) |`,
@@ -607,6 +698,9 @@ export function compileDesignMd(spec = {}) {
       ([k, hex]) => `| Spot Pigment (${k}) | \`colors.pigment-${k}\` | \`--nb-pigment-${k}\` | \`${hex}\` | Anchor spot illustration / decorative fill only (not small body text) |`
     ),
     '',
+    spec.inkCta
+      ? `**Accent usage**: filled primary buttons use ink (\`${colors.ink}\`) with canvas text. \`{colors.primary}\` only marks state, active icons and highlights.\n`
+      : null,
     '```css',
     ':root {',
     `  --nb-bg: ${colors.canvas};`,
@@ -643,6 +737,15 @@ export function compileDesignMd(spec = {}) {
     `  --nb-font-mono: ${monoFont};`,
     `  --nb-ease: ${motionEasing};`,
     `  --nb-duration: ${motionDuration}ms;`,
+    ...(measured
+      ? Object.keys(TYPE_USAGE)
+          .filter((role) => measured[role])
+          .map((role) => `  --nb-text-${role.replace('caption-uppercase', 'caption')}: ${fluidSize(measured[role].mobile, measured[role].desktop)};`)
+      : []),
+    ...(spec.layout?.container ? [`  --nb-container: ${containerWidth};`] : []),
+    ...(spec.layout?.section ? [`  --nb-section: ${fluidSize(spec.layout.sectionMobile || Math.min(spec.layout.section, 64), spec.layout.section)};`] : []),
+    ...(spec.borderWidth ? [`  --nb-border-width: ${spec.borderWidth};`] : []),
+    ...shadows.map((v, i) => `  --nb-shadow-${i + 1}: ${v};`),
     '}',
     '```',
     '',
@@ -651,42 +754,64 @@ export function compileDesignMd(spec = {}) {
     `- **Display Stack (Latin + CJK)**: \`${displayFont}\``,
     `- **Body & UI Stack (Latin + CJK)**: \`${bodyFont}\``,
     `- **Monospace / Code / Data**: \`${monoFont}\` (always enable \`font-variant-numeric: tabular-nums;\` on numbers, metrics, prices, and timestamps)`,
-    typo.scaleNote ? `- **Scale Discipline**: ${typo.scaleNote}` : `- **Scale Discipline**: Keep hero H1 to crisp display scale with tight optical tracking; never force heavy 800 faux-bold on editorial serifs or CJK strokes.`,
+    typo.scaleNote
+      ? `- **Scale Discipline**: ${typo.scaleNote}`
+      : measured
+        ? `- **Scale Discipline**: \`display-xl\` runs at weight ${measured['display-xl'].weight}, line-height ${measured['display-xl'].lineHeight} and ${measured['display-xl'].tracking || 0}em tracking. Keep those numbers for Latin headlines; for Chinese headlines use line-height ≥ 1.08 and 0em tracking so strokes never touch.`
+        : `- **Scale Discipline**: Keep hero H1 to crisp display scale with tight optical tracking; never force heavy 800 faux-bold on editorial serifs or CJK strokes.`,
     '',
+    ...(measured ? ['Sizes below were read from the live exhibit in Chrome at 1440px and 390px:', ''] : []),
     '| Role | Fluid CSS `clamp()` | Weight | Line-Height | Tracking | Usage |',
     '| :--- | :--- | :---: | :---: | :---: | :--- |',
+    ...(measured
+      ? Object.keys(TYPE_USAGE)
+          .filter((role) => measured[role])
+          .map((role) => {
+            const t = measured[role];
+            const size = t.desktop > t.mobile ? `\`${fluidSize(t.mobile, t.desktop)}\` (${t.mobile} → ${t.desktop}px)` : `\`${rem(t.desktop)}\` (${t.desktop}px)`;
+            const extra = [t.transform, t.style].filter(Boolean).join(', ');
+            return `| \`${role}\` | ${size} | ${t.weight} | ${t.lineHeight} | ${t.tracking || 0}em | ${TYPE_USAGE[role]}${extra ? ` — ${extra}` : ''} |`;
+          })
+      : [
     `| \`display-xl\` | \`clamp(2.25rem, 4.8vw, 4rem)\` | ${displayWeight} | 1.05 | -0.025em | Hero H1 (1 per page) |`,
     `| \`display-lg\` | \`clamp(1.85rem, 3.4vw, 3rem)\` | ${displayWeight} | 1.10 | -0.02em | Major section statements |`,
     `| \`display-md\` | \`clamp(1.5rem, 2.4vw, 2.25rem)\` | ${headingWeight} | 1.15 | -0.018em | Section H2 headers |`,
     `| \`display-sm\` | \`clamp(1.25rem, 1.8vw, 1.75rem)\` | ${headingWeight} | 1.22 | -0.012em | Editorial article card titles & pricing figures |`,
     `| \`title-md\` | \`1.125rem (18px)\` | 600 | 1.38 | -0.005em | Card titles, workbench headers |`,
     `| \`body-md\` | \`${bodySizePx}px\` | 400 | ${bodyLeading} | 0 | Primary reading prose (max \`65ch\`) |`,
-    `| \`body-sm\` | \`14px\` | 400 | 1.55 | 0 | Secondary descriptions, helper text |`,
-    `| \`caption-uppercase\` | \`12px\` | 500 | 1.35 | 0.08em | Kicker metadata, dates, technical tags |`,
+    `| \`body-sm\` | \`14px\` | 400 | 1.55 | 0 | Form help, errors, legal notes (not a line under every title) |`,
+    `| \`caption-uppercase\` | \`12px\` | 500 | 1.35 | 0.08em | Dates, codes, units (no kicker above headings) |`,
+        ]),
     '',
-    '## 4. Alternating Page-Band Rhythm & Surface Elevation',
+    screens.length ? '## 4. Screen Architecture & Surface Elevation' : '## 4. Alternating Page-Band Rhythm & Surface Elevation',
     '',
-    spec.elevationNote || `Depth is carried by **tonal surface stepping and 1px hairlines first, shadows rare**. Never stack two consecutive full-width bands with the exact same surface color.`,
+    spec.elevationNote ||
+      (spec.typeScale && !shadows.length ? `No shadows anywhere. Depth comes from tonal surfaces and \`${spec.borderWidth || '1px'}\` outlines only.` : null) ||
+      (shadows.length ? `Depth uses \`${spec.borderWidth || '1px'}\` outlines plus ${shadows.length === 1 ? 'one shadow' : 'two shadows'}, nothing else: ${shadows.map((v) => `\`${v}\``).join(' and ')}.` : null) || `Depth is carried by **tonal surface stepping and 1px hairlines first, shadows rare**. Never stack two consecutive full-width bands with the exact same surface color.`,
     '',
-    ...bandRhythm.map((line, i) => `${i + 1}. ${line}`),
+    ...(screens.length
+      ? screens.map((s, i) => `${i + 1}. **${s.tab}** tab${s.title ? ` — screen title “${s.title}” at ${s.titleSize}px` : ''}.`)
+      : bandRhythm.map((line, i) => `${i + 1}. ${line}`)),
     '',
     '## 5. Visual Medium, Illustration Craft & Living Mechanics',
     '',
     ...(Array.isArray(mediumGrammar) ? mediumGrammar : [mediumGrammar]),
     '',
-    '### Living Interactive Mechanics (Screenshot-Proof Depth)',
+    ...buildPageImages(spec),
+    '### Living Interactive Mechanics',
     ...livingMechanics.map(m => `- ${m}`),
     '',
     '## 6. Component Anatomy & Reference CSS (22+ Stateful Components)',
     '',
     'All component tokens are defined in the YAML frontmatter above (`components.*`). Key structural rules:',
     '',
-    ...(signatureComponents.length
+    ...(signatureComponents.length && spec.typeScale ? ['### Signature Components', '', ...signatureComponents.map(c => `- ${c}`), '', '### Shared Page Components', ''] : []),
+    ...(signatureComponents.length && !spec.typeScale
       ? signatureComponents.map((c, i) => `${i + 1}. ${c}`)
       : [
-          `1. **Sticky Top Navigation (\`top-nav\`)**: \`${navHeight}\` tall on \`{colors.canvas}\` with \`1px solid {colors.hairline}\`, brand mark left, concise links center, primary CTA + optional ZH/EN toggle right.`,
+          `1. **Sticky Top Navigation (\`top-nav\`)**: \`${navHeight}\` tall on \`{colors.canvas}\` with \`${spec.borderWidth || '1px'} solid {colors.hairline}\`, brand mark left, concise links center, primary CTA + optional ZH/EN toggle right.`,
           `2. **Primary & Secondary Buttons (\`button-primary\`, \`button-secondary\`, \`button-secondary-on-contrast\`)**: Minimum \`44px\` height, \`{rounded.button}\` radius, verified \`{colors.on-primary}\` contrast, crisp pressed darkening (\`{colors.primary-active}\`), and zero uninverted light buttons on contrast bands.`,
-          `3. **Editorial & Feature Cards (\`editorial-article-card\`, \`feature-card\`)**: Tonal surface fill (\`{colors.surface-soft}\` / \`{colors.surface-card}\`), \`1px solid {colors.hairline}\`, generous \`28–32px\` padding, bespoke visual or live widget inside.`,
+          `3. **Editorial & Feature Cards (\`editorial-article-card\`, \`feature-card\`)**: Tonal surface fill (\`{colors.surface-soft}\` / \`{colors.surface-card}\`), \`${spec.borderWidth || '1px'} solid {colors.hairline}\`, generous \`28–32px\` padding, bespoke visual or live widget inside.`,
           `4. **Contrast Showcase / Code Window (\`contrast-workbench-card\`, \`code-or-spec-window\`)**: Flips to \`{colors.surface-contrast}\` with nested \`{colors.surface-contrast-elevated}\` panels and tabular-nums monospace output.`,
           `5. **Pricing Tier Pair (\`pricing-tier-card\` + \`pricing-tier-card-featured\`)**: Standard tiers sit on \`{colors.surface-elevated}\` with hairline border; the featured tier flips cleanly to \`{colors.surface-contrast}\` as its unmistakable visual anchor.`,
           `6. **Inputs & Category Tabs (\`text-input\`, \`text-input-focused\`, \`category-tab-active\`)**: Minimum \`16px\` font size on mobile (prevents iOS auto-zoom), \`44px\` height, \`{colors.primary}\` focus ring.`,
@@ -696,17 +821,20 @@ export function compileDesignMd(spec = {}) {
     '```css',
     `.nb-btn-primary {`,
     `  display: inline-flex; align-items: center; justify-content: center; gap: 8px;`,
-    `  min-height: 44px; padding: 11px 22px; border: 0; border-radius: var(--nb-radius-btn);`,
-    `  background: var(--nb-accent); color: var(--nb-accent-ink);`,
-    `  font: 500 14px/1.1 var(--nb-font-body); cursor: pointer;`,
+    `  min-height: ${btnHeight}; padding: ${spec.button ? btnPadding : '11px 22px'}; border: 0; border-radius: var(--nb-radius-btn);`,
+    spec.inkCta
+      ? `  background: var(--nb-ink); color: var(--nb-bg);`
+      : `  background: var(--nb-accent); color: var(--nb-accent-ink);`,
+    `  font: ${btnSpec.weight || 500} ${btnSpec.size || 14}px/1.1 var(--nb-font-body); cursor: pointer;`,
     `  transition: background var(--nb-duration) var(--nb-ease), transform 140ms var(--nb-ease);`,
     `}`,
-    `.nb-btn-primary:hover { background: var(--nb-accent-hover); }`,
-    `.nb-btn-primary:active { background: var(--nb-accent-active); transform: translateY(1px); }`,
+    ...(spec.inkCta
+      ? [`.nb-btn-primary:hover { background: color-mix(in oklab, var(--nb-ink) 88%, var(--nb-bg)); }`, `.nb-btn-primary:active { transform: translateY(1px); }`]
+      : [`.nb-btn-primary:hover { background: var(--nb-accent-hover); }`, `.nb-btn-primary:active { background: var(--nb-accent-active); transform: translateY(1px); }`]),
     `.nb-btn-primary:focus-visible { outline: 2px solid var(--nb-accent); outline-offset: 2px; }`,
     `.nb-card {`,
     `  background: var(--nb-surface); color: var(--nb-ink);`,
-    `  border: 1px solid var(--nb-border); border-radius: var(--nb-radius-lg); padding: 28px;`,
+    `  border: ${spec.borderWidth || '1px'} solid var(--nb-border); border-radius: var(--nb-radius-lg); padding: 28px;`,
     `}`,
     `.nb-contrast-panel {`,
     `  background: var(--nb-band-bg); color: var(--nb-band-ink);`,
@@ -730,7 +858,7 @@ export function compileDesignMd(spec = {}) {
     '| Mobile | `< 768px` (verified at `390×844`) | Single-column stack; compact nav (drawer or clean 2-action bar); hero H1 scales smoothly via `clamp()`; multi-column grids collapse to 1-up; code/tables scroll horizontally inside their container (`0px` page overflow). |',
     '| Tablet | `768px – 1024px` (verified at `768×1024`) | Horizontal nav tightens gap; 3–4 column grids step down to 2-up; split workbenches stack vertically when pane width `< 340px`. |',
     '| Desktop | `1024px – 1440px` (verified at `1440×900`) | Full asymmetric hero + 2/3-column editorial grids + 3-column pricing tiers + 4-column footer. |',
-    '| Wide | `> 1440px` | Content container caps cleanly at `1200–1280px` with balanced outer breathing room; full-bleed contrast bands span `100%` (never `100vw`). |',
+    `| Wide | \`> 1440px\` | Content container caps cleanly at \`${containerWidth}\` with balanced outer breathing room; full-bleed contrast bands span \`100%\` (never \`100vw\`). |`,
     '',
     '- **Touch Targets & Form Hygiene**: Every tappable button, tab, and close icon is `>= 44×44px` on mobile; every `<input>` / `<textarea>` uses `>= 16px` font size; root sets `overflow-x: clip`.',
     '',
@@ -741,6 +869,21 @@ export function compileDesignMd(spec = {}) {
     '',
     '### Don\'t',
     ...donts.map(d => `- ${d}`),
+    '',
+    '### Let the Layout Explain',
+    'Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.',
+    '1. A heading stands alone: no small label above it, no sentence below it that says the same thing again.',
+    '2. When something is unclear, change the order, size, grouping, picture or control first. Add words only if it is still unclear.',
+    '3. No slogans, mood lines or notes about the design itself. Every sentence gives the reader a fact or an instruction they need.',
+    '4. Keep what people need: form labels, alt text, prices, units, errors, legal notes and placeholders for missing facts.',
+    '5. Before finishing, cover each small line of text in turn. If the page is still clear without it, delete it.',
+    '',
+    '### Demo Content Is Not Yours',
+    'This file hands over a look, not facts. The live demo is filled with sample content.',
+    '1. Never carry over ratings, review counts, testimonials, customer names, awards, prices, dates, stock or claims such as "photographed on site". Changing the number is still inventing it.',
+    '2. If the owner has not supplied a fact, leave a visible `[your price]`-style placeholder, or drop the block. After building, list every placeholder and ask for the real value.',
+    '3. Section names, options and data shapes follow the product. A stargazing lodge needs hourly aurora odds, not the weekly weather card the demo happened to have.',
+    '4. Everything that looks clickable works: a date field picks dates and updates the total, a tab switches content. If it cannot work yet, render it as plain text.',
     '',
     '### Multi-Turn Iteration Rules (Page 2 -> Page 20 Zero Drift)',
     '1. Reference `--nb-*` CSS variables (or YAML `{colors.*}` tokens) verbatim — never eyeball or invent new hex codes when adding Pricing, Sign-in, Docs, or Dashboard pages.',

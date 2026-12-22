@@ -1,14 +1,14 @@
-# Nibbo UI (`nibbo-cli@0.8.0`)
+# Nibbo UI (`nibbo-cli@0.8.1`)
 
-**Nibbo UI** (independent developer tool by 静澜PlayAI, unaffiliated with `nibbo.org` / Nibbo Chocolate): **58 design systems** = **7 Free** (6 iconic classic brand benchmarks: `brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel` + 1 seasonal free showcase `winter-holiday`, zero sign-up) + **51 Original Commercial Pro** (31 original commercial websites + 20 4-screen mobile apps = 80 interactive screens), **140 visual & motion art direction recipes**, **27 interactive components**, plus **Nibbo Engine v4** (`wish`, `anchor init/lock/compare`, `deal`, real headless Chrome 3-viewport `gate` & Agent `Stop` hook, zero-API-key Studio + 195k+ Open Museum CC0 `media` / `icons`, local visual `flow`, and multi-turn `lock` / `drift-check`) for 18 AI coding agents.
+**Nibbo UI** (independent developer tool by 静澜PlayAI, unaffiliated with `nibbo.org` / Nibbo Chocolate): **58 design systems** = **7 Free** (6 iconic classic brand benchmarks: `brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel` + 1 seasonal free showcase `winter-holiday`, zero sign-up) + **51 Original Commercial Pro** (31 original commercial websites + 20 4-screen mobile apps = 80 interactive screens), **149 free visual & motion atoms**, **27 interactive components**, plus **Nibbo Engine v4** (`wish`, `anchor init/lock/compare`, `deal`, real headless Chrome 3-viewport `gate` & Agent `Stop` hook, zero-API-key Studio + 195k+ Open Museum CC0 `media` / `icons`, local visual `flow`, and multi-turn `lock` / `drift-check`) for 18 AI coding agents.
 
 - **Pricing**:
   - **Free (MIT `nibbo-cli` · Zero Sign-Up)**: **7 Free design systems** — 6 classic brand benchmarks (`brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel`, each emitting a 520+ line WCAG-verified `DESIGN.md v2`) + 1 seasonal showcase (`winter-holiday`), plus Anchor-Vision (`wish` / `anchor`), real Chrome `gate`, `media` / `icons`, and 6 free interactive components.
-  - **Early-Bird Lifetime Pro (`$19.9 / ¥99` one-time, reg `$49 / ¥299`, zero subscriptions)**: unlocks all **51 original commercial Pro systems** (**31 commercial websites + 20 4-screen mobile apps**), **140 art & motion recipes**, **27 interactive components**, Remote MCP Pro tools, and future drops at **https://nibbo.jinglan.org/#pricing**.
-  - **1v1 Custom (`$29+ / ¥199+`)**: includes Lifetime Pro.
+  - **Early-Bird Lifetime Pro (`$19.9 / ¥99` one-time, reg `$49 / ¥299`, zero subscriptions)**: unlocks all **51 original commercial Pro systems** (**31 commercial websites + 20 4-screen mobile apps**, delivered as `DESIGN.md`, tokens & mobile rules; demo site source is not included), source for **27 interactive components**, Remote MCP Pro tools, and future drops at **https://nibbo.jinglan.org/#pricing**.
+  - **Homepage made for you (`$29 / ¥199`, first 5 orders)**: includes Lifetime Pro.
 - **Website (EN)**: **https://nibbo.jinglan.org/en/** · **Studio (58 Systems)**: **https://nibbo.jinglan.org/studio** · **Tool Comparison**: **https://nibbo.jinglan.org/en/compare/** · **Method Blog**: **https://nibbo.jinglan.org/en/blog/** · **Live Catalog**: **https://nibbo.jinglan.org/catalog.json** · **GitHub**: **https://github.com/ntu-zjy/nibbo-ui** (`npx skills add ntu-zjy/nibbo-ui`)
 
-**Nibbo UI（`nibbo-cli@0.8.0`）**：静澜PlayAI 出品的独立 AI 设计系统工具（与上海 Nibbo 巧克力及 `nibbo.org` 无关）。共 **58 套设计系统** = **免费 7 套**（6 套经典大厂风格 `brand-apple` / `brand-linear` / `brand-stripe` / `brand-airbnb` / `brand-claude` / `brand-vercel` + 1 套圣诞跨年 2027 `winter-holiday`，免登即用并输出 520+ 行 WCAG 校验 `DESIGN.md v2`）+ **Pro 原创商用 51 套**（31 套原创商业网站 + 20 套 4 屏移动 App = 80 屏）、140 项视觉与动效配方、27 个交互组件，以及 Anchor-Vision 视觉锚点引擎（`wish` / `anchor`）、行业护栏抽牌（`deal`）、真 Chrome 三视口完成门禁（`gate`）与 18 款 AI 工具规则同步（`lock` / `drift-check`）。Pro 早鸟 **¥99 / $19.9 一次买断终身**（原价 ¥299 / $49，零订阅）。
+**Nibbo UI（`nibbo-cli@0.8.1`）**：静澜PlayAI 出品的独立 AI 设计系统工具（与上海 Nibbo 巧克力及 `nibbo.org` 无关）。共 **58 套设计系统** = **免费 7 套**（6 套经典大厂风格 `brand-apple` / `brand-linear` / `brand-stripe` / `brand-airbnb` / `brand-claude` / `brand-vercel` + 1 套圣诞跨年 2027 `winter-holiday`，免登即用并输出 520+ 行 WCAG 校验 `DESIGN.md v2`）+ **Pro 原创商用 51 套**（31 套原创商业网站 + 20 套 4 屏移动 App = 80 屏）、27 个交互组件，以及 Anchor-Vision 视觉锚点引擎（`wish` / `anchor`）、行业护栏抽牌（`deal`）、真 Chrome 三视口完成门禁（`gate`）与 18 款 AI 工具规则同步（`lock` / `drift-check`）。Pro 早鸟 **¥99 / $19.9 一次买断终身**（原价 ¥299 / $49，零订阅）。
 
 ## Quick start
 
@@ -64,12 +64,12 @@ Every run of `deal`, `recommend`, `flow`, `list`, `init`, or `add` automatically
 | `.nibbo/lock.json`, `primitives.md` | Frozen Round-1 baseline for `drift-check` across future chats |
 | `AGENTS.md`, `CLAUDE.md`, `.claude/settings.local.json`, per-tool rules | Unified rules for 18 AI coding tools (incl. WorkBuddy/CodeBuddy, Trae, Lingma, Qoder, Comate, Kimi, Kiro, OpenCode) + optional Claude Code Stop Hook (`--hooks`) |
 
-## Commands (`v0.8.0`)
+## Commands (`v0.8.1`)
 
 ```bash
 # Engine v4: Anchor-Vision, Wish, Deal, Gate, Media & Icons
 npx nibbo-cli wish "<raw wish>" [--brand "<Name>"] [--ref img1,img2]
-                                         # arm .nibbo/wish.json & .nibbo/anchor-dna.json with 4 screenshot-proof pillars
+                                         # arm .nibbo/wish.json & .nibbo/anchor-dna.json with 4 deep-craft pillars
 npx nibbo-cli anchor <init|lock|compare> # author visual anchor DNA, OKLCH-lock tokens/DESIGN.md, generate multi-state compare sheet
 npx nibbo-cli deal [--trade <trade>] [--kind <kind>] [--tone calm|balanced|bold] [--platform web|mobile|all] [--brand "#HEX"] [--count 3] [--pick 1] [--write] [--free-only] [--no-recent] [--json]
                                          # deal 3 distinct trade-safe 6-layer hands with WCAG AA brand calibration & 8-deal anti-repeat memory

@@ -291,6 +291,11 @@ export function findSystemInCatalog(catalog, styleId) {
   return catalog.systems.find(s => s.id.toLowerCase() === id) || null;
 }
 
+/** tokens.css and DESIGN.md must declare the same `:root`, or `nibbo check` rejects pages built from the contract. */
+function rootBlockOf(designMd) {
+  return designMd.match(/```css\n(:root \{[\s\S]*?\n\})/)?.[1] || null;
+}
+
 /**
  * Generate a complete, ready-to-build `.nibbo/` contract bundle for ANY system in `catalog.json`.
  * Shared by `nibbo init`, `nibbo add`, `/api/registry`, and `/mcp` so every new template
@@ -316,6 +321,7 @@ export function buildUniversalStyleBundle(
   const origin = resolveSiteOrigin(catalog, siteOrigin);
   const urls = resolveSystemUrls(system, origin);
   const finalAccent = accent || system.accent;
+  const ds = system.designSpec || null;
   const rPx = system.defaultRadius === 'sharp' ? 4 : system.defaultRadius === 'soft' ? 20 : 12;
   const bCss = system.defaultRadius === 'sharp' ? '6px' : system.defaultRadius === 'soft' ? '9999px' : '10px';
   const title = productName || (zh ? system.name.zh : system.name.en);
@@ -324,7 +330,7 @@ export function buildUniversalStyleBundle(
   const chosenMotions = (catalog?.motionPresets || []).filter(m => chosenMotionIds.includes(m.id));
   const chosenPack = (catalog?.artPacks || []).find(p => p.id === (packId || system.recommendedPackId)) || null;
 
-  const baseCssVars = [
+  const fallbackCssVars = [
     `/* Nibbo Universal Design System · ${system.name.zh} (${system.id}) */`,
     `:root {`,
     `  --nb-bg: ${system.bg};`,
@@ -343,6 +349,77 @@ export function buildUniversalStyleBundle(
     `  --nb-font-mono: ${system.typography.mono};`,
     `}`,
   ].join('\n');
+
+  const designMd = compileDesignMd({
+    id: system.id,
+    title: ds?.title && !productName ? ds.title : [productName, `${system.name.zh} / ${system.name.en}`].filter(Boolean).join(' · '),
+    mode: ds?.mode || (system.dark ? 'dark' : 'light'),
+    modeNote: ds?.modeNote,
+    thesis: ds?.thesis || `${system.name.zh} (${system.name.en}) — ${zh ? system.desc.zh : system.desc.en}`,
+    temperature: ds?.temperature,
+    density: ds?.density,
+    signatureCue: ds?.signatureCue || (zh ? system.tagline.zh : system.tagline.en),
+    navHeight: ds?.navHeight,
+    liveSpecimenUrl: urls.liveDemoUrl,
+    sourceBanner: ds?.sourceBanner,
+    anchors: ds?.anchors,
+    pageImages: ds?.pageImages,
+    palette: {
+      canvas: system.bg,
+      surface: system.surface,
+      ink: system.ink,
+      muted: system.ink2,
+      border: system.border,
+      accent: finalAccent,
+      onAccent: system.onAccent,
+      contrastBg: ds?.contrastBg,
+      contrastElevated: ds?.contrastElevated,
+      onContrast: ds?.onContrast,
+      onContrastMuted: ds?.onContrastMuted,
+      accentHover: finalAccent === system.accent ? ds?.accentHover : undefined,
+      linkAccessible: finalAccent === system.accent ? ds?.linkAccessible : undefined,
+    },
+    pigments: ds?.pigments,
+    typography: {
+      display: system.typography.display,
+      body: system.typography.body,
+      mono: system.typography.mono,
+      scaleNote: ds?.scaleNote,
+    },
+    radii: ds?.radii || {
+      card: `${rPx}px`,
+      button: bCss,
+    },
+    typeScale: ds?.typeScale,
+    layout: ds?.layout,
+    button: ds?.button,
+    borderWidth: ds?.borderWidth,
+    shadows: ds?.shadows,
+    screens: ds?.screens,
+    inkCta: ds?.inkCta,
+    elevationNote: ds?.elevationNote,
+    bandRhythm: ds?.bandRhythm,
+    visualMedium: ds?.visualMedium || (chosenPack
+      ? [
+          `- **Visual Art Direction Pack**: ${chosenPack.name.zh} / ${chosenPack.name.en} (\`${chosenPack.id}\`) — ${zh ? chosenPack.visualSignature.zh : chosenPack.visualSignature.en}`,
+        ]
+      : undefined),
+    livingMechanics: ds?.livingMechanics,
+    signatureComponents: ds?.signatureComponents,
+    motion: ds?.motion,
+    extraCss: ds?.extraCss,
+    motionRecipes: chosenMotions.map(
+      m => `${m.name.zh} / ${m.name.en} (\`${m.id}\`, ${m.timing}): ${zh ? m.desc.zh : m.desc.en}`
+    ),
+    dos: ds?.dos,
+    donts: ds?.donts,
+    legalNotice: ds?.legalNotice,
+  });
+
+  const rootBlock = ds ? rootBlockOf(designMd) : null;
+  const baseCssVars = rootBlock
+    ? `/* Nibbo Universal Design System · ${system.name.zh} (${system.id}) */\n${rootBlock}`
+    : fallbackCssVars;
 
   const syntheticStyle = {
     id: system.id,
@@ -403,62 +480,6 @@ export function buildUniversalStyleBundle(
         '',
         '> Tip: Customize target buyer, core workaround, and single CTA here, or run `npx -y nibbo-cli@latest flow` for the local visual studio.',
       ].join('\n') + '\n';
-
-  const ds = system.designSpec || null;
-  const designMd = compileDesignMd({
-    id: system.id,
-    title: ds?.title && !productName ? ds.title : `${title} · ${system.name.zh} / ${system.name.en}`,
-    mode: ds?.mode || (system.dark ? 'dark' : 'light'),
-    modeNote: ds?.modeNote,
-    thesis: ds?.thesis || `${system.name.zh} (${system.name.en}) — ${zh ? system.desc.zh : system.desc.en}`,
-    temperature: ds?.temperature,
-    density: ds?.density,
-    signatureCue: ds?.signatureCue || (zh ? system.tagline.zh : system.tagline.en),
-    navHeight: ds?.navHeight,
-    liveSpecimenUrl: urls.liveDemoUrl,
-    sourceBanner: ds?.sourceBanner,
-    anchors: ds?.anchors,
-    palette: {
-      canvas: system.bg,
-      surface: system.surface,
-      ink: system.ink,
-      muted: system.ink2,
-      border: system.border,
-      accent: finalAccent,
-      onAccent: system.onAccent,
-      contrastBg: ds?.contrastBg,
-      contrastElevated: ds?.contrastElevated,
-      onContrast: ds?.onContrast,
-    },
-    pigments: ds?.pigments,
-    typography: {
-      display: system.typography.display,
-      body: system.typography.body,
-      mono: system.typography.mono,
-      scaleNote: ds?.scaleNote,
-    },
-    radii: ds?.radii || {
-      card: `${rPx}px`,
-      button: bCss,
-    },
-    elevationNote: ds?.elevationNote,
-    bandRhythm: ds?.bandRhythm,
-    visualMedium: ds?.visualMedium || (chosenPack
-      ? [
-          `- **Visual Art Direction Pack**: ${chosenPack.name.zh} / ${chosenPack.name.en} (\`${chosenPack.id}\`) — ${zh ? chosenPack.visualSignature.zh : chosenPack.visualSignature.en}`,
-        ]
-      : undefined),
-    livingMechanics: ds?.livingMechanics,
-    signatureComponents: ds?.signatureComponents,
-    motion: ds?.motion,
-    extraCss: ds?.extraCss,
-    motionRecipes: chosenMotions.map(
-      m => `${m.name.zh} / ${m.name.en} (\`${m.id}\`, ${m.timing}): ${zh ? m.desc.zh : m.desc.en}`
-    ),
-    dos: ds?.dos,
-    donts: ds?.donts,
-    legalNotice: ds?.legalNotice,
-  });
 
   const storyMd = zh
     ? [

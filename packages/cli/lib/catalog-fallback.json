@@ -3,8 +3,8 @@
   "siteOrigin": "https://nibbo.jinglan.org",
   "betaOpen": false,
   "betaBanner": {
-    "zh": "免费开放 7 套（6 套经典大厂风格 + 圣诞跨年 2027）；Pro 早鸟 ¥99 / $19.9 一次买断终身解锁全部 51 套原创商用设计系统（31 套商业网站 + 20 套移动 App）与 140 项素材动效",
-    "en": "7 Free systems (6 classic brand benchmarks + Holiday 2027); Early-Bird Lifetime Pro $19.9 / ¥99 unlocks all 51 original commercial systems (31 websites + 20 mobile apps) & 140 art/motion recipes forever"
+    "zh": "免费开放 7 套（6 套经典大厂风格 + 圣诞跨年 2027）；Pro 早鸟 ¥99 / $19.9 一次买断终身解锁全部 51 套原创商用设计系统（31 套商业网站 + 20 套移动 App）与 27 个交互组件源码",
+    "en": "7 Free systems (6 classic brand benchmarks + Holiday 2027); Early-Bird Lifetime Pro $19.9 / ¥99 unlocks all 51 original commercial systems (31 websites + 20 mobile apps) & source for 27 components"
   },
   "freeTemplateIds": [
     "brand-apple",
@@ -30,7 +30,7 @@
     "colorRhythms": 20,
     "motifs": 30,
     "motionPresets": 32,
-    "artLibraryTotal": 140,
+    "artLibraryTotal": 149,
     "interactiveComponents": 27
   },
   "systems": [
@@ -115,6 +115,12 @@
             "roleLabel": "EVOKE · Industrial Keynote Stage",
             "whatItEvokes": "Precision aluminum & titanium hardware staged on vast pure-white studio sweeps with zero decorative clutter.",
             "visualNotes": "Optical negative display tracking (-0.025em), 17px/1.47 body clarity, 980px full pills, and frosted translucent sticky navigation."
+          }
+        ],
+        "pageImages": [
+          {
+            "path": "/showcase/brand-apple/art/anchor-apple.jpg",
+            "alt": "Studio One 钛金属系列三款精密机加工饰面单体：深空石墨、原色钛金属与陶瓷白，陈列于纯白影棚台面"
           }
         ],
         "contrastBg": "#000000",
@@ -282,6 +288,12 @@
             "roleLabel": "EVOKE · Obsidian Precision Workspace",
             "whatItEvokes": "Precision keyboard-first software craftsmanship where thin light catches dark anodized edges.",
             "visualNotes": "Subtle top-edge 1px specular borders, low-chroma `#8A8F98` secondary text, crisp keyboard shortcut pills (`⌘K`, `J/K`, `S`), and tight list alignment."
+          }
+        ],
+        "pageImages": [
+          {
+            "path": "/showcase/brand-linear/art/anchor-linear.jpg",
+            "alt": "深黑曜石光学玻璃与拉丝钛灰斜切叠层，顶部边缘折射克制靛蓝高光"
           }
         ],
         "contrastBg": "#111216",
@@ -452,6 +464,12 @@
             "visualNotes": "Deep `#0A2540` headlines (never flat `#000000`), `#F6F9FC` cool slate bands, crisp 1px `#E3E8EE` card rules, and multi-currency live interactive sandboxes."
           }
         ],
+        "pageImages": [
+          {
+            "path": "/showcase/brand-stripe/art/anchor-stripe.jpg",
+            "alt": "折射蓝紫与青色光波的透明晶体切片悬浮于洁白光学平面之上"
+          }
+        ],
         "contrastBg": "#0A2540",
         "contrastElevated": "#113154",
         "onContrast": "#FFFFFF",
@@ -618,6 +636,28 @@
             "roleLabel": "EVOKE · Warm Architectural Hospitality",
             "whatItEvokes": "Inviting, human-scale travel photography on crisp pure-white galleries with unmistakable coral action pills and friendly geometric sans typography.",
             "visualNotes": "Zero cluttered borders around photos; crisp `#222222` headlines, `#6A6A6A` metadata, 1px `#DDDDDD` floating search & sticky booking cards with soft diffused shadow."
+          }
+        ],
+        "pageImages": [
+          {
+            "path": "/showcase/brand-airbnb/art/travertine-stay-hero-cliff.jpg",
+            "alt": "阳光洒满的地中海暖米洞石拱门露台，古橄榄树枝与陶瓮映出斑驳日影，亚麻披毯覆于石凳之上远眺平静海面"
+          },
+          {
+            "path": "/showcase/brand-airbnb/art/atelier-home-room-bedroom.jpg",
+            "alt": "洞石纹理背景墙与暖色隐形灯带环绕的极简度假卧室，落地玻璃窗外透出暮色天光"
+          },
+          {
+            "path": "/showcase/brand-airbnb/art/alpin-trail-lodge-sanctuary.jpg"
+          },
+          {
+            "path": "/showcase/brand-airbnb/art/atelier-home-room-living.jpg"
+          },
+          {
+            "path": "/showcase/brand-airbnb/art/loom-social-frame-coastal.jpg"
+          },
+          {
+            "path": "/showcase/brand-airbnb/art/nordic-studio-pavilion-timber.jpg"
           }
         ],
         "contrastBg": "#222222",
@@ -789,6 +829,7 @@
             "visualNotes": "Observed directly on Claude Resources: `#FAF9F5` page ground, `#F3F1E9`/`#F0EEE6` rounded 16px article cards with `1px solid #E5E2D9` borders, weight-400 editorial serif titles, crisp `#141413` pill CTA, and hand-drawn 2.5px–3px organic ink line spot art with flat pastel `#E3B6A6` terracotta & `#BCD0C5` sage fills (never photorealistic stock photos)."
           }
         ],
+        "pageImages": [],
         "contrastBg": "#181715",
         "contrastElevated": "#252320",
         "onContrast": "#FAF9F5",
@@ -960,6 +1001,7 @@
             "visualNotes": "Zero drop shadows; exposed 1px `#EAEAEA` container frames with subtle `+` registration marks at grid intersections, tight `-0.04em` Geist-style display headlines, and crisp `#000000` primary pills."
           }
         ],
+        "pageImages": [],
         "contrastBg": "#000000",
         "contrastElevated": "#111111",
         "onContrast": "#FFFFFF",
@@ -1248,8 +1290,8 @@
         "en": "LUMEN REEL"
       },
       "desc": {
-        "zh": "电影暗松绿 + 纯白临床阅读带 + 翠绿信号色，适合健康科技、运动品牌与高端消费旗舰官网",
-        "en": "Cinema forest emerald + crisp white editorial flip + emerald signal for health & flagship DTC"
+        "zh": "暗青黑片场 + 薄荷绿信号色，适合 AI 视频、影像制作与剪辑工具官网",
+        "en": "Blue-black film set + mint signal for AI video, filmmaking and editing tools"
       },
       "tagline": {
         "zh": "雨夜变形宽银幕摄影机暗场首屏、实时运镜与焦段参数导演台、三幕分镜与胶片 LUT 调色预览工作台及制作席位方案",
@@ -1372,8 +1414,8 @@
         "en": "VERGE OS"
       },
       "desc": {
-        "zh": "暖棉纸 + 朱砂红/钴蓝叠印 + 柠檬黄打样带 + 深墨黑收尾，适合创意工作室、设计机构与出版品牌官网",
-        "en": "Warm cotton rag + vermilion/cobalt overprint + lemon proof band + deep ink for creative studios"
+        "zh": "冷白石材 + 钴蓝 + 曜石黑架构带，适合研发协作、项目管理与 AI 工作台官网",
+        "en": "Cool alabaster + cobalt + obsidian band for engineering collaboration, project management and AI workspaces"
       },
       "tagline": {
         "zh": "冷白石材与钴蓝光环硬件微距首屏、实时冲刺/分流看板与状态点击流转、全局 ⌘K 指令弹窗及深曜石工程架构带",
@@ -1824,7 +1866,7 @@
       "dark": false,
       "swatches": [
         "#FCF6F3",
-        "#D2352C"
+        "#B8271E"
       ],
       "tokenCount": 64,
       "liveDemoPath": "/showcase/velour-skin/",
@@ -1990,8 +2032,8 @@
         "en": "Volt Gear"
       },
       "desc": {
-        "zh": "混凝土浅灰 + 电光酸黄 + 碳墨黑粗描边，适合电助力单车、共享出行、城市微交通与新能源消费硬件官网",
-        "en": "Concrete mist + acid volt + carbon ink borders for urban e-bikes, micromobility fleets, and clean-energy hardware"
+        "zh": "混凝土浅灰 + 电光酸黄 + 碳墨黑粗描边，适合冲锋衣、机能服与户外装备独立站",
+        "en": "Concrete mist + acid volt + carbon ink borders for hardshells, technical apparel and outdoor gear"
       },
       "tagline": {
         "zh": "混凝土浅灰与电光酸黄高海拔冲锋衣画报主图、静水压与透汽阻力配置器、高山实测气象站与 8mm 热封压胶工艺拆解",
@@ -2243,7 +2285,7 @@
       "dark": true,
       "swatches": [
         "#080B14",
-        "#2864F8"
+        "#245CE8"
       ],
       "tokenCount": 68,
       "liveDemoPath": "/showcase/prism-stake/",
@@ -2288,8 +2330,8 @@
         "en": "Whisker Pantry"
       },
       "desc": {
-        "zh": "暖奶油底 + 饱和暖橘 + 深松绿 + 奶酪黄硬描边，适合宠物鲜粮订阅、健康轻食与生活方式 DTC 独立站",
-        "en": "Butter cream + vivid tangerine + deep pine + cheddar hard-stroke cards for fresh pet nutrition & joyful DTC brands"
+        "zh": "暖奶油底 + 饱和暖橘 + 深松绿 + 奶酪黄硬描边，适合面包房、鲜制意面与食品订阅独立站",
+        "en": "Butter cream + vivid tangerine + deep pine + cheddar hard-stroke cards for bakeries, fresh pasta and food subscriptions"
       },
       "tagline": {
         "zh": "暖奶油与橘红油封番茄酸种欧包鲜面海报首屏、每周订阅盒实时配餐台、深松绿石窑菜单画廊与 72 小时冷发酵工艺标准",
@@ -2298,7 +2340,7 @@
       "dark": false,
       "swatches": [
         "#FFF8EB",
-        "#EB5E15"
+        "#B84107"
       ],
       "tokenCount": 64,
       "liveDemoPath": "/showcase/whisker-lab/",
@@ -2418,24 +2460,24 @@
         "zh": "深松林聚光舞台 + 100vw 超大叠字 + 3D 毛绒圣诞树透明抠图破框 + 交互热点与圣诞/2027 跨年一键双模式切换",
         "en": "Illuminated deep-pine stage + 100vw backdrop display type + 3D plush-velvet alpha cutout + interactive hotspots & Christmas / New Year 2027 toggle"
       },
-      "bg": "#0A3422",
-      "surface": "#124630",
-      "ink": "#FAF6EE",
-      "ink2": "#C7DBD0",
-      "border": "#1E5B40",
+      "bg": "#FAF6EE",
+      "surface": "#F0E8DA",
+      "ink": "#0D261C",
+      "ink2": "#455D52",
+      "border": "#D9D8D0",
       "accent": "#C92A32",
       "onAccent": "#FFFFFF",
-      "dark": true,
+      "dark": false,
       "swatches": [
-        "#0A3422",
-        "#124630",
         "#FAF6EE",
+        "#F0E8DA",
+        "#0D261C",
         "#C92A32"
       ],
       "defaultRadius": "sharp",
       "defaultFont": "editorial",
       "typography": {
-        "display": "\"Plus Jakarta Sans\", \"Noto Serif SC\", Georgia, serif",
+        "display": "\"Cormorant Garamond\", \"Noto Serif SC\", Georgia, serif",
         "body": "\"Plus Jakarta Sans\", \"Noto Sans SC\", system-ui, sans-serif",
         "mono": "\"JetBrains Mono\", ui-monospace, monospace"
       },
@@ -2450,6 +2492,114 @@
         "mot-odometer-number"
       ],
       "recommendedPackId": "photo-ceramic-still",
+      "designSpec": {
+        "source": "measured",
+        "contrastBg": "#041910",
+        "contrastElevated": "#0A3422",
+        "onContrast": "#FAF6EE",
+        "accentHover": "#A81F29",
+        "linkAccessible": "#C92A32",
+        "borderWidth": "1px",
+        "pigments": {
+          "brass": "#DFB55B",
+          "forest-hi": "#145338"
+        },
+        "typeScale": {
+          "display-xl": {
+            "desktop": 150,
+            "mobile": 49,
+            "weight": 800,
+            "lineHeight": 0.92,
+            "tracking": -0.03,
+            "family": "body"
+          },
+          "display-md": {
+            "desktop": 43,
+            "mobile": 30,
+            "weight": 700,
+            "lineHeight": 1.18,
+            "tracking": 0
+          },
+          "title-lg": {
+            "desktop": 24,
+            "mobile": 24,
+            "weight": 700,
+            "lineHeight": 1.6,
+            "tracking": 0
+          },
+          "body-md": {
+            "desktop": 14.5,
+            "mobile": 14.5,
+            "weight": 400,
+            "lineHeight": 1.6,
+            "tracking": 0
+          },
+          "caption-uppercase": {
+            "desktop": 12,
+            "mobile": 12,
+            "weight": 600,
+            "lineHeight": 1.6,
+            "tracking": 0
+          }
+        },
+        "radii": {
+          "card": "20px",
+          "button": "9999px",
+          "large": "24px",
+          "pill": "9999px"
+        },
+        "layout": {
+          "container": 1320,
+          "section": 78,
+          "sectionMobile": 78
+        },
+        "button": {
+          "height": 49,
+          "padX": 26,
+          "size": 14.5,
+          "weight": 700
+        },
+        "shadows": [
+          "0 -16px 44px rgba(0, 0, 0, 0.22)",
+          "0 32px 72px rgba(0, 0, 0, 0.5)"
+        ],
+        "bandRhythm": [
+          "**Hero** on a gradient of `{colors.pigment-forest-hi}` (#145338) → `{colors.surface-contrast-elevated}` (#0A3422) → `{colors.surface-contrast}` (#041910): 890px tall at 1440. The live exhibit uses it for “XMAS WISH”.",
+          "**Section** on `{colors.canvas}` (#FAF6EE): 769px tall at 1440, 78px / 78px block padding. The live exhibit uses it for “From Christmas Eve candlelight to New Year 2027”.",
+          "**Section** on `{colors.surface-contrast}` (#041910): 854px tall at 1440, 86px / 86px block padding. The live exhibit uses it for “Compose your gift box & card in 30 seconds”.",
+          "**Section** on `{colors.surface-card}` (#F0E8DA): 258px tall at 1440, 78px / 78px block padding. The live exhibit uses it for “Order by Dec 23 for Christmas Eve arrival, or Dec 29 for…”.",
+          "**Footer** on `{colors.canvas}` (#FAF6EE): 78px tall at 1440, 28px / 28px block padding."
+        ],
+        "visualMedium": [
+          "- **Alpha cut-out hero**: one plush pine tree on a transparent PNG, centred, overlapping the backdrop word. Light it like a studio product, never inside a box.",
+          "- **Split backdrop word**: the H1 is cut in two halves so the tree stands between them. Cream on pine with one soft drop shadow, no outline. It is set in the body face at weight 800; every other heading uses the serif.",
+          "- **Curved dock**: the first cream section starts inside the hero as a rounded-top panel that holds the promise and the two buttons.",
+          "- **Brass is a trim**: seals, hotspot dots, selected chips and the final reserve button. Crimson stays on the main action."
+        ],
+        "livingMechanics": [
+          "**Season switch**: one toggle flips `data-season` on `<html>` between Christmas and New Year 2027. Backdrop word, countdown target, hero glow and greeting card change together.",
+          "**Pointer drift**: the tree follows the pointer by ±8px horizontally and ±5px vertically, and returns to 0 on leave. The word behind it stays still, which creates the depth.",
+          "**Live card**: gift box, seal and message update the paper card on every input event. There is no separate preview step."
+        ],
+        "pageImages": [
+          {
+            "path": "/showcase/winter-holiday/art/tree-cutout.webp",
+            "alt": "3D 毛绒丝绒立体圣诞树，饰以红星、珍珠球、酒红丝绒球与拉丝黄铜挂饰"
+          },
+          {
+            "path": "/showcase/winter-holiday/art/gift-candle.jpg",
+            "alt": "冷杉竖棱香薰蜡烛与黄铜灭烛剪"
+          },
+          {
+            "path": "/showcase/winter-holiday/art/gift-champagne.jpg",
+            "alt": "2027 跨年手工水晶香槟对杯礼盒"
+          },
+          {
+            "path": "/showcase/winter-holiday/art/hero-holiday-giftbox.jpg",
+            "alt": "圣诞火漆典藏礼盒"
+          }
+        ]
+      },
       "keywords": [
         "圣诞",
         "圣诞节",
@@ -2510,7 +2660,7 @@
       "dark": false,
       "swatches": [
         "#FFF8EC",
-        "#1738B8"
+        "#D93D1A"
       ],
       "tokenCount": 68,
       "liveDemoPath": "/showcase/pomo-fizz/",
@@ -2582,8 +2732,8 @@
       },
       "dark": false,
       "swatches": [
-        "#E8E9EC",
-        "#DB2719"
+        "#E9E7E1",
+        "#D23D0D"
       ],
       "tokenCount": 68,
       "liveDemoPath": "/showcase/synth-mono/",
@@ -2648,8 +2798,8 @@
       },
       "dark": true,
       "swatches": [
-        "#0B0E11",
-        "#1ED760"
+        "#0B100E",
+        "#10B981"
       ],
       "tokenCount": 68,
       "liveDemoPath": "/showcase/vector-db/",
@@ -2878,8 +3028,8 @@
         "en": "MAISON KŌ"
       },
       "desc": {
-        "zh": "画廊纯白 + 国际克莱因蓝 + 纯粹墨黑，适合独立字体铸造厂、设计工作室、创意机构与品牌规范展示官网",
-        "en": "Gallery white + Klein cobalt + pure proof ink for independent type foundries, brand studios & specimen sites"
+        "zh": "画廊暖白 + 绯红 + 墨黑工坊带，适合时装屋、高定与奢品品牌官网",
+        "en": "Warm gallery white + crimson + ink atelier band for fashion houses, couture and luxury brands"
       },
       "tagline": {
         "zh": "暖白画廊肖像首屏与绯红真丝围领视觉锚点、交互式廓形与面料型录切换台、深墨手工立裁工坊带及私人沙龙量体预约",
@@ -4189,7 +4339,7 @@
       "dark": false,
       "swatches": [
         "#F5FBF8",
-        "#148F63"
+        "#0E7550"
       ],
       "tokenCount": 62,
       "liveDemoPath": "/systems/mint-crypto/app.html",
@@ -4298,7 +4448,7 @@
       "dark": true,
       "swatches": [
         "#0D0C0E",
-        "#EE4B3A"
+        "#C22D1F"
       ],
       "tokenCount": 66,
       "liveDemoPath": "/systems/muse-ticket/app.html",
@@ -4514,7 +4664,7 @@
       "dark": false,
       "swatches": [
         "#F7F1EB",
-        "#CB6354"
+        "#A9483B"
       ],
       "tokenCount": 64,
       "liveDemoPath": "/systems/pulse-health/app.html",
@@ -7810,6 +7960,6 @@
       "specRef": "habit-heatmap"
     }
   ],
-  "revision": "7b4ee8d2b6e6",
+  "revision": "d6b7d4cb96b0",
   "generatedAt": "2026-12-22"
 }

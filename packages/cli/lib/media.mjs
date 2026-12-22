@@ -24,7 +24,7 @@ const LUCIDE_CDN = 'https://cdn.jsdelivr.net/npm/lucide-static@latest/icons';
 const WIKIMEDIA_API = 'https://commons.wikimedia.org/w/api.php';
 const CLEVELAND_API = 'https://openaccess-api.clevelandart.org/api/artworks/';
 const ARTIC_API = 'https://api.artic.edu/api/v1/artworks/search';
-const USER_AGENT = 'nibbo-cli/0.8.0 (https://nibbo.jinglan.org; media-assets)';
+const USER_AGENT = 'nibbo-cli/0.8.1 (https://nibbo.jinglan.org; media-assets)';
 
 const VALID_TONES = new Set(['light', 'dark', 'vivid']);
 const VALID_ORIENTATIONS = new Set(['landscape', 'square', 'portrait']);

@@ -13,6 +13,7 @@ import { AGENT_MATRIX, syncAgentRules, formatCompatibilityTable } from '../lib/a
 import { buildFeedbackPayload, FEEDBACK_CATEGORY_IDS } from '../lib/feedback.mjs';
 import { startPreviewServer } from '../lib/preview.mjs';
 import { startFlowServer } from '../lib/flow.mjs';
+import { preferOwnerDoc } from '../lib/owner-docs.mjs';
 import {
   loadCatalog,
   findSystemInCatalog,
@@ -181,7 +182,8 @@ async function writeBundle(cwd, files, { agents = '', styleId = '', writeRootDes
   await mkdir(outDir, { recursive: true });
   for (const [name, content] of Object.entries(files)) {
     if (!content) continue;
-    await writeFile(path.join(outDir, name), content.trimEnd() + '\n', 'utf8');
+    const body = await preferOwnerDoc(cwd, name, content);
+    await writeFile(path.join(outDir, name), body.trimEnd() + '\n', 'utf8');
   }
   if (writeRootDesignMd && files['DESIGN.md']) {
     await writeFile(path.join(cwd, 'DESIGN.md'), files['DESIGN.md'].trimEnd() + '\n', 'utf8');
@@ -342,7 +344,7 @@ Nibbo CLI (v${VERSION}) — Anchor-Vision 视觉锚点引擎 + 真浏览器完�
 
 Usage:
   npx nibbo-cli wish "<一句话愿望>" [--ref 锚点图1,锚点图2] [--brand "品牌名"]
-                                             许愿式世界级入口：把糙话需求绑定 Awwwards 世界级 + 截图抄不走 4 项硬契约
+                                             许愿式世界级入口：把糙话需求绑定 Awwwards 世界级 + 4 项深度工艺硬契约
   npx nibbo-cli anchor init [--brand "品牌名"] [锚点图1 锚点图2]
                                              创建 .nibbo/anchor-dna.json（支持 evoke 意象联想 / translate 元素转译 / feature 主角登场）
   npx nibbo-cli anchor lock [--dna .nibbo/anchor-dna.json]
@@ -810,11 +812,20 @@ async function main() {
         return;
       }
 
-      console.log(
-        lang === 'zh'
-          ? `\nNibbo 智能推荐 Top ${result.recommendations.length}（已评估 ${result.totalEvaluated} 套系统 · 来源：${catRes.source}）：\n`
-          : `\nNibbo Top ${result.recommendations.length} Matches (evaluated ${result.totalEvaluated} systems · source: ${catRes.source}):\n`
-      );
+      if (result.recommendations.length) {
+        const n = result.recommendations.length;
+        const titles = {
+          strong: { zh: `对得上的 ${n} 套`, en: `${n} matches` },
+          weak: { zh: `可以借版式的 ${n} 套`, en: `${n} layouts worth borrowing` },
+          browse: { zh: `先看看这 ${n} 套`, en: `${n} to start with` },
+        };
+        console.log(
+          lang === 'zh'
+            ? `\n${titles[result.match].zh}（从 ${result.totalEvaluated} 套里选，来源：${catRes.source}）\n`
+            : `\n${titles[result.match].en} (out of ${result.totalEvaluated} systems, source: ${catRes.source})\n`
+        );
+      }
+      if (result.note) console.log(`${result.recommendations.length ? '' : '\n'}${result.note[lang]}\n`);
       for (const rec of result.recommendations) {
         const kLbl = rec.kind === 'web' ? (lang === 'zh' ? '商业网站' : 'Web') : (lang === 'zh' ? '移动 App' : 'App');
         console.log(`  #${rec.rank}  [${kLbl}]  ${rec.id.padEnd(19)}  ${rec.name[lang]} (${rec.specimen})`);
@@ -826,7 +837,11 @@ async function main() {
         console.log(lang === 'zh' ? `✓ 已写入预填草稿：${draftInfo.relPath}` : `✓ Wrote flow draft: ${draftInfo.relPath}`);
       }
       if (!flags['open-flow']) {
-        console.log(lang === 'zh' ? `一键打开本地可视化 Flow 对比拍板：\n  ${result.flowCommand}` : `Open local visual Flow Studio to compare & lock:\n  ${result.flowCommand}`);
+        if (result.match === 'none') {
+          console.log(lang === 'zh' ? `想自己翻一遍全部风格：\n  ${result.flowCommand}` : `Browse every style yourself:\n  ${result.flowCommand}`);
+        } else {
+          console.log(lang === 'zh' ? `一键打开本地可视化 Flow 对比拍板：\n  ${result.flowCommand}` : `Open local visual Flow Studio to compare & lock:\n  ${result.flowCommand}`);
+        }
         console.log(
           lang === 'zh'
             ? '缺你所在行业的风格模板？运行 npx nibbo-cli feedback --category style --message "..." 直接同步到作者后台\n'
@@ -1340,8 +1355,8 @@ async function main() {
       else {
         console.log(
           lang === 'zh'
-            ? `\n✦ 已立下世界级愿望契约：${res.wishPath}${res.dnaCreated ? ` & ${res.dnaPath}` : ''}\n  原始愿望：${res.wish.rawWish}\n  硬红线：必须交付「活交互物理 + 分层视觉景深 + 下半页世界延续 + 多态自检」，禁止微调敷衍，确保仅凭截图绝对抄不走。\n  下一步：确立 1–3 张视觉锚点 → 填写 .nibbo/anchor-dna.json → npx nibbo-cli anchor lock → 建造后运行 anchor compare 验收。\n`
-            : `\n✦ Armed World-Class Wish Contract: ${res.wishPath}${res.dnaCreated ? ` & ${res.dnaPath}` : ''}\n  Wish: ${res.wish.rawWish}\n  Bar: Living physics + separated depth layers + lower-band metamorphosis + multi-state proof (un-clonable from a screenshot).\n`
+            ? `\n✦ 已立下世界级愿望契约：${res.wishPath}${res.dnaCreated ? ` & ${res.dnaPath}` : ''}\n  原始愿望：${res.wish.rawWish}\n  硬红线：必须交付「活交互物理 + 分层视觉景深 + 下半页世界延续 + 多态自检」，禁止微调敷衍。\n  下一步：确立 1–3 张视觉锚点 → 填写 .nibbo/anchor-dna.json → npx nibbo-cli anchor lock → 建造后运行 anchor compare 验收。\n`
+            : `\n✦ Armed World-Class Wish Contract: ${res.wishPath}${res.dnaCreated ? ` & ${res.dnaPath}` : ''}\n  Wish: ${res.wish.rawWish}\n  Bar: Living physics + separated depth layers + lower-band metamorphosis + multi-state proof.\n`
         );
       }
     } catch (e) {

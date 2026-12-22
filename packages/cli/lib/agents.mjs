@@ -15,6 +15,7 @@ export const CANONICAL_RULES = [
   'For fresh projects without a locked system, deal a trade-safe, non-repeating direction with `npx -y nibbo-cli@latest deal --trade <trade> --tone calm|balanced|bold --write` (or open `npx -y nibbo-cli@latest flow --once`).',
   'Use only token colors, fonts, radii, spacing and mobile touch sizes; never invent off-palette values or swap in framework default palettes (Tailwind `pink-500`, Flutter `Colors.pink`, SwiftUI `.pink`).',
   'Strictly enforce every `REJECT` guardrail in `.nibbo/taste.md` and `.nibbo/deal.json`. When no image-generation API key is available, NEVER draw crude placeholder SVGs: fetch commercial-safe studio photos via `npx -y nibbo-cli@latest media fetch <trade> --out assets/photos` and real icons via `npx -y nibbo-cli@latest icons scan <file> --out assets/icons`.',
+  'Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining. Before adding a line of small text, try to fix the order, size, grouping or picture instead; keep form labels, alt text, prices, errors and legal notes.',
   'Before finishing, run `npx -y nibbo-cli@latest gate` (real headless Chrome + static token/slop/drift audit; or `npx -y nibbo-cli@latest check --browser`) and fix every `FAIL` / `✗` before handing off.',
   'If Nibbo misreports a token, an export fails, or an agent integration breaks, report it with `npx -y nibbo-cli@latest feedback` or the MCP `send_feedback` tool.',
 ];

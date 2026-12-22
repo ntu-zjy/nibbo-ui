@@ -27,6 +27,7 @@ export function renderFlowHtml({
   initialStep = 1,
   initialQuery = '',
   initialRecommendations = [],
+  initialRecommendNote = null,
   draftApplied = false,
   draftSource = 'auto',
   onceMode = false,
@@ -49,6 +50,7 @@ export function renderFlowHtml({
     initialStep: Number(initialStep) || 1,
     initialQuery: String(initialQuery || ''),
     recommendations: Array.isArray(initialRecommendations) ? initialRecommendations : [],
+    recommendNote: initialRecommendNote || null,
     draftApplied: Boolean(draftApplied),
     draftSource: String(draftSource || 'auto'),
     onceMode: Boolean(onceMode),
@@ -684,6 +686,7 @@ html, body {
 }
 
 .kind-pill {
+  white-space: nowrap;
   font-size: 11px;
   font-weight: 600;
   padding: 2px 7px;
@@ -711,6 +714,12 @@ html, body {
   color: #ffffff;
 }
 
+.rec-note {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
 .rec-reason {
   margin: 0;
   font-size: 12px;
@@ -1492,6 +1501,7 @@ let paletteFilter = 'all';
 let searchQuery = '';
 let recQuery = BOOT.initialQuery || '';
 let recommendations = Array.isArray(BOOT.recommendations) ? BOOT.recommendations : [];
+let recommendNote = BOOT.recommendNote || null;
 let recommending = false;
 let syncingCatalog = false;
 let activeFile = 'brief.md';
@@ -2118,8 +2128,8 @@ function renderEditor() {
 
     const isAgentRec = BOOT.draftSource === 'cli-flag' || BOOT.draftSource === 'agent';
     const recTitle = isAgentRec
-      ? t('AI 为你的需求精选的 Top 3 风格（点击卡片直接切换）', 'AI-Picked Top 3 Styles for Your Brief (Click to Select)')
-      : t('智能匹配的 Top 3 推荐风格（可输入业务词即时重算）', 'Smart Top 3 Style Matches (Type Any Brief to Re-Rank)');
+      ? t('AI 按你的需求选的风格', 'Styles Your Agent Picked for This Brief')
+      : t('写一句你卖什么，找对得上的风格', 'Say What You Sell to Find a Match');
 
     const recCardsHtml = recommendations.slice(0, 3).map((rec, idx) => {
       const p = getPalette(rec.id) || rec;
@@ -2138,7 +2148,7 @@ function renderEditor() {
         + '<span class="palette-thumb-cta" style="background:' + pc.accent + '"></span>'
         + '</div></div>'
         + '<div class="rec-meta-row">'
-        + '<span class="rec-rank">' + t('推荐 #' + (idx + 1), 'Pick #' + (idx + 1)) + '</span>'
+        + '<span class="rec-rank">' + '#' + (idx + 1) + '</span>'
         + '<span style="display:inline-flex;align-items:center;gap:4px">' + tierBadgeHtml(p) + '<span class="kind-pill">' + esc(kindLbl) + '</span></span>'
         + '</div>'
         + '<div class="palette-name">' + esc(lang === 'zh' ? p.name.zh : p.name.en) + '</div>'
@@ -2160,15 +2170,16 @@ function renderEditor() {
 
     body = '<div class="card">'
       + '<div class="card-head"><div><h2 class="card-title">' + t('第 3 步 · 挑选设计风格、配色与动效（共 ' + totalCount + ' 套实时同步）', 'Step 3 · Pick Style, Color & Motion (' + totalCount + ' Live Systems)') + '</h2>'
-      + '<p class="caption">' + t('先看 Top 3 匹配推荐，也可以在下方全部 ' + totalCount + ' 套通用网站与移动 App 里自由切换，随时微调主色与动效。', 'Compare your Top 3 matched systems first, or browse all ' + totalCount + ' live-synced websites and mobile apps below.') + '</p></div></div>'
+      + '</div></div>'
       + '<div class="rec-spotlight">'
       + '<div class="row-between"><strong style="font-size:13.5px">' + esc(recTitle) + '</strong>'
-      + '<span class="tag tag--ok">' + t('实景预览 · 一键切换', 'Live Previews · 1-Click Pick') + '</span></div>'
+      + '</div>'
       + '<div class="rec-bar">'
       + '<input type="text" id="f-rec-query" class="input" placeholder="' + esc(t('输入你的产品类型或气质，如：精品咖啡订阅、跨境金融账本、极简摄影社区…', 'Describe your product or vibe, e.g. coffee subscription, fintech ledger, photo community…')) + '" value="' + esc(recQuery) + '" aria-label="' + esc(t('输入业务需求推荐风格', 'Describe your product to recommend styles')) + '" />'
-      + '<button type="button" class="btn btn--primary btn--sm" id="btn-run-rec"' + (recommending ? ' disabled' : '') + '>' + (recommending ? t('计算中…', 'Matching…') : t('智能推荐 Top 3', 'Recommend Top 3')) + '</button>'
+      + '<button type="button" class="btn btn--primary btn--sm" id="btn-run-rec"' + (recommending ? ' disabled' : '') + '>' + (recommending ? t('计算中…', 'Matching…') : t('找风格', 'Find a Match')) + '</button>'
       + '</div>'
-      + '<div class="rec-grid">' + recCardsHtml + '</div>'
+      + (recommendNote ? '<p class="rec-note" role="status">' + esc(recommendNote[lang] || recommendNote.zh || '') + '</p>' : '')
+      + (recCardsHtml ? '<div class="rec-grid">' + recCardsHtml + '</div>' : '')
       + '</div>'
       + '<div class="gallery-tools">'
       + '<div class="row">'
@@ -2265,7 +2276,7 @@ function renderEditor() {
           + '</div></div>'
         : '')
       + ((BOOT.artPacks || []).length
-        ? '<div class="field"><label for="f-pack">' + t('可选：配套视觉画风配方（来自 140 项素材库）', 'Optional: Visual Art Direction Pack (from 140-Asset Library)') + '</label>'
+        ? '<div class="field"><label for="f-pack">' + t('可选：配套视觉画风配方（来自 149 项素材库）', 'Optional: Visual Art Direction Pack (from 149-Asset Library)') + '</label>'
           + '<select id="f-pack" class="select-input">'
           + '<option value="">' + t('自动跟随所选风格', 'Auto-match selected style') + '</option>'
           + (BOOT.artPacks || []).map(pk =>
@@ -2448,8 +2459,9 @@ function renderEditor() {
         body: JSON.stringify({ query: qStr, kind: kindFilter, top: 3, lang }),
       });
       const data = await res.json();
-      if (res.ok && data.ok && Array.isArray(data.recommendations) && data.recommendations.length) {
+      if (res.ok && data.ok && Array.isArray(data.recommendations)) {
         recommendations = data.recommendations;
+        recommendNote = data.note || null;
         BOOT.draftSource = 'query';
         if (jumpTo3) step = 3;
       }
