@@ -1,109 +1,125 @@
-# Nibbo UI
+# Nibbo
 
-> **58 套视觉锚点设计系统（免费 7 套：6 套经典大厂风格 + 1 套圣诞跨年 2027 模板 · Pro 原创商用 51 套：31 套原创商业网站 + 20 套 4 屏移动 App 共 80 屏）、7 模块 Bento 组件规范板、149 项免费原子素材与动效配方、27 个交互组件、开源 CLI（`nibbo-cli`）与远程 MCP，适配 18 款 AI 编程工具。**  
-> 让 Claude Code、Cursor、Codex、Windsurf、Copilot、Trae、WorkBuddy 等工具写页面前先拿到经过 WCAG 校验的 `DESIGN.md v2` 和确定性变量标尺，跳过常见 AI 紫蓝模板，新开对话加页也不走样。
+> **用 AI 做网站，也能做得这么好看。**  
+> 跟 Nibbo 说一句想做什么，它先问清楚你的生意卖点，再给你三张视觉方向图挑（或直接用你的产品实拍图），由此定下专属配色、字体、排版和语气，从 **1,722 件组件与动效**、**13,451 个图标**、**570 个音效**、**52 种字体**、**56 种材质** 里挑出合适零件并按品牌重着色，最后在六种屏幕尺寸下截图、真点击、给修改建议，直到能交付。
 
-> **品牌消歧**：**Nibbo UI**（`https://nibbo.jinglan.org`）是静澜PlayAI（`https://jinglan.org`）出品的独立开发者工具，与上海 Nibbo 巧克力品牌及 `nibbo.org` 无任何关联。6 套经典大厂风格（Apple / Linear / Stripe / Airbnb / Claude / Vercel）为公开界面的独立学习参考，相关商标归原品牌方所有。
+> **名称消歧**：**Nibbo**（`https://nibbo.jinglan.org/zh/`）是由独立开发者 **静澜PlayAI**（`https://jinglan.org`）制作的 AI 建站工作流与素材库工具，与同名巧克力品牌及 `nibbo.org` 无任何关联。
 
-[English README](./README.md) · [官方网站](https://nibbo.jinglan.org/) · [58 套视觉锚点案例](https://nibbo.jinglan.org/studio) · [同题实测与工具对比](https://nibbo.jinglan.org/compare/) · [《原子设计》原理连载](https://nibbo.jinglan.org/blog/) · [30% 分销合作](https://nibbo.jinglan.org/affiliates) · [CLI 源码](./packages/cli/) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
+[English README](./README.md) · [中文官网](https://nibbo.jinglan.org/zh/) · [24 个可交互示例站](https://nibbo.jinglan.org/zh/works/) · [逛素材库](https://nibbo.jinglan.org/zh/library/) · [价格与点数](https://nibbo.jinglan.org/zh/#pricing) · [方法论文章](https://nibbo.jinglan.org/zh/blog/) · [SKILL.md](./SKILL.md) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
 ---
 
 <p align="center">
-  <img src="assets/studio-visual-anchors.png" alt="Nibbo UI 视觉锚点首屏 — 58 套网页与移动 App 设计系统（免费 7 套 + Pro 51 套）" width="96%" />
-</p>
-
-<p align="center">
-  <img src="assets/bento-matcha-kyoto.png" alt="Nibbo UI 7 模块 Bento 组件规范板 — 宇治茶绿" width="96%" />
+  <img src="assets/nibbo-zh.jpg" alt="Nibbo v1.0 — 用 AI 做网站，也能做得这么好看" width="96%" />
 </p>
 
 ---
 
-## 10 秒接入
+## 10 秒上手
 
-### 方式一：安装 Agent Skill（`skills.sh`）
+兼容 **18 款国内外 AI 编程工具**：**Claude Code**、**Cursor**、**Codex**、**WorkBuddy**、**Trae**、**Antigravity**、**通义灵码**、**Qoder**、**文心快码**、**Kimi Code**、**OpenClaw**、**OpenCode**、**Kiro**、**Windsurf**、**GitHub Copilot**、**Gemini CLI**、**Cline**、**Roo Code**。
+
+### 方式一：直接发给你的 AI 编程工具（推荐）
+
+```text
+读一遍 https://nibbo.jinglan.org/SKILL.md，给我的<生意或项目>做一个网站。
+```
+
+### 方式二：通过 `skills.sh` 安装 Agent Skill
+
 ```bash
 npx skills add ntu-zjy/nibbo-ui
 ```
 
-### 方式二：初始化免费 `DESIGN.md v2` 并锁进仓库（`nibbo-cli`）
+### 方式三：直接运行 `nibbo-cli`（`v1.0.0`，MIT 开源，需 Node 22+）
+
 ```bash
-# 免登初始化任意 6 套经典大厂风格（每套输出 520+ 行 WCAG 校验 DESIGN.md v2）
-npx -y nibbo-cli@latest init --style brand-apple
-npx -y nibbo-cli@latest agents sync --agents all
-
-# 或直接用一句话想法 + 1–3 张参考图启动 Anchor-Vision v4.5 引擎
-npx -y nibbo-cli@latest wish "精品手冲咖啡烘焙官网，带咖啡豆袋交互配置器"
-npx -y nibbo-cli@latest flow
-
-# 真 Chrome 三视口完成门禁（1440 / 768 / 390）
-npx -y nibbo-cli@latest gate index.html --shoot
-
-# 升级 Pro 后登录设备，拉取全部 51 套原创商用设计系统
 npx -y nibbo-cli@latest login
-npx -y nibbo-cli@latest init --style pomo-fizz
+npx -y nibbo-cli@latest start
 ```
 
-### 方式三：直连远程 MCP（免费 7 套免密钥）
-```bash
-# Claude Code（免费版：7 套免费系统免密钥）
-claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp
-
-# Claude Code（Pro 版：全量 58 套 = 7 免费 + 51 原创商用 Pro）
-claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp --header "Authorization: Bearer $(npx -y nibbo-cli token)"
-
-# OpenAI Codex CLI
-codex mcp add nibbo --url https://nibbo.jinglan.org/mcp
-```
-
-也可以直接把下面一句话发给你的 AI 编程工具：
-> 先读 `https://nibbo.jinglan.org/SKILL.md`，先别急着直接写页面代码。先帮我定视觉锚点或挑一套匹配的 Nibbo 设计系统，生成 `DESIGN.md` 并把变量锁进 `.nibbo/`，按规范写完后用 `gate` 和 `drift-check` 扫描桌面端与手机端。
+需要 **Node 22 或更新版本**，以及本机安装 **Chrome、Edge 或 Chromium**（用于无头浏览器截图与交互验收）。新账户注册即送 **15 点**。
 
 ---
 
-## 核心内容
+## 两种用法
 
-- **58 套设计系统**（[浏览 `/studio`](https://nibbo.jinglan.org/studio)）：
-  - **免费 7 套（免登录直接用）**：6 套经典大厂学习参考（`brand-apple`、`brand-linear`、`brand-stripe`、`brand-airbnb`、`brand-claude`、`brand-vercel`，每套生成 **520+ 行** WCAG 校验 `DESIGN.md v2`）+ 1 套圣诞跨年 2027 模板（`winter-holiday`）。
-  - **Pro 原创商用 51 套**：**31 套原创商业网站** + **20 套 4 屏交互移动 App（共 80 屏）**，原创视觉与交互物理，配 7 模块 Bento 组件规范板和 2× Retina PNG 导出。
-- **开源 CLI（`packages/cli/`，MIT 协议）**：包含 Anchor-Vision（`wish` / `anchor`）、行业护栏抽牌（`deal`）、真 Chrome 三视口门禁与 Claude Code `Stop` Hook（`gate`）、零 API Key 摄影素材与 19.5 万+ 博物馆 CC0 图库（`media` / `icons`）、本地工坊（`flow`）及多轮防走样锁盘（`lock` / `drift-check`）。
-- **149 项原子素材与动效配方，全部免费**（[浏览 `/art-library/`](https://nibbo.jinglan.org/art-library/)）：24 套视觉画风、16 种构图原型、18 组中英字体配对、9 组情绪配色、20 组 WCAG 校验配色节奏、30 枚视觉装饰与 32 组兼顾减弱动效的动效预设。
-- **27 个交互组件源码**（[浏览 `/components`](https://nibbo.jinglan.org/components)）：6 个永久免费源码 + 21 个 Pro 组件。
-- **18 款主流 AI 编程工具**：Claude Code、Codex、Cursor、Antigravity、GitHub Copilot、Windsurf、Gemini CLI、Trae、通义灵码、Qoder、文心快码、Kimi Code、Cline、Roo Code、Kiro、OpenCode、腾讯 WorkBuddy / CodeBuddy 与 OpenClaw。
-- **9 种技术栈导出 + 通用 `DESIGN.md`**：`DESIGN.md`、CSS Variables、Tailwind、TS/JS、SCSS、微信小程序 WXSS、Flutter、SwiftUI 与 Jetpack Compose。
+1. **免费 · 复制现成模板**（[去逛 24 个可交互示例站](https://nibbo.jinglan.org/zh/works/)）
+   - 24 个示例站覆盖 **电商（11）**、**软件服务（5）**、**企业服务（4）**、**实体门店（2）**、**内容与活动（2）**，全部可以直接点开交互体验并免费复制同款提示词给 AI。
+2. **做一套只属于你的设计系统**（**新手版 ¥59 起**）
+   - 从一句话和你的实拍图（或 Nibbo 生成的 3 张视觉方向图）出发，自动派生专属配色、字体、动效、配图与页面分镜，导出干净的 **React + Tailwind** 源代码，完全归你所有、无任何云端绑定。
 
 ---
 
-## 精选实景案例
+## 5 步建站工作流
 
-| 设计系统 | 方向 | 版本 | 实景链接 |
+| 步骤 | 命令 | 作用 |
+| --- | --- | --- |
+| **0. 登录** | `npx -y nibbo-cli@latest login` | 打开浏览器在 `nibbo.jinglan.org/link/` 授权，新账户送 **15 点** |
+| **1. 说想法** | `start` → `ask` | 初始化 React + Tailwind 项目，用 5 个大白话问题把卖点、受众与禁忌写进 `.nibbo/story.md` |
+| **2. 挑一张图** | `ideas` → `pick <编号或照片>` | 出 3 个视觉方向图二选一/三选一（或用 `.nibbo/mine/<照片>.jpg`），一键定品牌规范、排每一屏并匹配重着色零件 |
+| **3. 补图与组装** | `draw` | 按锚点图统一光线与机位补齐缺图（用自己的实拍图可跳过省点），AI 接好交互与文案 |
+| **4. 六尺寸看着改** | `shot <url> --do "..."` | 无头 Chrome 六尺寸截图 + 真实点击拖拽，先免费拦截坏图/溢出/死交互，再给美术指导修改意见 |
+| **5. 可选设计说明** | `card` | 按需生成公开设计说明页 `public/colophon.html` |
+
+辅助命令：`find`（免费语义搜素材库，支持 `--kind icon|sound|surface`）、`take <id>`（取零件并按品牌重着色）、`see <图> "<问题>"`（替不支持看图的工具读图）、`balance`（查余点与步费）。
+
+---
+
+## 素材库规模
+
+全部支持按意思免费检索（[在线逛素材库](https://nibbo.jinglan.org/zh/library/)）：
+
+- **1,722** 件组件与动效（精选开源 React / Tailwind 组件库，授权清单自动保留在 `src/atoms/LICENSES.txt`）
+- **13,451** 个图标
+- **570** 个交互音效（CC0）
+- **52** 种字体
+- **56** 种页面材质
+- **24** 个可交互示例站（[在线试玩](https://nibbo.jinglan.org/zh/works/)）
+
+---
+
+## 价格与点数（无月费订阅）
+
+买的点数 **365 天内有效**，未用完的付费点数可申请退款，步骤执行失败自动退点。中英文页面均支持 **支付宝** 与 **Creem（海外卡 / Apple Pay）**。
+
+| 方案 | 价格 | 包含点数 | 适用场景 |
 | --- | --- | --- | --- |
-| **Apple (`brand-apple`)** | 极简留白与精密硬件发布会节奏 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/brand-apple/) · [DESIGN.md](https://nibbo.jinglan.org/brands/apple/DESIGN.md) |
-| **Linear (`brand-linear`)** | 深空黑曜石与键盘优先研发台 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/brand-linear/) · [DESIGN.md](https://nibbo.jinglan.org/brands/linear/DESIGN.md) |
-| **Stripe (`brand-stripe`)** | 深海蓝墨水与金融网格秩序 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/brand-stripe/) · [DESIGN.md](https://nibbo.jinglan.org/brands/stripe/DESIGN.md) |
-| **Claude (`brand-claude`)** | 暖羊皮纸底色与人文衬线长文 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/brand-claude/) · [DESIGN.md](https://nibbo.jinglan.org/brands/claude/DESIGN.md) |
-| **NOËL WISH (`winter-holiday`)** | 圣诞跨年 2027 · 3D 丝绒圣诞树 | **免费** | [打开实景](https://nibbo.jinglan.org/showcase/winter-holiday/) |
-| **POMO FIZZ (`pomo-fizz`)** | 物理气泡交互 · 柑橘汽水独立站 | Pro | [打开实景](https://nibbo.jinglan.org/showcase/pomo-fizz/) |
-| **Forma SaaS (`forma-saas`)** | 瑞士网格 · 光学玻璃百叶实时云台 | Pro | [打开实景](https://nibbo.jinglan.org/showcase/forma-saas/) |
-| **Matcha Kyoto (`matcha-kyoto`)** | 宇治茶绿 · 石磨抹茶与器物订阅 | Pro | [打开实景](https://nibbo.jinglan.org/showcase/matcha-kyoto/) |
-| **Voxa AI (`voxa-ai`)** | 暖纸对话 · AI 助手（4 屏） | Pro | [打开 App](https://nibbo.jinglan.org/systems/voxa-ai/app.html) |
-| **VELVET BAR (`velvet-cafe`)** | 午夜丝绒 · 精酿鸡尾酒酒吧（4 屏） | Pro | [打开 App](https://nibbo.jinglan.org/systems/velvet-cafe/app.html) |
+| **免费体验** | `¥0` / `$0` | **15 点**（注册即送） | 浏览全部 24 个示例站并复制提示词、无限次 `nib find` 搜库、2 轮 `nib ask`、1 次 `nib ideas` 出方向（文字） |
+| **新手版（Starter）** | `¥59` / `$12` | **300 点**（一次性） | 约够做 **1 个完整网站**（用自己实拍图约够做 3 个站），含全部建站与自审步骤 |
+| **工作室版（Studio）** | `¥169` / `$34` | **1,000 点**（一次性） | 约够做 **4 个完整网站**（单点省 14%），多个项目共用点数 |
+
+### 每一步消耗点数
+
+| 步骤 | 点数 |
+| --- | --- |
+| 把想法问清楚（`ask`） | 免费 |
+| 语义搜素材库（`find`） | 免费 |
+| 取一件零件、音效或材质（`take`） | 1 点 |
+| 替你看一张图（`see`） | 4 点 |
+| 画一张统一风格的配图（`draw`） | 10 点 |
+| 出三个视觉方向（文字，`ideas`） | 15 点 |
+| 一轮六尺寸截图 + 交互点评（`shot`） | 15 点 |
+| 定品牌、排页面、配好零件（`pick`） | 25 点 |
+
+> 做完一个完整网站大约消耗 **220 点**，使用自己的产品照片大约 **100 点**。完整权益对比表见 [nibbo.jinglan.org/zh/#pricing](https://nibbo.jinglan.org/zh/#pricing)。
 
 ---
 
-## 定价与分销合作
+## 隐私与遥测
 
-- **免费开源版（`¥0 / $0`）**：免注册直接用。包含 MIT 开源 `nibbo-cli`、**7 套免费设计系统**（6 套经典大厂参考：`brand-apple`、`brand-linear`、`brand-stripe`、`brand-airbnb`、`brand-claude`、`brand-vercel` + 圣诞跨年 2027 `winter-holiday`）、全部 149 项原子素材、6 个免费交互组件源码与免费 MCP 工具。
-- **Pro 早鸟终身买断（`¥99 / $19.9` 一次付款，原价 `¥299 / $49`）**：零月费零续费。永久解锁全部 **51 套原创商用 Pro 设计系统**（31 套原创商业网站 + 20 套 4 屏移动 App，交付 `DESIGN.md`、tokens 与手机端规则，不含展示站整站源码）、27 个交互组件源码、远程 MCP 完整能力、3 张 7 天好友体验卡与后续上新。前往 [nibbo.jinglan.org/#pricing](https://nibbo.jinglan.org/#pricing) 查看。
-- **1v1 专属风格定制（`¥199 起 / $29+`）**：按你的产品定做专属设计系统，成单直接赠 Pro 终身版。
-- **30% 分销合作计划**：仅一级分销，按实付金额返 30% 佣金，30 天归因；国内支持专属低价优惠码与次月 5 日人工结算，海外走 Creem Affiliate。详见 [分销合作规则](https://nibbo.jinglan.org/affiliates)。
-
-延伸阅读（含同题实测对照组与 `getdesign.md` `7/10` 对比 Nibbo v2 `11/11` 项检查说明）：[Nibbo UI 对比 getdesign.md、shadcn/ui、v0 和通用 frontend-design Skill](https://nibbo.jinglan.org/compare/)。
+你的网站源代码始终留在本地电脑上。采访内容、页面方案及缩小后的图片/截图仅用于完成当前步骤。默认仅记录去标识化的结构指标（步骤、耗时、状态/错误码、站型、召回与选中的素材编号、CLI 版本，不含采访原文、提示词、图片或邮箱），设置 `NIBBO_TELEMETRY=0` 可随时关闭。原始内容默认 30 天内删除。详情见 [隐私政策](https://nibbo.jinglan.org/zh/privacy/)。
 
 ---
 
-## 仓库范围与协议
+## 老用户（原终身版）与 v0.8 兼容
 
-本公开仓库仅收录开源 Agent Skill（`SKILL.md`）、MIT 协议 CLI（`packages/cli/`）及公开文档；服务端 Pro 完整目录、支付接口与商用演示站源码独立私有维护。
+此前购买过终身版的老用户：原有的 **51 套设计规范** 永久保留，可通过 `npx nibbo-cli@latest specs` 获取，账户里已额外补发 **300 点**（登录即可查看）。上一代 v0.8 命令继续保留在 `npx nibbo-cli@0.8.0`。
 
-本仓库采用 [MIT](./LICENSE) 协议。客服邮箱：`support@jinglan.org` · [服务条款](https://nibbo.jinglan.org/terms) · [隐私政策](https://nibbo.jinglan.org/privacy) · [退款政策](https://nibbo.jinglan.org/refund)
+---
+
+## 仓库范围与开源协议
+
+本公开仓库包含官方 Agent Skill（`SKILL.md`）、MIT 开源的 `nibbo-cli`（`packages/cli/`）及中英文文档；服务端美术指导流程、支付回调与托管素材后端维护在私有仓库中。
+
+采用 [MIT](./LICENSE) 协议开源。支持邮箱：`support@jinglan.org` · [服务条款](https://nibbo.jinglan.org/zh/terms/) · [隐私政策](https://nibbo.jinglan.org/zh/privacy/) · [退款说明](https://nibbo.jinglan.org/zh/refund/) · [`llms.txt`](https://nibbo.jinglan.org/llms.txt)

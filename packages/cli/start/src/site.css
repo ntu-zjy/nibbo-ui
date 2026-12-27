@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "./look.css";
+@import "./scenes.css";
+
+/* Your own styles go inside the components layer. Outside it they would override the styles that parts bring with them */
+@layer components {
+}

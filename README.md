@@ -1,120 +1,125 @@
-# Nibbo UI
+# Nibbo
 
-> **58 visual-anchor design systems (7 Free: 6 classic brand benchmarks + 1 seasonal drop · 51 Original Commercial Pro: 31 commercial websites + 20 4-screen mobile apps = 80 screens), 7-module Bento spec boards, 149 free atomic art & motion recipes, 27 interactive components, open-source CLI (`nibbo-cli`), and Remote MCP for 18 AI coding agents.**  
-> Give Claude Code, Cursor, OpenAI Codex, Windsurf, GitHub Copilot, Trae, Antigravity, WorkBuddy, and 10 more coding tools a real WCAG-verified `DESIGN.md v2` and deterministic token lock so every site and mobile screen skips generic AI templates and stays consistent across fresh chats.
+> **From one sentence to a finished website, made with your own AI coding tool.**  
+> Tell Nibbo what you want to make. It asks what matters, shows you three anchor pictures (or uses your own photo), derives your brand colours, typography and layout, matches and recolours parts from a library of **1,722 components & effects**, **13,451 icons**, **570 sounds**, **52 typefaces**, and **56 textures**, and reviews six-viewport screenshots until the site is ready.
 
-> **Entity Disambiguation**: **Nibbo UI** (`https://nibbo.jinglan.org`) is an independent developer tool created by 静澜PlayAI (`https://jinglan.org`). It is unaffiliated with the Shanghai chocolate brand "Nibbo" or `nibbo.org`. Classic brand benchmarks (Apple, Linear, Stripe, Airbnb, Claude, Vercel) are independent educational references; trademarks belong to their respective owners.
+> **Entity Disambiguation**: **Nibbo** (`https://nibbo.jinglan.org`) is an independent developer tool created by PlayAI / 静澜 (`https://jinglan.org`). It is unaffiliated with the chocolate brand of the same name or `nibbo.org`.
 
-[中文文档](./README.zh-CN.md) · [Official Website (EN)](https://nibbo.jinglan.org/en/) · [Studio (58 Systems)](https://nibbo.jinglan.org/studio) · [Controlled A/B & Compare](https://nibbo.jinglan.org/en/compare/) · [Method Blog](https://nibbo.jinglan.org/en/blog/) · [Affiliate Program (30%)](https://nibbo.jinglan.org/en/affiliates) · [CLI Source](./packages/cli/) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
+[中文文档](./README.zh-CN.md) · [Official Website (EN)](https://nibbo.jinglan.org/) · [中文官网](https://nibbo.jinglan.org/zh/) · [24 Live Works](https://nibbo.jinglan.org/works/) · [Library](https://nibbo.jinglan.org/library/) · [Pricing](https://nibbo.jinglan.org/#pricing) · [Blog](https://nibbo.jinglan.org/blog/) · [SKILL.md](./SKILL.md) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
 ---
 
 <p align="center">
-  <img src="assets/studio-visual-anchors.png" alt="Nibbo UI Visual Anchor Gallery — 58 Web & Mobile Design Systems (7 Free + 51 Pro)" width="96%" />
-</p>
-
-<p align="center">
-  <img src="assets/bento-matcha-kyoto.png" alt="Nibbo UI 7-Module Bento Component Spec Board — Uji Emerald Matcha Kyoto" width="96%" />
+  <img src="assets/nibbo-en.jpg" alt="Nibbo v1.0 — Good-looking websites, made with your own AI" width="96%" />
 </p>
 
 ---
 
-## Install in 10 Seconds
+## Quick Start
 
-### Option 1 — Install the Agent Skill (`skills.sh`)
+Works with **18 AI coding tools** that can run commands: **Claude Code**, **Cursor**, **Codex**, **WorkBuddy**, **Trae**, **Antigravity**, **Tongyi Lingma**, **Qoder**, **Baidu Comate**, **Kimi Code**, **OpenClaw**, **OpenCode**, **Kiro**, **Windsurf**, **GitHub Copilot**, **Gemini CLI**, **Cline**, and **Roo Code**.
+
+### Option 1 — Tell your coding agent directly
+
+```text
+Read https://nibbo.jinglan.org/SKILL.md and build me a website for <your business>.
+```
+
+### Option 2 — Install the Agent Skill (`skills.sh`)
+
 ```bash
 npx skills add ntu-zjy/nibbo-ui
 ```
 
-### Option 2 — Initialize a Free `DESIGN.md v2` & Lock Rules (`nibbo-cli`)
+### Option 3 — Run `nibbo-cli` (`v1.0.0`, MIT, Node 22+)
+
 ```bash
-# Initialize any of the 6 Free classic brand benchmarks (520+ lines, WCAG-verified, zero login)
-npx -y nibbo-cli@latest init --style brand-apple
-npx -y nibbo-cli@latest agents sync --agents all
-
-# Or start from a plain-language wish + 1-3 Visual Anchors (Anchor-Vision Engine v4.5)
-npx -y nibbo-cli@latest wish "Craft coffee roastery landing page with tactile bag configurator"
-npx -y nibbo-cli@latest flow
-
-# Run headless Chrome 3-viewport finish gate (1440 / 768 / 390)
-npx -y nibbo-cli@latest gate index.html --shoot
-
-# Unlock all 51 Original Commercial Pro systems after upgrading at nibbo.jinglan.org/#pricing
 npx -y nibbo-cli@latest login
-npx -y nibbo-cli@latest init --style pomo-fizz
+npx -y nibbo-cli@latest start
 ```
 
-### Option 3 — Connect Remote MCP (7 Free Systems Need No Key)
-```bash
-# Claude Code (Free tier — 7 free systems, zero key)
-claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp
-
-# Claude Code (Pro tier — all 58 systems: 7 free + 51 original commercial Pro)
-claude mcp add --transport http nibbo https://nibbo.jinglan.org/mcp --header "Authorization: Bearer $(npx -y nibbo-cli token)"
-
-# OpenAI Codex CLI
-codex mcp add nibbo --url https://nibbo.jinglan.org/mcp
-```
-
-Cursor (`.cursor/mcp.json`):
-```json
-{
-  "mcpServers": {
-    "nibbo": {
-      "url": "https://nibbo.jinglan.org/mcp"
-    }
-  }
-}
-```
-
-Or simply tell your coding agent:
-> Read `https://nibbo.jinglan.org/SKILL.md` — hold off on writing page code first. Help me establish visual anchors or pick a Nibbo design system that fits this project, write `DESIGN.md` and lock tokens into `.nibbo/`, build on top of those tokens, and verify desktop and mobile with `gate` / `drift-check`.
+Requires **Node 22+** and **Chrome, Edge, or Chromium** for headless screenshot & interaction review. New accounts include **15 free credits**.
 
 ---
 
-## What's Inside
+## Two Ways to Use Nibbo
 
-- **58 Design Systems** ([browse `/studio`](https://nibbo.jinglan.org/studio)):
-  - **7 Free Systems (Zero Sign-Up)**: 6 iconic classic brand benchmarks (`brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel` — each compiling a **520+ line** WCAG-verified `DESIGN.md v2`) + 1 seasonal showcase (`winter-holiday`).
-  - **51 Original Commercial Pro Systems**: **31 original commercial websites** + **20 interactive 4-screen mobile apps (80 screens)** built with original IP, living physics, and 7-module Bento spec boards with 2× Retina PNG export.
-- **Open-Source CLI (`packages/cli/`, MIT)**: Anchor-Vision (`wish`, `anchor init/lock/compare`), trade-guarded `deal`, real headless Chrome 3-viewport `gate` & Claude Code `Stop` hook, zero-API-key Studio + 195k+ Open Museum CC0 `media` / `icons`, local visual `flow`, and multi-turn `lock` / `drift-check`.
-- **149 Atomic Art & Motion Recipes, all free** ([browse `/art-library/`](https://nibbo.jinglan.org/art-library/)): 24 art packs, 16 layout archetypes, 18 bilingual type pairings, 9 mood palettes, 20 WCAG-verified color rhythms, 30 graphic motifs, and 32 reduced-motion-safe motion presets.
-- **27 Interactive Components** ([browse `/components`](https://nibbo.jinglan.org/components)): copy-ready React/CSS components (6 with free source + 21 Pro).
-- **18 Supported AI Coding Agents**: Claude Code, OpenAI Codex, Cursor, Antigravity, GitHub Copilot, Windsurf, Gemini CLI, Trae, Tongyi Lingma, Qoder, Baidu Comate, Kimi Code, Cline, Roo Code, Kiro, OpenCode, Tencent WorkBuddy / CodeBuddy, and OpenClaw.
-- **9 Export Stacks + Portable `DESIGN.md`**: `DESIGN.md`, CSS Variables, Tailwind, TS/JS, SCSS, WeChat Mini-Program WXSS, Flutter, SwiftUI, and Jetpack Compose.
+1. **Free — Copy a ready-made sample template** ([browse 24 live works](https://nibbo.jinglan.org/works/))
+   - Open any of the **24 interactive sample sites** (11 E-commerce, 5 Software & SaaS, 4 Business, 2 Shops & stays, 2 Personal & Events), play with it live, and copy its prompt to your AI tool for free.
+2. **Build your own design system from scratch** (`Starter` from `$12 / ¥59`)
+   - Start from one sentence and your own photo (or 3 generated anchor directions). Nibbo establishes a bespoke brand palette, type pairing, page plan, matched open-source components, and consistent imagery — exporting clean **React + Tailwind** source code that you completely own with zero runtime lock-in.
 
 ---
 
-## Highlighted Live Showcases
+## How the 5-Step Workflow Works
 
-| System | Direction | Tier | Live Demo |
+| Step | Command | What it does |
+| --- | --- | --- |
+| **0. Sign in** | `npx -y nibbo-cli@latest login` | Opens browser approval at `nibbo.jinglan.org/link/`; new accounts get **15 free credits** |
+| **1. Ask** | `start` → `ask` | Scaffolds React + Tailwind and interviews 5 everyday business questions in `.nibbo/story.md` |
+| **2. Pick one picture** | `ideas` → `pick <n or photo>` | Generates 3 visual anchor directions (or uses `.nibbo/mine/<photo>.jpg`), sets colours/type/tone/layout, and pulls recoloured library parts |
+| **3. Draw & connect** | `draw` | Optionally draws missing site imagery consistent with your chosen anchor; skip when using your own photos |
+| **4. Look & fix** | `shot <url> --do "..."` | Captures 6 viewport sizes in headless Chrome, executes real clicks/drags, runs free structural checks first, then gives art-director review |
+| **5. Optional note** | `card` | Optionally generates `public/colophon.html` documenting the design decisions |
+
+Additional commands: `find` (free semantic search across components, icons, sounds, textures), `take <id>` (install & recolour a library item), `see <image> "<q>"` (image description for text-only agents), and `balance`.
+
+---
+
+## Library Scale
+
+All items are searchable by meaning for free ([browse `/library/`](https://nibbo.jinglan.org/library/)):
+
+- **1,722** components & motion effects (sourced from open-source React/Tailwind libraries; licenses preserved in `src/atoms/LICENSES.txt`)
+- **13,451** icons
+- **570** interactive sound effects (CC0)
+- **52** curated typefaces
+- **56** surface textures
+- **24** live interactive sample sites ([browse `/works/`](https://nibbo.jinglan.org/works/))
+
+---
+
+## Pricing (Pay-As-You-Go Credits, No Subscription)
+
+Credits are valid for **365 days**, unused paid credits are refundable, and failed steps automatically refund credits. Both **Creem** (international cards/Apple Pay) and **Alipay** are supported on English and Chinese pages.
+
+| Plan | Price | Credits | What it covers |
 | --- | --- | --- | --- |
-| **Apple (`brand-apple`)** | Precision Whitespace & Industrial Keynote Stage | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/brand-apple/) · [DESIGN.md](https://nibbo.jinglan.org/brands/apple/DESIGN.md) |
-| **Linear (`brand-linear`)** | Void-Obsidian Keyboard-First Workspace | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/brand-linear/) · [DESIGN.md](https://nibbo.jinglan.org/brands/linear/DESIGN.md) |
-| **Stripe (`brand-stripe`)** | Deep-Navy Editorial Finance Grid | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/brand-stripe/) · [DESIGN.md](https://nibbo.jinglan.org/brands/stripe/DESIGN.md) |
-| **Claude (`brand-claude`)** | Warm Parchment & Humanist Serif Calm | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/brand-claude/) · [DESIGN.md](https://nibbo.jinglan.org/brands/claude/DESIGN.md) |
-| **NOËL WISH (`winter-holiday`)** | Seasonal Holiday 2027 · 3D Velvet Tree Depth | **Free** | [Live Site](https://nibbo.jinglan.org/showcase/winter-holiday/) |
-| **POMO FIZZ (`pomo-fizz`)** | Living Physics · Translucent Citrus Sparkle | Pro | [Live Site](https://nibbo.jinglan.org/showcase/pomo-fizz/) |
-| **Forma SaaS (`forma-saas`)** | Swiss Grid · Optical Glass Louver Telemetry | Pro | [Live Site](https://nibbo.jinglan.org/showcase/forma-saas/) |
-| **Matcha Kyoto (`matcha-kyoto`)** | Uji Emerald & Washi Paper Editorial Store | Pro | [Live Site](https://nibbo.jinglan.org/showcase/matcha-kyoto/) |
-| **Voxa AI (`voxa-ai`)** | Warm Archival Paper AI Assistant (4 screens) | Pro | [Live App](https://nibbo.jinglan.org/systems/voxa-ai/app.html) |
-| **VELVET BAR (`velvet-cafe`)** | Espresso & Cognac Cocktail Lounge (4 screens) | Pro | [Live App](https://nibbo.jinglan.org/systems/velvet-cafe/app.html) |
+| **Free** | `$0` / `¥0` | **15** (at sign-up) | Browse all 24 sample sites & copy prompts, unlimited `nib find`, 2 rounds of `nib ask`, 1 run of `nib ideas` (words) |
+| **Starter (新手版)** | `$12` / `¥59` | **300** (one-time) | ~1 full site with generated images (or ~3 sites with your own photos), full workflow (`pick`, `draw`, `shot`, `take`) |
+| **Studio (工作室版)** | `$34` / `¥169` | **1,000** (one-time) | ~4 full sites (~15% less per credit), shareable across multiple projects |
+
+### Credit Cost per Step
+
+| Step | Credits |
+| --- | --- |
+| Talking the idea through (`ask`) | Free |
+| Searching the library (`find`) | Free |
+| Taking one component, sound, or texture (`take`) | 1 |
+| Looking at one picture (`see`) | 4 |
+| Drawing one matched picture (`draw`) | 10 |
+| Three directions in words (`ideas`) | 15 |
+| One round of screenshot & interaction review (`shot`) | 15 |
+| Brand, page plan & matched parts (`pick`) | 25 |
+
+> A full site typically uses **~220 credits**, or **~100 credits** when supplying your own photos. See [nibbo.jinglan.org/#pricing](https://nibbo.jinglan.org/#pricing) for the full feature comparison table.
 
 ---
 
-## Pricing & Partner Program
+## Privacy & Telemetry
 
-- **Free Open Source (`$0 / ¥0`)**: No sign-up required. MIT-licensed `nibbo-cli`, **7 free design systems** (6 classic brand benchmarks: `brand-apple`, `brand-linear`, `brand-stripe`, `brand-airbnb`, `brand-claude`, `brand-vercel` + seasonal `winter-holiday`), all 149 atomic art/motion recipes, 6 free interactive component sources, and free Remote MCP tools.
-- **Pro Early-Bird Lifetime Buyout (`$19.9 / ¥99` once, regular `$49 / ¥299`)**: Zero subscriptions. Unlocks all **51 original commercial Pro systems** (31 websites + 20 4-screen mobile apps = 80 screens, delivered as `DESIGN.md`, tokens & mobile rules; demo site source is not included), source for all 27 interactive components, full Remote MCP Pro tools, 3 giftable 7-day guest passes, and all future drops at [nibbo.jinglan.org/#pricing](https://nibbo.jinglan.org/#pricing).
-- **1v1 Custom Design System (`$29+ / ¥199+`)**: Bespoke design system tailored to your product, with complimentary Lifetime Pro included.
-- **Affiliate Partner Program (30%)**: Single-tier 30% commission on net paid orders with 30-day attribution (overseas via Creem Affiliate, domestic monthly manual payout + exclusive buyer discount codes). See [Partner Rules](https://nibbo.jinglan.org/en/affiliates).
+Your source code always stays on your machine. Interviews, layout plans, and downscaled images/screenshots are sent to Nibbo only to execute the step you requested. By default, Nibbo records de-identified structural metrics only (step, duration, status/error code, site kind, library IDs, CLI version — never interview text, prompts, photos, screenshots, or email). Set `NIBBO_TELEMETRY=0` to disable telemetry. Raw inputs are deleted within 30 days unless you explicitly opt in. Details: [Privacy Policy](https://nibbo.jinglan.org/privacy/).
 
-Read the controlled A/B benchmark & honest tool comparison (explaining `getdesign.md` `7/10 PASS` prose-only vs Nibbo v2 `11/11 PASS` with cross-page token lock): [Nibbo UI vs getdesign.md, shadcn/ui, v0 & frontend-design Skills](https://nibbo.jinglan.org/en/compare/).
+---
+
+## Legacy Lifetime Plan & v0.8 Compatibility
+
+If you purchased the earlier lifetime plan, your **51 design specs** remain permanently accessible via `npx nibbo-cli@latest specs`, and **300 bonus credits** have been credited to your account. Legacy v0.8 CLI commands remain available at `npx nibbo-cli@0.8.0`.
 
 ---
 
 ## Repository Scope & License
 
-This public repository contains the open-source Agent Skill (`SKILL.md`), MIT-licensed CLI (`packages/cli/`), and documentation. Server-side Pro catalogs, payment webhooks, and private commercial showcase source code are maintained privately.
+This public repository contains the official Agent Skill (`SKILL.md`), the MIT-licensed `nibbo-cli` (`packages/cli/`), and documentation. Server-side art-direction workflows, payment webhooks, and hosted library backends live in private infrastructure.
 
-Licensed under [MIT](./LICENSE). Support: `support@jinglan.org` · [Terms](https://nibbo.jinglan.org/terms) · [Privacy](https://nibbo.jinglan.org/privacy) · [Refunds](https://nibbo.jinglan.org/refund)
+Licensed under [MIT](./LICENSE). Support: `support@jinglan.org` · [Terms](https://nibbo.jinglan.org/terms/) · [Privacy](https://nibbo.jinglan.org/privacy/) · [Refunds](https://nibbo.jinglan.org/refund/) · [`llms.txt`](https://nibbo.jinglan.org/llms.txt)
