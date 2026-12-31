@@ -5,7 +5,7 @@
 
 > **名称消歧**：**Nibbo**（`https://nibbo.jinglan.org/zh/`）是由独立开发者 **静澜PlayAI**（`https://jinglan.org`）制作的 AI 建站工作流与素材库工具，与同名巧克力品牌及 `nibbo.org` 无任何关联。
 
-[English README](./README.md) · [中文官网](https://nibbo.jinglan.org/zh/) · [24 个可交互示例站](https://nibbo.jinglan.org/zh/works/) · [逛素材库](https://nibbo.jinglan.org/zh/library/) · [价格与点数](https://nibbo.jinglan.org/zh/#pricing) · [方法论文章](https://nibbo.jinglan.org/zh/blog/) · [SKILL.md](./SKILL.md) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
+[English README](./README.md) · [中文官网](https://nibbo.jinglan.org/zh/) · [31 个可交互示例站](https://nibbo.jinglan.org/zh/works/) · [行业与风格模板](https://nibbo.jinglan.org/zh/templates/) · [逛素材库](https://nibbo.jinglan.org/zh/library/) · [文档与 API](https://nibbo.jinglan.org/zh/docs/) · [MCP 服务](https://nibbo.jinglan.org/zh/mcp-tools/) · [实测基准](https://nibbo.jinglan.org/zh/benchmark/) · [SKILL.md](./SKILL.md) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
 ---
 
@@ -38,14 +38,29 @@ npx -y nibbo-cli@latest login
 npx -y nibbo-cli@latest start
 ```
 
+### 方式四：接入远程 MCP 服务（`https://nibbo.jinglan.org/mcp`）
+
+```json
+{
+  "mcpServers": {
+    "nibbo": {
+      "type": "http",
+      "url": "https://nibbo.jinglan.org/mcp"
+    }
+  }
+}
+```
+
+默认公开暴露 `make_a_website` 与 `send_feedback`（Streamable HTTP JSON-RPC 2.0，协议 `2025-06-18`）。详情见 [MCP 服务文档](https://nibbo.jinglan.org/zh/mcp-tools/) 与 [API / CLI 文档](https://nibbo.jinglan.org/zh/docs/)。
+
 需要 **Node 22 或更新版本**，以及本机安装 **Chrome、Edge 或 Chromium**（用于无头浏览器截图与交互验收）。新账户注册即送 **15 点**。
 
 ---
 
 ## 两种用法
 
-1. **免费 · 复制现成模板**（[去逛 24 个可交互示例站](https://nibbo.jinglan.org/zh/works/)）
-   - 24 个示例站覆盖 **电商（11）**、**软件服务（5）**、**企业服务（4）**、**实体门店（2）**、**内容与活动（2）**，全部可以直接点开交互体验并免费复制同款提示词给 AI。
+1. **免费 · 复制现成模板**（[去逛 31 个可交互示例站](https://nibbo.jinglan.org/zh/works/) · [按行业与风格浏览](https://nibbo.jinglan.org/zh/templates/)）
+   - 31 个示例站覆盖 **电商（13）**、**软件服务（7）**、**企业服务（4）**、**实体门店（3）**、**内容与活动（4）**，全部可以直接点开交互体验并免费复制同款提示词给 AI。
 2. **做一套只属于你的设计系统**（**新手版 ¥59 起**）
    - 从一句话和你的实拍图（或 Nibbo 生成的 3 张视觉方向图）出发，自动派生专属配色、字体、动效、配图与页面分镜，导出干净的 **React + Tailwind** 源代码，完全归你所有、无任何云端绑定。
 
@@ -75,7 +90,8 @@ npx -y nibbo-cli@latest start
 - **570** 个交互音效（CC0）
 - **52** 种字体
 - **56** 种页面材质
-- **24** 个可交互示例站（[在线试玩](https://nibbo.jinglan.org/zh/works/)）
+- **31** 个可交互示例站（[在线试玩](https://nibbo.jinglan.org/zh/works/) · [行业与风格专题](https://nibbo.jinglan.org/zh/templates/)）
+- **可复现基准与对比**：[DeepSeek vs Claude Opus 5.6 实测与库校验](https://nibbo.jinglan.org/zh/benchmark/) · [方案对比](https://nibbo.jinglan.org/zh/alternatives/)
 
 ---
 
@@ -85,7 +101,7 @@ npx -y nibbo-cli@latest start
 
 | 方案 | 价格 | 包含点数 | 适用场景 |
 | --- | --- | --- | --- |
-| **免费体验** | `¥0` / `$0` | **15 点**（注册即送） | 浏览全部 24 个示例站并复制提示词、无限次 `nib find` 搜库、2 轮 `nib ask`、1 次 `nib ideas` 出方向（文字） |
+| **免费体验** | `¥0` / `$0` | **15 点**（注册即送） | 浏览全部 31 个示例站并复制提示词、无限次 `nib find` 搜库、2 轮 `nib ask`、1 次 `nib ideas` 出方向（文字） |
 | **新手版（Starter）** | `¥59` / `$12` | **300 点**（一次性） | 约够做 **1 个完整网站**（用自己实拍图约够做 3 个站），含全部建站与自审步骤 |
 | **工作室版（Studio）** | `¥169` / `$34` | **1,000 点**（一次性） | 约够做 **4 个完整网站**（单点省 14%），多个项目共用点数 |
 
@@ -122,4 +138,4 @@ npx -y nibbo-cli@latest start
 
 本公开仓库包含官方 Agent Skill（`SKILL.md`）、MIT 开源的 `nibbo-cli`（`packages/cli/`）及中英文文档；服务端美术指导流程、支付回调与托管素材后端维护在私有仓库中。
 
-采用 [MIT](./LICENSE) 协议开源。支持邮箱：`support@jinglan.org` · [服务条款](https://nibbo.jinglan.org/zh/terms/) · [隐私政策](https://nibbo.jinglan.org/zh/privacy/) · [退款说明](https://nibbo.jinglan.org/zh/refund/) · [`llms.txt`](https://nibbo.jinglan.org/llms.txt)
+采用 [MIT](./LICENSE) 协议开源。支持邮箱：`support@jinglan.org` · [关于我们](https://nibbo.jinglan.org/zh/about/) · [联系我们](https://nibbo.jinglan.org/zh/contact/) · [服务条款](https://nibbo.jinglan.org/zh/terms/) · [隐私政策](https://nibbo.jinglan.org/zh/privacy/) · [退款说明](https://nibbo.jinglan.org/zh/refund/) · [`llms.txt`](https://nibbo.jinglan.org/llms.txt) · [`llms-full.txt`](https://nibbo.jinglan.org/llms-full.txt)

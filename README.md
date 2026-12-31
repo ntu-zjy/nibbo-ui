@@ -5,7 +5,7 @@
 
 > **Entity Disambiguation**: **Nibbo** (`https://nibbo.jinglan.org`) is an independent developer tool created by PlayAI / 静澜 (`https://jinglan.org`). It is unaffiliated with the chocolate brand of the same name or `nibbo.org`.
 
-[中文文档](./README.zh-CN.md) · [Official Website (EN)](https://nibbo.jinglan.org/) · [中文官网](https://nibbo.jinglan.org/zh/) · [24 Live Works](https://nibbo.jinglan.org/works/) · [Library](https://nibbo.jinglan.org/library/) · [Pricing](https://nibbo.jinglan.org/#pricing) · [Blog](https://nibbo.jinglan.org/blog/) · [SKILL.md](./SKILL.md) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
+[中文文档](./README.zh-CN.md) · [Official Website (EN)](https://nibbo.jinglan.org/) · [中文官网](https://nibbo.jinglan.org/zh/) · [31 Live Works](https://nibbo.jinglan.org/works/) · [Templates](https://nibbo.jinglan.org/templates/) · [Library](https://nibbo.jinglan.org/library/) · [Docs & API](https://nibbo.jinglan.org/docs/) · [MCP Server](https://nibbo.jinglan.org/mcp-tools/) · [Benchmark](https://nibbo.jinglan.org/benchmark/) · [SKILL.md](./SKILL.md) · [npm `nibbo-cli`](https://www.npmjs.com/package/nibbo-cli)
 
 ---
 
@@ -38,14 +38,29 @@ npx -y nibbo-cli@latest login
 npx -y nibbo-cli@latest start
 ```
 
+### Option 4 — Connect Remote MCP Server (`https://nibbo.jinglan.org/mcp`)
+
+```json
+{
+  "mcpServers": {
+    "nibbo": {
+      "type": "http",
+      "url": "https://nibbo.jinglan.org/mcp"
+    }
+  }
+}
+```
+
+Exposes `make_a_website` and `send_feedback` publicly over Streamable HTTP (JSON-RPC 2.0, protocol `2025-06-18`). See [MCP Server Docs](https://nibbo.jinglan.org/mcp-tools/) and [CLI & API Docs](https://nibbo.jinglan.org/docs/).
+
 Requires **Node 22+** and **Chrome, Edge, or Chromium** for headless screenshot & interaction review. New accounts include **15 free credits**.
 
 ---
 
 ## Two Ways to Use Nibbo
 
-1. **Free — Copy a ready-made sample template** ([browse 24 live works](https://nibbo.jinglan.org/works/))
-   - Open any of the **24 interactive sample sites** (11 E-commerce, 5 Software & SaaS, 4 Business, 2 Shops & stays, 2 Personal & Events), play with it live, and copy its prompt to your AI tool for free.
+1. **Free — Copy a ready-made sample template** ([browse 31 live works](https://nibbo.jinglan.org/works/) · [style & industry hubs](https://nibbo.jinglan.org/templates/))
+   - Open any of the **31 interactive sample sites** (13 E-commerce, 7 Software & SaaS, 4 Business, 3 Shops & stays, 4 Personal & Events), play with it live, and copy its prompt to your AI tool for free.
 2. **Build your own design system from scratch** (`Starter` from `$12 / ¥59`)
    - Start from one sentence and your own photo (or 3 generated anchor directions). Nibbo establishes a bespoke brand palette, type pairing, page plan, matched open-source components, and consistent imagery — exporting clean **React + Tailwind** source code that you completely own with zero runtime lock-in.
 
@@ -75,7 +90,8 @@ All items are searchable by meaning for free ([browse `/library/`](https://nibbo
 - **570** interactive sound effects (CC0)
 - **52** curated typefaces
 - **56** surface textures
-- **24** live interactive sample sites ([browse `/works/`](https://nibbo.jinglan.org/works/))
+- **31** live interactive sample sites ([browse `/works/`](https://nibbo.jinglan.org/works/) · [templates](https://nibbo.jinglan.org/templates/))
+- **Reproducible benchmark**: [DeepSeek vs. Claude Opus 5.6 & library audit](https://nibbo.jinglan.org/benchmark/) · [Comparisons](https://nibbo.jinglan.org/alternatives/)
 
 ---
 
@@ -85,7 +101,7 @@ Credits are valid for **365 days**, unused paid credits are refundable, and fail
 
 | Plan | Price | Credits | What it covers |
 | --- | --- | --- | --- |
-| **Free** | `$0` / `¥0` | **15** (at sign-up) | Browse all 24 sample sites & copy prompts, unlimited `nib find`, 2 rounds of `nib ask`, 1 run of `nib ideas` (words) |
+| **Free** | `$0` / `¥0` | **15** (at sign-up) | Browse all 31 sample sites & copy prompts, unlimited `nib find`, 2 rounds of `nib ask`, 1 run of `nib ideas` (words) |
 | **Starter (新手版)** | `$12` / `¥59` | **300** (one-time) | ~1 full site with generated images (or ~3 sites with your own photos), full workflow (`pick`, `draw`, `shot`, `take`) |
 | **Studio (工作室版)** | `$34` / `¥169` | **1,000** (one-time) | ~4 full sites (~15% less per credit), shareable across multiple projects |
 
@@ -122,4 +138,4 @@ If you purchased the earlier lifetime plan, your **51 design specs** remain perm
 
 This public repository contains the official Agent Skill (`SKILL.md`), the MIT-licensed `nibbo-cli` (`packages/cli/`), and documentation. Server-side art-direction workflows, payment webhooks, and hosted library backends live in private infrastructure.
 
-Licensed under [MIT](./LICENSE). Support: `support@jinglan.org` · [Terms](https://nibbo.jinglan.org/terms/) · [Privacy](https://nibbo.jinglan.org/privacy/) · [Refunds](https://nibbo.jinglan.org/refund/) · [`llms.txt`](https://nibbo.jinglan.org/llms.txt)
+Licensed under [MIT](./LICENSE). Support: `support@jinglan.org` · [About](https://nibbo.jinglan.org/about/) · [Contact](https://nibbo.jinglan.org/contact/) · [Terms](https://nibbo.jinglan.org/terms/) · [Privacy](https://nibbo.jinglan.org/privacy/) · [Refunds](https://nibbo.jinglan.org/refund/) · [`llms.txt`](https://nibbo.jinglan.org/llms.txt) · [`llms-full.txt`](https://nibbo.jinglan.org/llms-full.txt)
